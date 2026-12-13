@@ -189,7 +189,7 @@ pages['index.html'] = head('Home Scape Interiors – Interior Designers Near You
 <div><h1>Interior designers <em>near you</em> in Bangalore</h1>
 <p class="kn">ನಾವು ಬೆಂಗಳೂರಲ್ಲೇ ಇದ್ದೀವಿ – ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್, ಫ್ರೀ 3D ಡಿಸೈನ್</p>
 <p class="lead">Beautiful, practical interiors for apartments, independent houses and villas. We come to your home, design it in 3D for free, and you decide only when you love it.</p>
-<ul class="ticks"><li>Free site visit</li><li>Free 3D design</li><li>Item-wise quotation</li><li>All over Bangalore</li></ul></div>
+<ul class="ticks"><li>Free site visit</li><li>Free 3D design</li><li>Item-wise quotation</li><li>Architect + interiors in one team</li></ul></div>
 {form()}
 </div></section>
 <div class="strip">
@@ -499,10 +499,10 @@ print('seo pages',len(seo))
 # ---------- STATS (counters) on home ----------
 _ip=os.path.join(out_dir,'index.html'); _h=open(_ip).read()
 _np=len([p for p in projects if p['slug'] not in ('davangere-independent-house','hale-kere-home','harapanahalli-home')]) if projects else 0
+_cp=D.get('completed_projects') or str(len(projects))
 _stats=f'''<section class="stats"><div class="wrap">
-<div class="reveal"><b><span data-count="{len(projects)}">{len(projects)}</span>+</b><span>Completed projects</span></div>
-<div class="reveal"><b><span data-count="{D['google_rating']}" data-dec="1">{D['google_rating']}</span>★</b><span>Google rating</span></div>
+<div class="reveal"><b><span data-count="{_cp}">{_cp}</span>+</b><span>Completed projects</span></div>
+<div class="reveal"><b><span data-count="{D['google_rating']}" data-dec="1">{D['google_rating']}</span>★</b><span>Google &amp; client rating</span></div>
 <div class="reveal"><b>₹<span data-count="0">0</span></b><span>Site visit &amp; 3D design</span></div>
-<div class="reveal"><b><span data-count="1">1</span></b><span>Team – architect + interiors</span></div>
 </div></section>'''
-open(_ip,'w').write(_h.replace('<!--STATS-->',_stats if projects else '',1))
+open(_ip,'w').write(_h.replace('<!--STATS-->',_stats,1))
