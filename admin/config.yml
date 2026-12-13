@@ -86,3 +86,22 @@ collections:
           - {label: "Google rating (e.g. 4.9)", name: google_rating, widget: string}
           - {label: "Number of Google reviews", name: google_count, widget: string}
           - {label: "Google reviews link", name: google_reviews_url, widget: string}
+  - name: projects
+    label: "Project details (name, area, description)"
+    label_singular: "Project details"
+    folder: content/projects
+    create: true
+    format: json
+    extension: json
+    slug: "{{folder}}"
+    identifier_field: title
+    summary: "{{title}} – {{area}}"
+    description: "Photos and videos come from the folder you uploaded on GitHub (projects/<folder name>). Here you only add the name, area and description."
+    fields:
+      - {label: "Folder name on GitHub (exactly as uploaded)", name: folder, widget: string}
+      - {label: "Project title (e.g. 3BHK Apartment, Hebbal)", name: title, widget: string}
+      - {label: "Area", name: area, widget: string, required: false}
+      - {label: "Home type (e.g. 3BHK Apartment / Villa)", name: type, widget: string, required: false}
+      - {label: "Description", name: description, widget: text, required: false}
+      - {label: "Cover photo (optional – else first photo)", name: cover, widget: image, required: false}
+      - {label: "Show first (higher number = shown earlier)", name: order, widget: number, value_type: int, default: 0, required: false}
