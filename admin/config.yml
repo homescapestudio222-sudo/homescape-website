@@ -1,0 +1,88 @@
+backend:
+  name: github
+  repo: homescapestudio222-sudo/homescape-website
+  branch: main
+  commit_messages:
+    update: "Website update: {{slug}}"
+site_url: https://homescapeinteriors.in
+display_url: https://homescapeinteriors.in
+logo_url: /img/logo.png
+media_folder: uploads
+public_folder: uploads
+locale: en
+collections:
+  - name: site
+    label: "Website content"
+    editor: {preview: false}
+    files:
+      - name: photos
+        label: "Completed project photos"
+        file: content/photos.json
+        fields:
+          - label: "Photos (newest first appear first)"
+            name: photos
+            widget: list
+            summary: "{{fields.t}} ({{fields.room}})"
+            fields:
+              - {label: "Photo", name: src, widget: image}
+              - {label: "Caption (e.g. Modular kitchen in Hebbal)", name: t, widget: string}
+              - label: "Room"
+                name: room
+                widget: select
+                options:
+                  - {label: "Living room & TV unit", value: living}
+                  - {label: "Modular kitchen", value: kitchen}
+                  - {label: "Bedroom & wardrobes", value: bedroom}
+                  - {label: "Pooja unit", value: pooja}
+                  - {label: "Bathroom & utility", value: bath}
+      - name: videos
+        label: "Completed project videos"
+        file: content/videos.json
+        fields:
+          - label: "Videos"
+            name: videos
+            widget: list
+            summary: "{{fields.t}}"
+            fields:
+              - {label: "Video file (MP4, under 20 MB)", name: src, widget: file}
+              - {label: "Cover photo (optional)", name: poster, widget: image, required: false}
+              - {label: "Title", name: t, widget: string}
+              - {label: "Short description", name: d, widget: string, required: false}
+      - name: designs
+        label: "Completed 3D designs + PDF"
+        file: content/designs.json
+        fields:
+          - {label: "3D design portfolio PDF", name: design_pdf, widget: file, required: false}
+          - label: "3D design images"
+            name: designs3d
+            widget: list
+            summary: "{{fields.t}}"
+            fields:
+              - {label: "3D image", name: src, widget: image}
+              - {label: "Title (e.g. 3BHK living room, Jayanagar)", name: t, widget: string, required: false}
+      - name: reviews
+        label: "Client reviews"
+        file: content/reviews.json
+        fields:
+          - label: "Reviews"
+            name: reviews
+            widget: list
+            summary: "{{fields.name}} – {{fields.area}}"
+            fields:
+              - {label: "Client name", name: name, widget: string}
+              - {label: "Area", name: area, widget: string, required: false}
+              - {label: "Stars", name: stars, widget: number, value_type: int, min: 1, max: 5, default: 5}
+              - {label: "Review", name: text, widget: text}
+              - {label: "Client photo", name: photo, widget: image, required: false}
+              - {label: "Photo of their home", name: project, widget: image, required: false}
+      - name: settings
+        label: "Contact & Google rating"
+        file: content/settings.json
+        fields:
+          - {label: "Phone (shown)", name: phone, widget: string}
+          - {label: "Phone for WhatsApp (91 + number, no spaces)", name: phone_raw, widget: string}
+          - {label: "Address", name: address, widget: text}
+          - {label: "Instagram username", name: instagram, widget: string}
+          - {label: "Google rating (e.g. 4.9)", name: google_rating, widget: string}
+          - {label: "Number of Google reviews", name: google_count, widget: string}
+          - {label: "Google reviews link", name: google_reviews_url, widget: string}
