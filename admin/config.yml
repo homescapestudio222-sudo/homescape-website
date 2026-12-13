@@ -86,6 +86,7 @@ collections:
           - {label: "Address", name: address, widget: text}
           - {label: "Instagram username", name: instagram, widget: string}
           - {label: "Facebook page link", name: facebook, widget: string, required: false}
+          - {label: "YouTube channel link", name: youtube, widget: string, required: false}
           - {label: "Google rating (e.g. 4.9)", name: google_rating, widget: string}
           - {label: "Number of Google reviews", name: google_count, widget: string}
           - {label: "Google reviews link", name: google_reviews_url, widget: string}
