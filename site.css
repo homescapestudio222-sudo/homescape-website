@@ -228,3 +228,44 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 .pcard div{padding:14px 16px 16px}.pcard h3{font:400 20px/1.2 "Noto Serif",Georgia,serif;margin-bottom:4px}.pcard p{color:var(--mute);margin:0;font-size:14.5px}.pcard small{color:var(--acc);font-weight:600}
 @media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .gal.pg{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.gal.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== motion & premium polish (light theme) ===== */
+header{transition:background .4s,box-shadow .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(251,250,247,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 30px rgba(46,40,36,.08)}
+header.scrolled .wrap{padding-top:8px;padding-bottom:8px}
+.btn{transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(46,40,36,.15)}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.slides img.on{animation:kb 9s ease-out forwards}
+@keyframes wup{to{opacity:1;transform:none}}
+.js .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.55em);animation:wup .9s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero .kn,.js .hero p.lead,.js .hero .ticks,.js .hero form{opacity:0;transform:translateY(22px);animation:wup 1s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hero .kn{animation-delay:.7s}.js .hero p.lead{animation-delay:.85s}.js .hero .ticks{animation-delay:1s}.js .hero form{animation-delay:1.1s}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.rooms a,.pcard{overflow:hidden}
+.rooms a img,.pcard img,.gal figure img,.svc article img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.rooms a:hover img,.pcard:hover img,.gal figure:hover img,.svc article:hover img{transform:scale(1.06)}
+.gal figure{overflow:hidden}
+.pcard{transition:box-shadow .4s,transform .4s}.pcard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(46,40,36,.12)}
+/* stats */
+.stats{padding:clamp(36px,5vw,64px) max(5vw,16px);background:#fff;border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;text-align:center}
+.stats b{display:block;font-family:"Noto Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.05;color:var(--ink)}
+.stats span+span,.stats div>span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* EPIC design & supervision */
+.epic-sec{background:linear-gradient(180deg,#fff,#fbf7f3)}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;color:#ff5000;margin:0 0 10px}
+.ep-head{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-bottom:34px}
+.ep-head img{width:200px;height:auto}
+.ep-head h2 em{color:#ff5000}
+.ep-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ep-i{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px;transition:transform .4s,box-shadow .4s,border-color .4s}
+.ep-i:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(255,80,0,.10);border-color:#ffc6a8}
+.ep-i span{display:inline-block;font-weight:700;color:#ff5000;font-size:14px;letter-spacing:.08em;margin-bottom:8px}
+.ep-i p{color:var(--mute);margin:0;font-size:15px}
+@media(max-width:900px){.ep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ep-head{grid-template-columns:minmax(0,1fr)}.ep-head img{width:150px}.ep-grid{grid-template-columns:minmax(0,1fr)}}
+.foot-epic{width:120px;height:auto;margin-top:12px;background:#fff;border-radius:6px;padding:6px}
+@media (prefers-reduced-motion:reduce){.js .reveal,.js .hero h1 .w,.js .hero .kn,.js .hero p.lead,.js .hero .ticks,.js .hero form{opacity:1!important;transform:none!important}}

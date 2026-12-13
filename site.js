@@ -16,3 +16,14 @@ location.href='https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t)}));
 // hero slideshow
 const sl=$$('.slides img');if(sl.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=0;sl[0].classList.add('on');setInterval(()=>{sl[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on')},5000)}else if(sl[0])sl[0].classList.add('on');
 }
+// ===== motion =====
+(()=>{const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;const $$=s=>[...document.querySelectorAll(s)];
+const hd=document.querySelector('header');const onS=()=>hd&&hd.classList.toggle('scrolled',scrollY>30);addEventListener('scroll',onS,{passive:true});onS();
+if(rm)return;document.documentElement.classList.add('js');
+const h1=document.querySelector('.hero h1');if(h1){let i=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const s=document.createElement('span');s.className='w';s.style.animationDelay=(.15+i++*.09)+'s';s.textContent=t;f.append(s)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h1)}
+const sel='.band .head,.rooms>a,.pgrid>a,.gal figure,.svc article,.why>div,.vids>*,.faq details,.split>*,.strip>div,.steps>*,.revs>*,.ep-i,.ep-head';
+$$(sel).forEach(e=>{if(e.closest('.hero'))return;e.classList.add('reveal');const k=[...e.parentElement.children].indexOf(e)%6;e.style.transitionDelay=(k*.08)+'s'});
+const cnt=e=>{const to=parseFloat(e.dataset.count),dec=+(e.dataset.dec||0);if(!to){e.textContent=to.toFixed(dec);return}const t0=performance.now(),d=1400;const st=n=>{const p=Math.min(1,(n-t0)/d),v=to*(1-Math.pow(1-p,3));e.textContent=v.toFixed(dec);if(p<1)requestAnimationFrame(st)};requestAnimationFrame(st)};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('[data-count]').forEach(cnt);io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+$$('.reveal').forEach(e=>io.observe(e));
+})();

@@ -118,9 +118,9 @@ def contact():
 def footer():
     rooms=''.join(f'<li><a href="{r["slug"]}.html">{r["nav"]}</a></li>' for r in ROOMS)
     return f'''<footer><div class="wrap">
-<div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p></div>
+<div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -198,6 +198,7 @@ pages['index.html'] = head('Home Scape Interiors – Interior Designers Near You
 <div><span class="dot" style="background:var(--gold)">₹</span><div><b>Item-wise quote</b><span>Easy to compare</span></div></div>
 <div><span class="dot" style="background:#2e2824">★</span><div><b>{D["google_rating"]} on Google</b><span>{D["google_count"]} reviews</span></div></div>
 </div>
+<!--STATS-->
 
 
 <section class="areas-band"><div class="marq" aria-label="Areas we serve"><div><span>Yelahanka</span><span>Hebbal</span><span>Jakkur</span><span>Vidyaranyapura</span><span>Sahakar Nagar</span><span>Thanisandra</span><span>Hennur</span><span>RT Nagar</span><span>Jayanagar</span><span>JP Nagar</span><span>Rajajinagar</span><span>Malleshwaram</span><span>Indiranagar</span><span>Whitefield</span><span>Electronic City</span><span>Devanahalli</span><span>Bagalur</span><span>Kogilu</span><span>Yelahanka</span><span>Hebbal</span><span>Jakkur</span><span>Vidyaranyapura</span><span>Sahakar Nagar</span><span>Thanisandra</span><span>Hennur</span><span>RT Nagar</span><span>Jayanagar</span><span>JP Nagar</span><span>Rajajinagar</span><span>Malleshwaram</span><span>Indiranagar</span><span>Whitefield</span><span>Electronic City</span><span>Devanahalli</span><span>Bagalur</span><span>Kogilu</span></div></div></section>
@@ -205,6 +206,7 @@ pages['index.html'] = head('Home Scape Interiors – Interior Designers Near You
 <div class="head"><div><h2>Design ideas for every room</h2><p class="lead">Pick a room to see our finished work and what we can do for you.</p></div></div>
 <div class="rooms">{rooms_tiles}</div>
 </div></section>
+<!--EPIC_HOME-->
 
 <section class="band soft"><div class="wrap">
 <div class="head"><div><h2>Completed project photos</h2><p class="lead">Real homes we have finished in Bangalore – no stock photos.</p></div><a class="more" href="photos.html">See all photos →</a></div>
@@ -287,6 +289,22 @@ pages['3d-designs.html'] = head('Completed 3D Interior Designs – Home Scape In
  page_hero('bedroom-false-ceiling','Completed 3D designs','Completed 3D designs','Every home we do starts as a 3D design – free for you. See how ideas look on screen before anything is built.') + \
  f'<section class="band"><div class="wrap"><div class="head"><div><h2>3D design gallery</h2><p class="lead">Kitchens, bedrooms, living rooms and pooja units – designed in 3D before work starts.</p></div>{pdf}</div>{d3}</div></section>' + contact() + footer()
 
+EPIC_ITEMS=[('2D plans & working drawings','Furniture layouts, elevations and measured drawings your carpenter can build from.'),
+('3D designs','Realistic 3D views of every room, so you approve the look before any work starts.'),
+('Site supervision','Regular site visits to check measurements, quality and finishing while work is going on.'),
+('Paint selection','Colour schemes, finishes and brands chosen for each wall and room.'),
+('Electrical selection','Light points, switches, fittings and lighting design planned with the furniture layout.'),
+('A to Z interior selection','Laminates, tiles, stone, hardware, handles, lights and fittings – we help you choose everything.')]
+def epic_section(short=False):
+    items=''.join(f'<div class="ep-i reveal"><span>{i+1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(EPIC_ITEMS))
+    more='' if not short else '<p style="margin-top:22px"><a class="btn g" href="services.html#epic">Know more</a></p>'
+    return f'''<section class="band epic-sec" id="epic"><div class="wrap">
+<div class="ep-head reveal"><img src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="200" height="153" loading="lazy">
+<div><p class="eyebrow">Design &amp; supervision package</p><h2>Buying the materials yourself? <em>We'll design and guide it.</em></h2>
+<p class="lead">With our partner studio <b>EPIC Architect Design Studio</b>, you get the full design and expert guidance – while you purchase the materials directly. Ideal if you have your own carpenter or want full control of the budget.</p></div></div>
+<div class="ep-grid">{items}</div>
+<p class="kn" style="font-weight:700;margin-top:26px">ಎಪಿಕ್ ಆರ್ಕಿಟೆಕ್ಟ್ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ – 2D, 3D, ಸೈಟ್ ಸೂಪರ್ವಿಷನ್, ಪೇಂಟ್ & ಎಲೆಕ್ಟ್ರಿಕಲ್ ಸೆಲೆಕ್ಷನ್</p>{more}
+</div></section>'''
 # ---------- SERVICES ----------
 svc_detail = ''.join(f'''<section class="band{' soft' if i%2 else ''}" id="{r['k']}"><div class="wrap split">
 {'<img loading="lazy" src="img/'+r['img']+'.jpg" alt="'+r['name']+'">' if i%2==0 else ''}
@@ -295,10 +313,11 @@ svc_detail = ''.join(f'''<section class="band{' soft' if i%2 else ''}" id="{r['k
 </div></section>''' for i,r in enumerate(ROOMS))
 extra = '''<section class="band dark" id="ceiling"><div class="wrap split"><div><h2>False ceiling & lighting</h2><p class="lead">Gypsum ceilings with cove lights, LED profiles and fan-centre designs – planned with the room layout so the light falls where you need it.</p></div>
 <div id="turnkey"><h2>Full home turnkey</h2><p class="lead">One team from design to handover: 3D design, carpentry, ceiling, electrical points for lighting, painting and finishing. One quotation, one point of contact.</p></div></div></section>
-<section class="band"><div class="wrap"><div class="epic" style="background:#5f8bc0;color:#fff;border-radius:6px;padding:clamp(24px,4vw,48px)"><h2>Building a new house?</h2><p class="lead" style="color:#eef3fb">Our partner studio <b>EPIC Architect Design Studio</b> offers architecture consultancy, 3D visualisation, project consultancy and site supervision – so your building and interiors are planned together.</p><p class="kn" style="font-weight:700">ಎಪಿಕ್ ಆರ್ಕಿಟೆಕ್ಟ್ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ</p></div></div></section>'''
+'''
 pages['services.html'] = head('Interior Design Services in Bangalore – Home Scape Interiors','Modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathroom vanities and full home turnkey interiors in Bangalore. Free site visit and 3D design.','services.html') + header('services.html') + \
  page_hero('living-foyer','Services','Our services','Everything your home needs – from one wardrobe to complete turnkey interiors.') + \
- f'<section class="band soft"><div class="wrap"><h2>How we work</h2>{STEPS}</div></section>' + svc_detail + extra + contact() + footer()
+ f'<section class="band soft"><div class="wrap"><h2>How we work</h2>{STEPS}</div></section>' + svc_detail + extra + epic_section() + contact() + footer()
+pages['index.html']=pages['index.html'].replace('<!--EPIC_HOME-->',epic_section(True))
 
 # ---------- REVIEWS ----------
 if D['reviews']:
@@ -476,3 +495,14 @@ for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
 allp=allp+list(seo)
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
 print('seo pages',len(seo))
+
+# ---------- STATS (counters) on home ----------
+_ip=os.path.join(out_dir,'index.html'); _h=open(_ip).read()
+_np=len([p for p in projects if p['slug'] not in ('davangere-independent-house','hale-kere-home','harapanahalli-home')]) if projects else 0
+_stats=f'''<section class="stats"><div class="wrap">
+<div class="reveal"><b><span data-count="{len(projects)}">{len(projects)}</span>+</b><span>Completed projects</span></div>
+<div class="reveal"><b><span data-count="{D['google_rating']}" data-dec="1">{D['google_rating']}</span>★</b><span>Google rating</span></div>
+<div class="reveal"><b>₹<span data-count="0">0</span></b><span>Site visit &amp; 3D design</span></div>
+<div class="reveal"><b><span data-count="1">1</span></b><span>Team – architect + interiors</span></div>
+</div></section>'''
+open(_ip,'w').write(_h.replace('<!--STATS-->',_stats if projects else '',1))
