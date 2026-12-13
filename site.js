@@ -27,3 +27,9 @@ const cnt=e=>{const to=parseFloat(e.dataset.count),dec=+(e.dataset.dec||0);if(!t
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('[data-count]').forEach(cnt);io.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 $$('.reveal').forEach(e=>io.observe(e));
 })();
+// cost calculator
+document.querySelectorAll('.calc').forEach(c=>{const R=JSON.parse(c.dataset.rates),st={size:'2BHK',finish:'Basic'},out=c.querySelector('.c-val'),wa=c.querySelector('.c-wa');
+const txt=()=>{const r=(R[st.size]||{})[st.finish];if(!r)return'Custom quote';return r[1]?`₹${r[0]} – ${r[1]} Lakh`:`₹${r[0]} Lakh +`};
+const upd=()=>{const t=txt();out.textContent=t;out.animate&&out.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'});
+wa.href='https://wa.me/'+c.dataset.wa+'?text='+encodeURIComponent(`Hi Home Scape, I used your cost calculator.\nHome: ${st.size}\nFinish: ${st.finish}\nEstimate shown: ${t}\nPlease share my exact quote and book a FREE site visit.`)};
+c.querySelectorAll('.c-opts').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));st[g.dataset.k]=b.dataset.v;upd()}));upd()});
