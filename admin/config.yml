@@ -2,6 +2,8 @@ backend:
   name: github
   repo: homescapestudio222-sudo/homescape-website
   branch: main
+  base_url: https://api.netlify.com
+  site_domain: homescape-website.netlify.app
   commit_messages:
     update: "Website update: {{slug}}"
 site_url: https://homescapeinteriors.in
