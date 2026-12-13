@@ -1,3 +1,34 @@
 {
-  "reviews": []
+  "reviews": [
+    {
+      "name": "Kalpitha M",
+      "area": "Google review",
+      "stars": 5,
+      "text": "I had a wonderful experience with Home Scape Interior! Their designs are beautiful, modern and thoughtfully planned. The team understands customer requirements and transforms ideas into elegant and functional living spaces. Their creativity, attention to detail and commitment to quality make them a great choice for home interiors. They truly make your dream home look beautiful and special. Highly recommended for anyone looking for stylish, elegant and affordable home interiors. Thank you, Home Scape Interior, for making homes more beautiful! ❤️"
+    },
+    {
+      "name": "Anil K R",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Positive: Responsiveness, Punctuality, Quality, Professionalism and Value. Services: Commercial interior design, Door design, Flooring selection, Interior architectural design, Interior decorating, Lighting design, Office space design and Room planning."
+    },
+    {
+      "name": "Rekha H R",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Super verry nice my house kichana"
+    },
+    {
+      "name": "spandana h s",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Good Service and good environment"
+    },
+    {
+      "name": "bv srinivasa",
+      "area": "Google review",
+      "stars": 4,
+      "text": "Good Desighner."
+    }
+  ]
 }
