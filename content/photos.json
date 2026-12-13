@@ -1,0 +1,64 @@
+{
+  "photos": [
+    {
+      "t": "Living room & foyer with cove-lit false ceiling",
+      "room": "living",
+      "src": "img/living-foyer.jpg"
+    },
+    {
+      "t": "L-shaped modular kitchen with tinted glass shutters",
+      "room": "kitchen",
+      "src": "img/modular-kitchen.jpg"
+    },
+    {
+      "t": "Bedroom with designer false ceiling & wardrobe",
+      "room": "bedroom",
+      "src": "img/bedroom-false-ceiling.jpg"
+    },
+    {
+      "t": "Pooja unit with backlit marble panel",
+      "room": "pooja",
+      "src": "img/pooja-unit-backlit.jpg"
+    },
+    {
+      "t": "Kids bedroom with butterfly wardrobe",
+      "room": "bedroom",
+      "src": "img/kids-bedroom.jpg"
+    },
+    {
+      "t": "Pooja room with glass doors",
+      "room": "pooja",
+      "src": "img/pooja-unit-glass.jpg"
+    },
+    {
+      "t": "Bathroom vanity with LED mirror",
+      "room": "bath",
+      "src": "img/bathroom-vanity.jpg"
+    },
+    {
+      "t": "Dressing unit with lit mirror",
+      "room": "bedroom",
+      "src": "img/dressing-unit.jpg"
+    },
+    {
+      "t": "Wall panelling & tall storage",
+      "room": "living",
+      "src": "img/tv-wall-panel.jpg"
+    },
+    {
+      "t": "Utility area with granite counter",
+      "room": "bath",
+      "src": "img/utility-counter.jpg"
+    },
+    {
+      "t": "Pooja unit & marble feature wall",
+      "room": "pooja",
+      "src": "img/pooja-glass-marble.jpg"
+    },
+    {
+      "t": "Utility with designer wall tiles",
+      "room": "bath",
+      "src": "img/utility-wall-tiles.jpg"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "videos": [
+    {
+      "t": "Before & after – full home transformation",
+      "d": "Living hall, TV wall, bedroom, washroom and kitchen – from bare walls to finished home.",
+      "src": "video/before-after.mp4",
+      "poster": "video/before-after.jpg"
+    },
+    {
+      "t": "Modular kitchen walkthrough",
+      "d": "Handle-less drawers, tall units, glass uppers and chimney – a close look at a finished kitchen.",
+      "src": "video/kitchen-walkthrough.mp4",
+      "poster": "video/kitchen-walkthrough.jpg"
+    },
+    {
+      "t": "Vidyaranyapura home – Kannada",
+      "d": "A finished home in Vidyaranyapura, explained in Kannada.",
+      "src": "video/vidyaranyapura-home.mp4",
+      "poster": "video/vidyaranyapura-home.jpg"
+    }
+  ]
+}
