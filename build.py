@@ -401,19 +401,19 @@ print('projects',len(projects))
 
 # ---------- SEO: AREA + COST PAGES ----------
 ZONES=[
- dict(slug='interior-designers-north-bangalore',name='North Bangalore',img='living-room-cove',
+ dict(slug='interior-designers-north-bangalore',name='North Bangalore',img='living-foyer',
   areas=['Yelahanka','Kogilu','Hebbal','Jakkur','Thanisandra','Hennur','Sahakara Nagar','Vidyaranyapura','Mattikere','Sultan Palya','RT Nagar','Devanahalli','Bagalur','Jalahalli','Kodigehalli','Hunasamaranahalli'],
   intro='Our studio is on Kogilu Main Road, Yelahanka – so North Bangalore is home ground for us. We reach most sites in North Bangalore within a short drive, which means quicker site visits, faster measurements and closer supervision while work is going on.',
   proj=['luxury-3bhk-apartment','vidyaranyapura-home','mattikere-home','sultan-palya-home'],
   faq=[('Is your office near Yelahanka?','Yes. Our studio is on 4th Cross Main, Kogilu Main Road, near Sangita Mobiles, Kogilu, Yelahanka – you are welcome to visit and see materials.'),
        ('Do you work on new apartments near the airport road?','Yes – new apartments and villas around Hebbal, Thanisandra, Hennur, Devanahalli and Bagalur. We can start planning as soon as you get your keys.')]),
- dict(slug='interior-designers-east-bangalore',name='East Bangalore',img='kitchen-l-shape',
+ dict(slug='interior-designers-east-bangalore',name='East Bangalore',img='modular-kitchen',
   areas=['Whitefield','KR Puram','Marathahalli','Mahadevapura','Brookefield','Kadugodi','Varthur','Bellandur','Sarjapur Road','Hoodi','Hoskote','Indiranagar','CV Raman Nagar'],
   intro='From apartments in Whitefield and Marathahalli to independent houses in Hoskote, we design and build complete interiors across East Bangalore – homes as well as offices and commercial spaces.',
   proj=['living-and-study-room-project','living-room-and-tv-unit-project'],
   faq=[('Do you do office and commercial interiors in Whitefield?','Yes. Along with homes, we design offices, studios and commercial spaces – planning, furniture, false ceiling, lighting and finishing.'),
        ('Do you visit Hoskote and Sarjapur Road?','Yes – the free site visit covers these areas too.')]),
- dict(slug='interior-designers-south-bangalore',name='South Bangalore',img='master-bedroom',
+ dict(slug='interior-designers-south-bangalore',name='South Bangalore',img='bedroom-false-ceiling',
   areas=['Jayanagar','JP Nagar','BTM Layout','HSR Layout','Koramangala','Banashankari','Basavanagudi','Electronic City','Bannerghatta Road','Kanakapura Road','Hulimavu','Begur','Uttarahalli'],
   intro='We design and execute full home interiors across South Bangalore – modular kitchens, wardrobes, pooja units, false ceilings and complete homes, for apartments, independent houses and villas.',
   proj=[],
@@ -453,7 +453,7 @@ hub_faq=[('Which areas of Bangalore do you cover?','All of Bengaluru – North, 
  ('How much does home interior cost in Bangalore?','Full home interiors with us start from about ₹7 lakh and go up to luxury interiors. The cost depends on home size, rooms and finishes.'),
  ('Do you work outside Bangalore?','Our focus is Bengaluru. For other places, call us and we will tell you honestly whether we can take it up.')]
 seo['interior-designers-bangalore.html']=head('Interior Designers in Bangalore – Areas We Serve | Home Scape Interiors','Interior designers in Bangalore serving North, East, South and West Bengaluru. Free site visit, free 3D design. Full home interiors from ₹7 lakh to luxury.','interior-designers-bangalore.html','og')+schema()+faqschema(hub_faq)+header('')+ \
- page_hero('living-room-cove','Areas we serve','Interior designers across Bangalore','From our studio in Kogilu, Yelahanka, we design and build homes all over Bengaluru – apartments, independent houses, villas and offices.')+f"""
+ page_hero('tv-wall-panel','Areas we serve','Interior designers across Bangalore','From our studio in Kogilu, Yelahanka, we design and build homes all over Bengaluru – apartments, independent houses, villas and offices.')+f"""
 <section class="band"><div class="wrap"><h2>Choose your area</h2><div class="rooms">{zlinks}</div></div></section>
 <section class="band soft"><div class="wrap"><div class="head"><div><h2>Completed projects</h2></div><a class="more" href="projects.html">All projects →</a></div><div class="pgrid">{''.join(pcard(p) for p in BLR[:6])}</div></div></section>
 <section class="band"><div class="wrap faq"><h2>Questions</h2>{faq(hub_faq)}</div></section>
@@ -463,8 +463,8 @@ cost_faq=[('What is the starting cost for full home interiors?','Full home inter
  ('Can I do interiors in stages?','Yes. Many clients start with the kitchen and wardrobes and add the TV unit, pooja unit and ceiling later.'),
  ('Do you give a written quotation?','Yes – an item-wise quotation after the free site visit and 3D design, so you know exactly what you are paying for.')]
 FACT=[('Home size and rooms','A 2BHK, 3BHK or villa – and whether you do every room or only the kitchen and wardrobes.'),('Materials','Plywood grade, board type and wet-area materials for kitchens and bathrooms.'),('Finishes','Laminate, acrylic, veneer, lacquer and glass – each has a different price and look.'),('Hardware','Hinges, channels, baskets and fittings – standard or premium brands.'),('False ceiling and lighting','Area of ceiling, cove lights, profile lights and fittings.'),('Custom and luxury work','Panelling, backlit units, special stone, wallpaper and loose furniture.')]
-seo['interior-design-cost-bangalore.html']=head('Interior Design Cost in Bangalore – From ₹7 Lakh to Luxury | Home Scape Interiors','How much do home interiors cost in Bangalore? Full home interiors from about ₹7 lakh up to luxury. What changes the price, and how to get an item-wise quotation.','interior-design-cost-bangalore.html','kitchen-l-shape')+schema()+faqschema(cost_faq)+header('')+ \
- page_hero('kitchen-l-shape','Cost guide','Interior design cost in Bangalore','Full home interiors with us start from about ₹7 lakh. From smart-budget homes to luxury – here is what decides the price.')+f"""
+seo['interior-design-cost-bangalore.html']=head('Interior Design Cost in Bangalore – From ₹7 Lakh to Luxury | Home Scape Interiors','How much do home interiors cost in Bangalore? Full home interiors from about ₹7 lakh up to luxury. What changes the price, and how to get an item-wise quotation.','interior-design-cost-bangalore.html','modular-kitchen')+schema()+faqschema(cost_faq)+header('')+ \
+ page_hero('modular-kitchen','Cost guide','Interior design cost in Bangalore','Full home interiors with us start from about ₹7 lakh. From smart-budget homes to luxury – here is what decides the price.')+f"""
 <section class="band"><div class="wrap"><h2>What decides the cost</h2><div class="why">{''.join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in FACT)}</div>
 <p class="lead" style="margin-top:24px;max-width:70ch">Every home is different, so we don't give one fixed rate. After a free site visit we prepare a 3D design and an item-wise quotation that matches your budget.</p>
 <p style="margin-top:18px"><a class="btn p" href="#contact">Get my free quotation</a></p></div></section>
