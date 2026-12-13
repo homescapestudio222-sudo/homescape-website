@@ -80,7 +80,7 @@ def header(cur):
 <button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
 <ul class="menu">
 <li>{a('index.html#rooms','Rooms ▾')}<ul>{rooms}</ul></li>
-<li>{a('photos.html','Projects ▾')}<ul><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Completed 3D designs')}</li></ul></li>
+<li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Completed 3D designs')}</li></ul></li>
 <li>{a('services.html','Services')}</li>
 <li>{a('reviews.html','Reviews')}</li>
 <li>{a('index.html#contact','Contact')}</li>
@@ -119,7 +119,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -323,9 +323,76 @@ for r in ROOMS:
 <section class="band"><div class="wrap"><h2>Other rooms</h2><div class="rooms">{''.join(f'<a href="{o["slug"]}.html"><img loading="lazy" src="img/{o["img"]}.jpg" alt=""><span>{o["name"]}<small>See designs →</small></span></a>' for o in ROOMS if o is not r)}</div></div></section>
 ''' + contact() + footer()
 
-out=os.path.dirname(os.path.abspath(__file__))
-for n,s in pages.items(): open(os.path.join(out,n),'w').write(s)
+out_dir=os.path.dirname(os.path.abspath(__file__))
+for n,s in pages.items(): open(os.path.join(out_dir,n),'w').write(s)
 # sitemap + robots
-open(os.path.join(out,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in pages)+'</urlset>\n')
-open(os.path.join(out,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in pages)+'</urlset>\n')
+open(os.path.join(out_dir,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 print('built', len(pages), 'pages')
+
+# ---------- PROJECTS (auto from projects/<folder>/) ----------
+import re, glob, shutil, urllib.parse
+IMG_EXT=('.jpg','.jpeg','.png','.webp'); VID_EXT=('.mp4','.webm','.mov','.m4v')
+def slugify(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-') or 'project'
+meta={}
+for f in glob.glob(os.path.join(_dir,'content','projects','*.json')):
+    try:
+        m=json.load(open(f)); meta[m.get('folder','').strip().lower()]=m
+    except Exception as e: print('skip',f,e)
+try:
+    from PIL import Image, ImageOps
+except Exception: Image=None
+projects=[]
+pdir=os.path.join(_dir,'projects')
+for d in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
+    full=os.path.join(pdir,d)
+    if not os.path.isdir(full): continue
+    files=sorted(os.listdir(full), key=lambda x:x.lower())
+    imgs=[x for x in files if x.lower().endswith(IMG_EXT)]
+    vids=[x for x in files if x.lower().endswith(VID_EXT)]
+    if not imgs and not vids: continue
+    m=meta.get(d.strip().lower(),{})
+    slug=slugify(d); gen=os.path.join(_dir,'_gen',slug); os.makedirs(gen,exist_ok=True)
+    out=[]
+    for i,x in enumerate(imgs):
+        dst=os.path.join(gen,f'{i+1:03d}.jpg')
+        if not os.path.exists(dst):
+            if Image:
+                try:
+                    im=ImageOps.exif_transpose(Image.open(os.path.join(full,x))).convert('RGB'); im.thumbnail((1600,1600)); im.save(dst,quality=80,progressive=True)
+                except Exception as e: print('img fail',x,e); continue
+            else: shutil.copy(os.path.join(full,x),dst)
+        out.append(f'_gen/{slug}/{i+1:03d}.jpg')
+    vv=['projects/'+urllib.parse.quote(d)+'/'+urllib.parse.quote(x) for x in vids]
+    cover=m.get('cover') or (out[0] if out else '')
+    projects.append(dict(slug=slug,title=m.get('title') or d,area=m.get('area',''),kind=m.get('type',''),desc=m.get('description',''),cover=cover,imgs=out,vids=vv,order=m.get('order',0)))
+projects.sort(key=lambda p:(-int(p['order'] or 0),p['title']))
+
+def pcard(p):
+    sub=' · '.join(x for x in [p['kind'],p['area']] if x)
+    return f'<a class="pcard" href="project-{p["slug"]}.html"><img loading="lazy" src="{E(p["cover"])}" alt="{E(p["title"])}"><div><h3>{E(p["title"])}</h3><p>{E(sub)}</p><small>{len(p["imgs"])} photos{f" · {len(p["vids"])} videos" if p["vids"] else ""}</small></div></a>'
+
+plist = '<div class="pgrid">'+''.join(pcard(p) for p in projects)+'</div>' if projects else '<div class="empty"><h3>Projects are being added</h3><p>Full photo and video stories of our finished homes will appear here soon.</p></div>'
+pages_p={}
+pages_p['projects.html']=head('Completed Projects – Home Scape Interiors Bangalore','Completed home interior projects by Home Scape Interiors across Bangalore – photos and videos of each home.','projects.html')+header('projects.html')+page_hero('kids-bedroom' if True else '','Completed projects','Completed projects','Each home, its own story – photos and videos from start to finish.')+f'<section class="band"><div class="wrap">{plist}</div></section>'+contact()+footer()
+for p in projects:
+    sub=' · '.join(x for x in [p['kind'],p['area']] if x)
+    gal=''.join(f'<figure data-src="{s}" data-cap="{E(p["title"])}" data-room=""><img loading="lazy" src="{s}" alt="{E(p["title"])} – photo {i+1}"></figure>' for i,s in enumerate(p['imgs']))
+    vids=''.join(f'<article class="vid"><video controls preload="metadata" playsinline><source src="{v}"></video></article>' for v in p['vids'])
+    others=[o for o in projects if o is not p][:3]
+    pages_p[f'project-{p["slug"]}.html']=head(f'{p["title"]} – Home Scape Interiors',f'{p["title"]}{(" – "+sub) if sub else ""}. Interior project by Home Scape Interiors, Bangalore. {p["desc"][:120]}',f'project-{p["slug"]}.html')+header('projects.html')+ \
+     f'<section class="ph"><img src="{E(p["cover"])}" alt=""><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / <a href="projects.html">Projects</a></div><h1>{E(p["title"])}</h1>{f"<p class=lead>{E(sub)}</p>" if sub else ""}</div></section>'+ \
+     (f'<section class="band"><div class="wrap"><p class="lead" style="max-width:75ch">{E(p["desc"])}</p></div></section>' if p['desc'] else '')+ \
+     (f'<section class="band soft"><div class="wrap"><h2>Photos</h2><div class="gal pg">{gal}</div></div></section>' if gal else '')+ \
+     (f'<section class="band"><div class="wrap"><h2>Videos</h2><div class="vids">{vids}</div></div></section>' if vids else '')+ \
+     (f'<section class="band soft"><div class="wrap"><div class="head"><div><h2>More projects</h2></div><a class="more" href="projects.html">All projects →</a></div><div class="pgrid">{"".join(pcard(o) for o in others)}</div></div></section>' if others else '')+contact()+footer()
+for n,s in pages_p.items(): open(os.path.join(out_dir,n),'w').write(s)
+# add projects strip to home + sitemap
+if projects:
+    h=open(os.path.join(out_dir,'index.html')).read()
+    strip=f'<section class="band"><div class="wrap"><div class="head"><div><h2>Completed projects</h2><p class="lead">Every home, its own story.</p></div><a class="more" href="projects.html">All projects →</a></div><div class="pgrid">{"".join(pcard(p) for p in projects[:6])}</div></div></section>\n'
+    h=h.replace('<section class="band soft"><div class="wrap">\n<div class="head"><div><h2>Completed project photos</h2>',strip+'<section class="band soft"><div class="wrap">\n<div class="head"><div><h2>Completed project photos</h2>',1)
+    open(os.path.join(out_dir,'index.html'),'w').write(h)
+allp=list(pages)+list(pages_p)
+open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
+print('projects',len(projects))

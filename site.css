@@ -222,3 +222,9 @@ dialog p{color:#fff;text-align:center;margin:10px 0 0}
 @media(max-width:700px){.mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:40;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
 .mbar a{display:flex;align-items:center;justify-content:center;min-height:54px;font-weight:600;text-decoration:none;background:#2e2824;color:#fff}
 .mbar a+a{background:#25d366;color:#fff}.fab{display:none}body{padding-bottom:54px}}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit}
+.pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}.pcard:hover img{transform:scale(1.04)}
+.pcard div{padding:14px 16px 16px}.pcard h3{font:400 20px/1.2 "Noto Serif",Georgia,serif;margin-bottom:4px}.pcard p{color:var(--mute);margin:0;font-size:14.5px}.pcard small{color:var(--acc);font-weight:600}
+@media(max-width:900px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.gal.pg{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:700px){.gal.pg{grid-template-columns:repeat(2,minmax(0,1fr))}}
