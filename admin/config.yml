@@ -89,6 +89,7 @@ collections:
           - {label: "YouTube channel link", name: youtube, widget: string, required: false}
           - {label: "Google rating (e.g. 4.9)", name: google_rating, widget: string}
           - {label: "Number of Google reviews", name: google_count, widget: string}
+          - {label: "Completed projects (number shown on home page)", name: completed_projects, widget: string, required: false}
           - {label: "Google reviews link", name: google_reviews_url, widget: string}
   - name: projects
     label: "Project details (name, area, description)"
