@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://homescapeinteriors.in/sitemap.xml

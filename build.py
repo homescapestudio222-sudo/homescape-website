@@ -1,0 +1,331 @@
+#!/usr/bin/env python3
+"""Builds the Home Scape Interiors site from data.json. Run: python3 build.py"""
+import json, html, os
+_dir = os.path.dirname(os.path.abspath(__file__))
+D = {}
+for _n in ['settings','photos','videos','designs','reviews']:
+    D.update(json.load(open(os.path.join(_dir,'content',_n+'.json'))))
+E = html.escape
+PH, WA = D['phone'], D['phone_raw']
+SITE = 'https://homescapeinteriors.in/'
+WALINK = f"https://wa.me/{WA}?text=" + "Hi%20Home%20Scape%2C%20I%20want%20a%20free%20site%20visit%20and%203D%20design"
+
+ROOMS = [
+ dict(k='living', slug='living-room-interiors', name='Living room', nav='Living room & TV unit', img='living-foyer',
+  h1='Living room interior design in Bangalore', kn='ಲಿವಿಂಗ್ ರೂಮ್ ಇಂಟೀರಿಯರ್',
+  intro='The living room is the first thing guests see. We plan the TV wall, false ceiling, lighting, foyer storage and wall finishes together, so the whole room looks finished – not pieced together.',
+  items=['TV units and back-lit TV walls','False ceiling with cove and profile lights','Wall panelling, wallpaper and feature walls','Foyer shoe racks and crockery units','Partitions and display shelves'],
+  faq=[('How much does a living room interior cost?','It depends on the size of the room and the items you choose – TV unit, ceiling, panelling, lighting. After a free site visit we give an item-wise quotation so you see the cost of each item.'),('Can you do only the TV unit?','Yes. You can start with one item and add the rest later.')]),
+ dict(k='kitchen', slug='modular-kitchen-bangalore', name='Modular kitchen', nav='Modular kitchen', img='modular-kitchen',
+  h1='Modular kitchen designers in Bangalore', kn='ಮಾಡ್ಯುಲರ್ ಕಿಚನ್',
+  intro='We design kitchens around how you cook – where the stove, sink and fridge go, how much storage you need, and what is easy to clean. L-shaped, U-shaped, parallel and straight kitchens for apartments and independent houses.',
+  items=['L, U, parallel and straight layouts','Handle-less drawers and soft-close fittings','Tall units, pantry pull-outs and corner solutions','Glass and tinted-glass upper shutters','Chimney, hob and profile lighting work'],
+  faq=[('Which material is best for a modular kitchen?','We explain the options – plywood grades, laminate, acrylic and other finishes – with their prices in the quotation, so you choose what fits your budget.'),('Do you do kitchens for independent houses?','Yes – apartments, independent houses and villas.')]),
+ dict(k='bedroom', slug='bedroom-wardrobe-design', name='Bedroom & wardrobes', nav='Bedroom & wardrobes', img='bedroom-false-ceiling',
+  h1='Bedroom and wardrobe design in Bangalore', kn='ಬೆಡ್‌ರೂಮ್ & ವಾರ್ಡ್ರೋಬ್',
+  intro='Wardrobes made to the exact size of your wall, with lofts up to the ceiling. Master bedrooms, kids rooms and guest rooms – with beds, dressing units, study tables and ceiling designs.',
+  items=['Sliding and hinged wardrobes with lofts','Storage beds and headboard panels','Dressing units with lit mirrors','Kids room wardrobes and study tables','Bedroom false ceilings and lighting'],
+  faq=[('Sliding or hinged wardrobe – which is better?','Sliding saves space in smaller rooms; hinged gives full access inside. We suggest the right one after seeing your room.'),('Can you design a kids room?','Yes – playful wardrobes, study tables and safe, rounded details.')]),
+ dict(k='pooja', slug='pooja-unit-design', name='Pooja unit', nav='Pooja unit & pooja room', img='pooja-unit-backlit',
+  h1='Pooja unit and pooja room design in Bangalore', kn='ಪೂಜಾ ಯೂನಿಟ್ / ದೇವರ ಮನೆ',
+  intro='A calm, beautiful place for daily prayer. Wall-mounted pooja units for apartments and full pooja rooms for independent houses – with glass doors, back-lit panels, marble and soft lighting.',
+  items=['Wall-mounted pooja units for flats','Pooja rooms with glass or carved doors','Back-lit marble and stone panels','Bell, diya and storage drawers','Warm, soft lighting'],
+  faq=[('Can a pooja unit fit in a small flat?','Yes – a wall-mounted unit needs very little space and can be placed in the living or dining area.'),('Do you follow Vastu?','Tell us your preferences at the site visit and we plan the direction and placement with you.')]),
+ dict(k='bath', slug='bathroom-utility-interiors', name='Bathroom & utility', nav='Bathroom & utility', img='bathroom-vanity',
+  h1='Bathroom vanity and utility area interiors', kn='ಬಾತ್‌ರೂಮ್ & ಯುಟಿಲಿಟಿ',
+  intro='Small spaces that get used every day. Vanity units with LED mirrors, wash-area counters, utility storage and wall tiles – planned so they stay neat and easy to clean.',
+  items=['Vanity units with LED mirrors','Utility counters with granite tops','Washing machine and storage units','Designer wall tiles','Balcony and wash-area storage'],
+  faq=[('Do you use water-resistant materials?','Yes – for bathrooms and utility areas we use materials suited to wet areas, explained in the quotation.')]),
+]
+RMAP = {r['k']: r for r in ROOMS}
+
+def head(title, desc, path, img='og'):
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{E(title)}</title>
+<meta name="claude:search" content="Multi-page website for Home Scape Interiors, an interior design studio in Bangalore. Pages for completed project photos, videos, 3D designs, services, client reviews and rooms such as kitchen, bedroom and pooja unit, with a free site visit enquiry form that opens WhatsApp. Clean white layout with big photos and the brand's coral, blue and gold.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{SITE}{'' if path=='index.html' else path}">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{SITE}img/{img}.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="img/icon.png">
+<link rel="artifact-thumbnail" href="img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+'''
+
+def schema():
+    s = {"@context":"https://schema.org","@type":"InteriorDesigner","name":"Home Scape Interiors",
+      "alternateName":["Homescape Interiors","Homescape Interior Bangalore","ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್"],
+      "url":SITE,"logo":SITE+"img/logo.png","image":SITE+"img/og.jpg","telephone":"+91-"+WA[2:],
+      "address":{"@type":"PostalAddress","streetAddress":"4th Cross Main, Kogilu Main Road, Near Sangita Mobiles, Kogilu","addressLocality":"Yelahanka, Bengaluru","addressRegion":"Karnataka","postalCode":"560064","addressCountry":"IN"},
+      "areaServed":{"@type":"City","name":"Bengaluru"},
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":D['google_rating'],"reviewCount":D['google_count']},
+      "sameAs":["https://www.instagram.com/"+D['instagram']+"/"]}
+    return '<script type="application/ld+json">'+json.dumps(s,ensure_ascii=False)+'</script>\n'
+
+def header(cur):
+    def a(href,label):
+        return f'<a href="{href}"{" aria-current=page" if href==cur else ""}>{label}</a>'
+    rooms = ''.join(f'<li>{a(r["slug"]+".html",r["nav"])}</li>' for r in ROOMS)
+    return f'''</head>
+<body>
+<div class="top"><span>Interior designers near you in Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a href="tel:+{WA}">Call {PH}</a></div>
+<header><div class="wrap">
+<a class="brand" href="index.html" aria-label="Home Scape Interiors – home"><img class="b" src="img/logo.png" alt="Home Scape Interiors" width="182" height="50"><img class="w" src="img/logo-white.png" alt="Home Scape Interiors" width="182" height="50"></a>
+<button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
+<ul class="menu">
+<li>{a('index.html#rooms','Rooms ▾')}<ul>{rooms}</ul></li>
+<li>{a('photos.html','Projects ▾')}<ul><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Completed 3D designs')}</li></ul></li>
+<li>{a('services.html','Services')}</li>
+<li>{a('reviews.html','Reviews')}</li>
+<li>{a('index.html#contact','Contact')}</li>
+</ul>
+<a class="btn p" href="index.html#contact">Book free site visit</a>
+</div></header>
+'''
+
+def form(title='Book a FREE site visit'):
+    return f'''<form class="formcard lead" data-wa="{WA}">
+<h3>{title}</h3><p class="sub">Free 3D design included. We reply on WhatsApp.</p>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Phone number<input name="phone" type="tel" inputmode="tel" required autocomplete="tel"></label>
+<div class="two"><label>Home type<select name="type"><option>Apartment</option><option>Independent house</option><option>Villa</option></select></label>
+<label>Size<select name="bhk"><option>1BHK</option><option selected>2BHK</option><option>3BHK</option><option>4BHK+</option></select></label></div>
+<label>Area in Bangalore<input name="area" required placeholder="e.g. Hebbal, Jayanagar"></label>
+<button class="btn p" type="submit">Get free site visit</button>
+<small>Opens WhatsApp with your details – just press send.</small>
+</form>'''
+
+def contact():
+    return f'''<section class="band cta" id="contact"><div class="wrap">
+<div><h2>Let's design your home</h2>
+<p class="lead">Free site visit anywhere in Bangalore. See your home in 3D before work starts – then decide.</p>
+<p class="kn" style="font-weight:700;font-size:19px;color:var(--acc)">ನಾವು ಬೆಂಗಳೂರಲ್ಲೇ ಇದ್ದೀವಿ – ಒಂದು ಕಾಲ್ ಮಾಡಿ.</p>
+<dl><div><dt>Phone & WhatsApp</dt><dd><a href="tel:+{WA}">{PH}</a></dd></div>
+<div><dt>Studio</dt><dd>{E(D['address'])}</dd></div>
+<div><dt>Instagram</dt><dd><a href="https://www.instagram.com/{D['instagram']}/">@{D['instagram']}</a></dd></div>
+<div><dt>Directions</dt><dd><a href="{D['google_reviews_url']}">Open in Google Maps</a></dd></div></dl></div>
+{form()}
+</div></section>
+'''
+
+def footer():
+    rooms=''.join(f'<li><a href="{r["slug"]}.html">{r["nav"]}</a></li>' for r in ROOMS)
+    return f'''<footer><div class="wrap">
+<div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p></div>
+<div><h4>Rooms</h4><ul>{rooms}</ul></div>
+<div><h4>Our work</h4><ul><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li></ul></div>
+<div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li>{E(D['address'])}</li></ul></div>
+<div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
+</div></footer>
+<a class="fab" aria-label="Chat on WhatsApp" href="{WALINK}"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<nav class="mbar" aria-label="Quick contact"><a href="tel:+{WA}">Call now</a><a href="{WALINK}">WhatsApp</a></nav>
+<dialog id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
+<script src="site.js"></script>
+</body>
+</html>
+'''
+
+def fig(p):
+    c=E(p['t']); s=E(p['src']); return f'<figure data-src="{s}" data-cap="{c}" data-room="{p["room"]}"><img loading="lazy" src="{s}" alt="{c} – Home Scape Interiors Bangalore"><figcaption>{c}</figcaption></figure>'
+
+def vid(v):
+    po=f' poster="{E(v["poster"])}"' if v.get('poster') else ''
+    return f'<article class="vid"><video controls preload="{"none" if po else "metadata"}" playsinline{po}><source src="{E(v["src"])}" type="video/mp4"></video><div><h3>{E(v["t"])}</h3><p>{E(v.get("d",""))}</p></div></article>'
+
+def rev(r):
+    pic = f'<img src="{E(r["photo"])}" alt="">' if r.get('photo') else f'<span class="av">{E(r["name"][:1])}</span>'
+    proj = f'<img loading="lazy" src="{E(r["project"])}" alt="Project of {E(r["name"])}">' if r.get('project') else ''
+    return f'<article class="rev"><div class="who">{pic}<div><b>{E(r["name"])}</b><small>{E(r.get("area",""))}</small></div></div><div class="stars" aria-label="{r.get("stars",5)} stars">{"★"*int(r.get("stars",5))}</div><p>{E(r["text"])}</p>{proj}</article>'
+
+def rating_box():
+    return f'<div class="rating"><b>{D["google_rating"]}</b><div><div class="stars" aria-hidden="true">★★★★★</div><div>Rated {D["google_rating"]} out of 5 from {D["google_count"]} reviews on Google</div></div><a class="btn g" style="margin-left:auto" href="{D["google_reviews_url"]}">Read Google reviews</a></div>'
+
+def faq(items):
+    return ''.join(f'<details{" open" if i==0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i,(q,a) in enumerate(items))
+
+STEPS='''<div class="steps">
+<div><h3>Call or WhatsApp</h3><p>Tell us your home type, size and what you want done.</p></div>
+<div><h3>Free site visit</h3><p>We come to your home anywhere in Bangalore and take measurements.</p></div>
+<div><h3>Free 3D design</h3><p>See every room in 3D and change anything before work starts.</p></div>
+<div><h3>Clear quotation</h3><p>Item-wise rates, materials and finishes in writing – easy to compare.</p></div>
+<div><h3>Work & handover</h3><p>Our team makes and fits everything and hands over a finished home.</p></div>
+</div>'''
+
+SERVICES=[('modular-kitchen','Modular kitchens','Layouts planned around how you cook.',['L, U & parallel kitchens','Tall units & pull-outs','Chimney & hob work'],'modular-kitchen-bangalore.html'),
+('bedroom-false-ceiling','Wardrobes & bedrooms','Made to the exact size of your wall.',['Sliding & hinged wardrobes','Storage beds','Kids rooms'],'bedroom-wardrobe-design.html'),
+('living-foyer','Living room & TV units','TV walls, panelling and foyer storage.',['Back-lit TV walls','Wall panelling','Crockery & shoe units'],'living-room-interiors.html'),
+('pooja-unit-backlit','Pooja units & rooms','A calm, beautiful place for prayer.',['Wall-mounted units','Glass-door pooja rooms','Back-lit marble'],'pooja-unit-design.html'),
+('kids-bedroom','False ceiling & lighting','Ceilings that change how a room feels.',['Gypsum ceilings','Cove & profile lights','Fan-centre designs'],'services.html#ceiling'),
+('bathroom-vanity','Full home turnkey','One team from design to handover.',['Design & 3D','Carpentry & ceiling','Painting & finishing'],'services.html#turnkey')]
+
+def svc_cards(n=6):
+    return '<div class="svc">'+''.join(f'<article><img loading="lazy" src="img/{i}.jpg" alt="{E(t)}"><div><h3>{E(t)}</h3><p>{E(p)}</p><ul>{"".join(f"<li>{E(x)}</li>" for x in l)}</ul><p style="margin:12px 0 0"><a class="more" href="{h}">Explore →</a></p></div></article>' for i,t,p,l,h in SERVICES[:n])+'</div>'
+
+def page_hero(img,crumb,h1,lead,kn=''):
+    return f'<section class="ph"><img src="img/{img}.jpg" alt=""><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / {crumb}</div><h1>{E(h1)}</h1>{f"<p class=kn style=font-weight:700;font-size:20px;color:#f3d9c9>{kn}</p>" if kn else ""}<p class="lead">{E(lead)}</p></div></section>\n'
+
+pages={}
+
+# ---------- HOME ----------
+gal = ''.join(fig(p) for p in D['photos'][:8])
+rooms_tiles = ''.join(f'<a href="{r["slug"]}.html"><img loading="lazy" src="img/{r["img"]}.jpg" alt="{r["name"]} interiors"><span>{r["name"]}<small>See designs →</small></span></a>' for r in ROOMS)
+revs = ''.join(rev(r) for r in D['reviews'][:3])
+home_faq=[('Do you give a free site visit and 3D design?','Yes. We visit your home anywhere in Bangalore, take measurements and prepare a 3D design free of cost, so you can see the look before work starts.'),
+('Which areas of Bangalore do you work in?','All over Bangalore. Our studio is on Kogilu Main Road, Yelahanka, and our team visits homes across the city – North, South, East and West Bangalore.'),
+('Do you do only kitchens, or the full home?','Both. You can do one item such as a modular kitchen or wardrobe, or the full home: kitchen, wardrobes, TV unit, pooja unit, false ceiling, lighting and finishing.'),
+('How do I get a quotation?',f'Call or WhatsApp {PH}. We visit, measure, share the 3D design and give a clear item-wise quotation that you can compare with others.')]
+IG='\n<section class="band"><div class="wrap">\n<div class="head"><div><h2>Follow our work on Instagram</h2><p class="lead">New projects, reels and before-and-afters every week.</p></div><a class="btn p" href="https://www.instagram.com/{ig}/">Follow @{ig}</a></div>\n<div class="ig">{tiles}</div>\n</div></section>\n'
+pages['index.html'] = head('Home Scape Interiors – Interior Designers Near You in Bangalore','Home Scape Interiors – interior designers near you in Bangalore. Free site visit and free 3D design. Modular kitchens, wardrobes, pooja units, false ceilings and full home interiors.','index.html') + schema() + \
+'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in home_faq]})+'</script>\n' + header('index.html') + f'''
+<section class="hero"><div class="slides"><img src="img/living-foyer.jpg" alt="Living room interior with cove-lit false ceiling by Home Scape Interiors" fetchpriority="high"><img src="img/modular-kitchen.jpg" alt="" loading="lazy"><img src="img/bedroom-false-ceiling.jpg" alt="" loading="lazy"><img src="img/kids-bedroom.jpg" alt="" loading="lazy"></div><div class="wrap band">
+<div><h1>Interior designers <em>near you</em> in Bangalore</h1>
+<p class="kn">ನಾವು ಬೆಂಗಳೂರಲ್ಲೇ ಇದ್ದೀವಿ – ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್, ಫ್ರೀ 3D ಡಿಸೈನ್</p>
+<p class="lead">Beautiful, practical interiors for apartments, independent houses and villas. We come to your home, design it in 3D for free, and you decide only when you love it.</p>
+<ul class="ticks"><li>Free site visit</li><li>Free 3D design</li><li>Item-wise quotation</li><li>All over Bangalore</li></ul></div>
+{form()}
+</div></section>
+<div class="strip">
+<div><span class="dot" style="background:#e4605e">1</span><div><b>Free site visit</b><span>Anywhere in Bangalore</span></div></div>
+<div><span class="dot" style="background:var(--blue)">3D</span><div><b>Free 3D design</b><span>See it before we build</span></div></div>
+<div><span class="dot" style="background:var(--gold)">₹</span><div><b>Item-wise quote</b><span>Easy to compare</span></div></div>
+<div><span class="dot" style="background:#2e2824">★</span><div><b>{D["google_rating"]} on Google</b><span>{D["google_count"]} reviews</span></div></div>
+</div>
+
+
+<section class="areas-band"><div class="marq" aria-label="Areas we serve"><div><span>Yelahanka</span><span>Hebbal</span><span>Jakkur</span><span>Vidyaranyapura</span><span>Sahakar Nagar</span><span>Thanisandra</span><span>Hennur</span><span>RT Nagar</span><span>Jayanagar</span><span>JP Nagar</span><span>Rajajinagar</span><span>Malleshwaram</span><span>Indiranagar</span><span>Whitefield</span><span>Electronic City</span><span>Devanahalli</span><span>Bagalur</span><span>Kogilu</span><span>Yelahanka</span><span>Hebbal</span><span>Jakkur</span><span>Vidyaranyapura</span><span>Sahakar Nagar</span><span>Thanisandra</span><span>Hennur</span><span>RT Nagar</span><span>Jayanagar</span><span>JP Nagar</span><span>Rajajinagar</span><span>Malleshwaram</span><span>Indiranagar</span><span>Whitefield</span><span>Electronic City</span><span>Devanahalli</span><span>Bagalur</span><span>Kogilu</span></div></div></section>
+<section class="band" id="rooms"><div class="wrap">
+<div class="head"><div><h2>Design ideas for every room</h2><p class="lead">Pick a room to see our finished work and what we can do for you.</p></div></div>
+<div class="rooms">{rooms_tiles}</div>
+</div></section>
+
+<section class="band soft"><div class="wrap">
+<div class="head"><div><h2>Completed project photos</h2><p class="lead">Real homes we have finished in Bangalore – no stock photos.</p></div><a class="more" href="photos.html">See all photos →</a></div>
+<div class="gal">{gal}</div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+<div class="head"><div><h2>Completed project videos</h2><p class="lead">Walk through finished homes – before and after.</p></div><a class="more" href="videos.html">All videos →</a></div>
+<div class="vids">{''.join(vid(v) for v in D['videos'][:3])}</div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+<img loading="lazy" src="img/bedroom-false-ceiling.jpg" alt="Bedroom with false ceiling and wardrobe">
+<div><h2>See your home in 3D – free</h2><p class="lead">Before any work starts, we design your rooms in 3D – colours, materials, lights and storage. Change anything until it feels right. Then we build exactly what you saw.</p>
+<ul class="list"><li>Every room planned to your measurements</li><li>Choose finishes and colours on screen</li><li>No cost, no commitment</li></ul>
+<p style="margin-top:24px"><a class="btn p" href="3d-designs.html">View completed 3D designs</a></p></div>
+</div></section>
+
+
+<section class="band"><div class="wrap">
+<div class="head"><div><h2>Why families choose <em>Home Scape</em></h2><p class="lead">Simple promises we keep on every home.</p></div></div>
+<div class="why">
+<div><h3>We come to you</h3><p>Free site visit anywhere in Bangalore – we measure and listen before we design.</p></div>
+<div><h3>See it before you pay</h3><p>Free 3D design of your rooms. Change colours, finishes and layout until you love it.</p></div>
+<div><h3>No hidden costs</h3><p>Item-wise quotation with materials written down, so you can compare line by line.</p></div>
+<div><h3>One team, start to finish</h3><p>Design, carpentry, ceiling, lighting and finishing handled by one team and one contact.</p></div>
+<div><h3>Visit our studio</h3><p>Come to our studio on Kogilu Main Road, Yelahanka and talk to the designers in person.</p></div>
+<div><h3>Architect partner</h3><p>Building new? EPIC Architect Design Studio plans the house and interiors together.</p></div>
+</div></div></section>
+<section class="band soft"><div class="wrap">
+<div class="head"><div><h2>How it works</h2><p class="lead kn">ಮೊದಲು ನೋಡಿ, ಆಮೇಲೆ ನಿರ್ಧಾರ ಮಾಡಿ.</p></div></div>
+{STEPS}
+</div></section>
+
+<section class="band"><div class="wrap">
+<div class="head"><div><h2>Our services</h2><p class="lead">One item or the full home – designed, made and fitted by one team.</p></div><a class="more" href="services.html">All services →</a></div>
+{svc_cards()}
+</div></section>
+
+
+<section class="band soft"><div class="wrap">
+<div class="head"><div><h2>Finishes you can choose</h2><p class="lead">We show you samples at the site visit and in the 3D design. Each finish is priced separately in the quotation.</p></div></div>
+<div class="mats">
+<div><i style="background:linear-gradient(135deg,#e9e1d6,#d8cbb9)"></i><h3>Laminate</h3><p>Hard-wearing, many colours and wood textures. Value for money.</p></div>
+<div><i style="background:linear-gradient(135deg,#ffffff,#e6e2dc)"></i><h3>Acrylic gloss</h3><p>Mirror-like shine for modern kitchens and wardrobes.</p></div>
+<div><i style="background:linear-gradient(135deg,#5b5f63,#2f3235)"></i><h3>Tinted glass</h3><p>Glass shutters with aluminium profile for uppers and display.</p></div>
+<div><i style="background:linear-gradient(135deg,#b88a5c,#8a6038)"></i><h3>Veneer</h3><p>Real wood look for premium living rooms and doors.</p></div>
+<div><i style="background:linear-gradient(135deg,#efe7dc,#d6c3a5)"></i><h3>Marble & stone panels</h3><p>Back-lit feature walls for pooja and TV units.</p></div>
+<div><i style="background:linear-gradient(90deg,#2b2622 0 40%,#ffd88a 40% 46%,#2b2622 46%)"></i><h3>Profile lighting</h3><p>LED profiles in ceilings, shelves and kitchen counters.</p></div>
+</div></div></section>
+<section class="band"><div class="wrap">
+<div class="head"><div><h2>What our clients say</h2></div><a class="more" href="reviews.html">All reviews →</a></div>
+{rating_box()}
+{f'<div class="revs">{revs}</div>' if revs else ''}
+</div></section>
+
+<section class="band soft"><div class="wrap faq">
+<h2>Questions people ask</h2>{faq(home_faq)}
+</div></section>
+'''+IG.format(ig=D['instagram'],tiles=''.join(f'<a href="https://www.instagram.com/{D["instagram"]}/"><img loading="lazy" src="{E(p["src"])}" alt=""></a>' for p in D['photos'][2:8])) + contact() + footer()
+
+# ---------- PHOTOS ----------
+chips = '<div class="chips" role="group" aria-label="Filter by room"><button data-r="all" aria-pressed="true">All</button>' + ''.join(f'<button data-r="{r["k"]}" aria-pressed="false">{r["name"]}</button>' for r in ROOMS) + '</div>'
+pages['photos.html'] = head('Completed Project Photos – Home Scape Interiors Bangalore','Photos of completed home interiors by Home Scape Interiors in Bangalore – living rooms, modular kitchens, bedrooms, wardrobes, pooja units and more.','photos.html') + header('photos.html') + \
+ page_hero('modular-kitchen','Completed project photos','Completed project photos','Real homes we have designed and finished across Bangalore. Tap a photo to see it bigger.') + \
+ f'<section class="band"><div class="wrap">{chips}<div class="gal">{"".join(fig(p) for p in D["photos"])}</div></div></section>' + contact() + footer()
+
+# ---------- VIDEOS ----------
+pages['videos.html'] = head('Completed Project Videos – Home Scape Interiors Bangalore','Video walkthroughs of completed home interiors by Home Scape Interiors in Bangalore – before and after, modular kitchens and full homes.','videos.html') + header('videos.html') + \
+ page_hero('kids-bedroom','Completed project videos','Completed project videos','Walk through homes we have finished – before and after, kitchens and full homes.') + \
+ f'<section class="band dark"><div class="wrap"><div class="vids">{"".join(vid(v) for v in D["videos"])}</div><p class="lead" style="margin-top:28px">More videos on Instagram: <a href="https://www.instagram.com/{D["instagram"]}/" style="font-weight:600">@{D["instagram"]}</a></p></div></section>' + contact() + footer()
+
+# ---------- 3D ----------
+if D['designs3d']:
+    d3 = '<div class="d3">'+''.join(f'<figure data-src="{E(x["src"])}" data-cap="{E(x.get("t",""))}"><img loading="lazy" src="{E(x["src"])}" alt="{E(x.get("t",""))} – 3D design"></figure>' for x in D['designs3d'])+'</div>'
+else:
+    d3 = '<div class="empty"><h3>3D designs are being added</h3><p>Our latest 3D designs for kitchens, bedrooms and living rooms will appear here soon. Want to see your own home in 3D? Book a free site visit.</p><a class="btn p" href="#contact">Get my free 3D design</a></div>'
+pdf = f'<a class="btn p" href="{E(D["design_pdf"])}">Download 3D design portfolio (PDF)</a>' if D['design_pdf'] else ''
+pages['3d-designs.html'] = head('Completed 3D Interior Designs – Home Scape Interiors Bangalore','3D interior designs by Home Scape Interiors, Bangalore. Every client gets a free 3D design of their home before work starts.','3d-designs.html') + header('3d-designs.html') + \
+ page_hero('bedroom-false-ceiling','Completed 3D designs','Completed 3D designs','Every home we do starts as a 3D design – free for you. See how ideas look on screen before anything is built.') + \
+ f'<section class="band"><div class="wrap"><div class="head"><div><h2>3D design gallery</h2><p class="lead">Kitchens, bedrooms, living rooms and pooja units – designed in 3D before work starts.</p></div>{pdf}</div>{d3}</div></section>' + contact() + footer()
+
+# ---------- SERVICES ----------
+svc_detail = ''.join(f'''<section class="band{' soft' if i%2 else ''}" id="{r['k']}"><div class="wrap split">
+{'<img loading="lazy" src="img/'+r['img']+'.jpg" alt="'+r['name']+'">' if i%2==0 else ''}
+<div><h2>{r['name']}</h2><p class="lead">{E(r['intro'])}</p><ul class="list">{''.join(f'<li>{E(x)}</li>' for x in r['items'])}</ul><p style="margin-top:22px"><a class="btn g" href="{r['slug']}.html">See {r['name'].lower()} designs</a></p></div>
+{'<img loading="lazy" src="img/'+r['img']+'.jpg" alt="'+r['name']+'">' if i%2 else ''}
+</div></section>''' for i,r in enumerate(ROOMS))
+extra = '''<section class="band dark" id="ceiling"><div class="wrap split"><div><h2>False ceiling & lighting</h2><p class="lead">Gypsum ceilings with cove lights, LED profiles and fan-centre designs – planned with the room layout so the light falls where you need it.</p></div>
+<div id="turnkey"><h2>Full home turnkey</h2><p class="lead">One team from design to handover: 3D design, carpentry, ceiling, electrical points for lighting, painting and finishing. One quotation, one point of contact.</p></div></div></section>
+<section class="band"><div class="wrap"><div class="epic" style="background:#5f8bc0;color:#fff;border-radius:6px;padding:clamp(24px,4vw,48px)"><h2>Building a new house?</h2><p class="lead" style="color:#eef3fb">Our partner studio <b>EPIC Architect Design Studio</b> offers architecture consultancy, 3D visualisation, project consultancy and site supervision – so your building and interiors are planned together.</p><p class="kn" style="font-weight:700">ಎಪಿಕ್ ಆರ್ಕಿಟೆಕ್ಟ್ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ</p></div></div></section>'''
+pages['services.html'] = head('Interior Design Services in Bangalore – Home Scape Interiors','Modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathroom vanities and full home turnkey interiors in Bangalore. Free site visit and 3D design.','services.html') + header('services.html') + \
+ page_hero('living-foyer','Services','Our services','Everything your home needs – from one wardrobe to complete turnkey interiors.') + \
+ f'<section class="band soft"><div class="wrap"><h2>How we work</h2>{STEPS}</div></section>' + svc_detail + extra + contact() + footer()
+
+# ---------- REVIEWS ----------
+if D['reviews']:
+    rv = '<div class="revs">'+''.join(rev(r) for r in D['reviews'])+'</div>'
+else:
+    rv = '<div class="empty" style="margin-top:20px"><h3>Client stories coming soon</h3><p>We are adding photos and words from the families whose homes we have finished. Until then, read what clients say about us on Google.</p></div>'
+pages['reviews.html'] = head('Client Reviews – Home Scape Interiors Bangalore',f'Read client reviews of Home Scape Interiors – rated {D["google_rating"]} on Google. Homes finished across Bangalore.','reviews.html') + header('reviews.html') + \
+ page_hero('pooja-unit-backlit','Reviews','What our clients say','Real families, real homes. Rated '+D['google_rating']+' on Google.') + \
+ f'<section class="band"><div class="wrap">{rating_box()}{rv}</div></section>' + contact() + footer()
+
+# ---------- ROOM PAGES ----------
+for r in ROOMS:
+    ph = [p for p in D['photos'] if p['room']==r['k']]
+    g = f'<div class="gal">{"".join(fig(p) for p in ph)}</div>' if ph else ''
+    pages[r['slug']+'.html'] = head(f"{r['h1']} – Home Scape Interiors", f"{r['h1']}. {r['intro'][:120]} Free site visit and free 3D design.", r['slug']+'.html', r['img']) + schema() + \
+     '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in r['faq']]})+'</script>\n' + header(r['slug']+'.html') + \
+     page_hero(r['img'], r['name'], r['h1'], r['intro'], r['kn']) + f'''
+<section class="band"><div class="wrap split"><div><h2>What we do</h2><ul class="list">{''.join(f'<li>{E(x)}</li>' for x in r['items'])}</ul>
+<p style="margin-top:24px"><a class="btn p" href="#contact">Free site visit for my {r['name'].lower()}</a></p></div>
+<img loading="lazy" src="img/{r['img']}.jpg" alt="{E(r['name'])} design by Home Scape Interiors"></div></section>
+{f'<section class="band soft"><div class="wrap"><div class="head"><div><h2>{r["name"]} projects</h2><p class="lead">Finished work from homes in Bangalore.</p></div><a class="more" href="photos.html">All photos →</a></div>{g}</div></section>' if g else ''}
+<section class="band"><div class="wrap"><h2>How it works</h2>{STEPS}</div></section>
+<section class="band soft"><div class="wrap faq"><h2>Questions</h2>{faq(r['faq'])}</div></section>
+<section class="band"><div class="wrap"><h2>Other rooms</h2><div class="rooms">{''.join(f'<a href="{o["slug"]}.html"><img loading="lazy" src="img/{o["img"]}.jpg" alt=""><span>{o["name"]}<small>See designs →</small></span></a>' for o in ROOMS if o is not r)}</div></div></section>
+''' + contact() + footer()
+
+out=os.path.dirname(os.path.abspath(__file__))
+for n,s in pages.items(): open(os.path.join(out,n),'w').write(s)
+# sitemap + robots
+open(os.path.join(out,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in pages)+'</urlset>\n')
+open(os.path.join(out,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+print('built', len(pages), 'pages')
