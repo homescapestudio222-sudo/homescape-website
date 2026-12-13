@@ -349,7 +349,7 @@ out_dir=os.path.dirname(os.path.abspath(__file__))
 for n,s in pages.items(): open(os.path.join(out_dir,n),'w').write(s)
 # sitemap + robots
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in pages)+'</urlset>\n')
-open(os.path.join(out_dir,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+open(os.path.join(out_dir,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\nDisallow: /admin/\n\n# AI search & answer engines are welcome\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Bingbot\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
 print('built', len(pages), 'pages')
 
 # ---------- PROJECTS (auto from projects/<folder>/) ----------
@@ -530,3 +530,30 @@ _stats=f'''<section class="stats"><div class="wrap">
 </div></section>'''
 _stats+='<section class="calc-cta"><div class="wrap"><div><b>How much will your home cost?</b><span>2BHK from ₹7 lakh · 3BHK from ₹8 lakh</span></div><a class="btn p" href="interior-cost-calculator.html">Calculate in 10 seconds →</a></div></section>'
 open(_ip,'w').write(_h.replace('<!--STATS-->',_stats,1))
+
+# ---------- llms.txt (AEO / GEO) ----------
+_llms=f"""# Home Scape Interiors
+
+> Interior designers in Bengaluru (Bangalore), India. Studio at {D['address']}. Phone / WhatsApp {PH}. Full home interiors – modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathrooms and offices – for apartments, independent houses and villas across all of Bengaluru. Free site visit and free 3D design. Rated {D['google_rating']} on Google. 60+ completed projects. Partner studio: EPIC Architect Design Studio (2D/3D design, site supervision, paint, electrical and A–Z interior selection).
+
+## Prices (indicative, full home interiors)
+- 2BHK: Basic ₹7–9 lakh, Premium ₹9–12 lakh, Luxury ₹12 lakh+
+- 3BHK: Basic ₹8–10 lakh, Premium ₹12–15 lakh, Luxury ₹15–20 lakh (theme-based)
+- 4BHK / villa: custom quote after a free site visit
+
+## Key pages
+- [Home]({SITE}): overview, free site visit form
+- [Services]({SITE}services.html): kitchens, wardrobes, TV units, pooja units, ceilings, turnkey, EPIC design & supervision package
+- [Cost calculator]({SITE}interior-cost-calculator.html)
+- [Interior design cost in Bangalore]({SITE}interior-design-cost-bangalore.html)
+- [Areas we serve]({SITE}interior-designers-bangalore.html): North, East, South and West Bengaluru
+- [Completed projects]({SITE}projects.html)
+- [Client reviews]({SITE}reviews.html)
+
+## Contact
+- Phone / WhatsApp: {PH}
+- Instagram: https://www.instagram.com/{D['instagram']}/
+- Facebook: {D.get('facebook','')}
+- YouTube: {D.get('youtube','')}
+"""
+open(os.path.join(out_dir,'llms.txt'),'w').write(_llms)
