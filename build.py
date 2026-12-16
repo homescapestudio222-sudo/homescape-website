@@ -59,12 +59,13 @@ def head(title, desc, path, img='og'):
 '''
 
 def schema():
-    s = {"@context":"https://schema.org","@type":"InteriorDesigner","name":"Home Scape Interiors",
+    s = {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Home Scape Interiors","description":"Interior designers in Bangalore – modular kitchens, wardrobes, full home interiors with free 3D design. With EPIC Architect Design Studio.","priceRange":"₹₹",
       "alternateName":["Homescape Interiors","Homescape Interior Bangalore","ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್"],
       "url":SITE,"logo":SITE+"img/logo.png","image":SITE+"img/og.jpg","telephone":"+91-"+WA[2:],
       "address":{"@type":"PostalAddress","streetAddress":"4th Cross Main, Kogilu Main Road, Near Sangita Mobiles, Kogilu","addressLocality":"Yelahanka, Bengaluru","addressRegion":"Karnataka","postalCode":"560064","addressCountry":"IN"},
       "areaServed":{"@type":"City","name":"Bengaluru"},
-      "aggregateRating":{"@type":"AggregateRating","ratingValue":D['google_rating'],"reviewCount":D['google_count']},
+      "geo":{"@type":"GeoCoordinates","latitude":13.1042022,"longitude":77.6162741},
+      "hasMap":"https://www.google.com/maps?cid=1378356161994664532",
       "sameAs":["https://www.instagram.com/"+D['instagram']+"/"]+([D['facebook']] if D.get('facebook') else [])+([D['youtube']] if D.get('youtube') else [])}
     return '<script type="application/ld+json">'+json.dumps(s,ensure_ascii=False)+'</script>\n'
 
