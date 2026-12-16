@@ -80,7 +80,7 @@ def header(cur):
 <button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
 <ul class="menu">
 <li>{a('index.html#rooms','Rooms ▾')}<ul>{rooms}</ul></li>
-<li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Completed 3D designs')}</li></ul></li>
+<li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Our 3D designs')}</li></ul></li>
 <li>{a('services.html','Services')}</li>
 <li>{a('interior-cost-calculator.html','Cost calculator')}</li>
 <li>{a('reviews.html','Reviews')}</li>
@@ -121,7 +121,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="interior-cost-calculator.html">Cost calculator</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="interior-cost-calculator.html">Cost calculator</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -301,9 +301,19 @@ if D['designs3d']:
 else:
     d3 = '<div class="empty"><h3>3D designs are being added</h3><p>Our latest 3D designs for kitchens, bedrooms and living rooms will appear here soon. Want to see your own home in 3D? Book a free site visit.</p><a class="btn p" href="#contact">Get my free 3D design</a></div>'
 pdf = f'<a class="btn p" href="{E(D["design_pdf"])}">Download 3D design portfolio (PDF)</a>' if D['design_pdf'] else ''
-pages['3d-designs.html'] = head('Completed 3D Interior Designs – Home Scape Interiors Bangalore','3D interior designs by Home Scape Interiors, Bangalore. Every client gets a free 3D design of their home before work starts.','3d-designs.html') + header('3d-designs.html') + \
- page_hero('bedroom-false-ceiling','Completed 3D designs','Completed 3D designs','Every home we do starts as a 3D design – free for you. See how ideas look on screen before anything is built.') + \
- f'<section class="band"><div class="wrap"><div class="head"><div><h2>3D design gallery</h2><p class="lead">Kitchens, bedrooms, living rooms and pooja units – designed in 3D before work starts.</p></div>{pdf}</div>{d3}</div></section>' + contact() + footer()
+pages['3d-designs.html'] = head('Our 3D Interior Designs – Home Scape Interiors Bangalore','3D interior designs by Home Scape Interiors, Bangalore. Every client gets a free 3D design of their home before work starts.','3d-designs.html') + header('3d-designs.html') + \
+ page_hero('bedroom-false-ceiling','Our 3D designs','Our 3D designs','Every home we do starts as a 3D design – free for you. See how ideas look on screen before anything is built.') + \
+ f'<section class="band"><div class="wrap"><div class="head"><div><h2>3D design gallery</h2><p class="lead">Apartments, independent houses, kitchens and bedrooms – designed in 3D by Home Scape Interiors and EPIC Architect Design Studio before work starts. Tap any picture to see it big.</p></div>{pdf}</div>{d3}</div></section>' + contact() + footer()
+
+# home page: show real 3D renders + portfolio button
+if D['designs3d']:
+    _first=D['designs3d'][0]['src']
+    _strip='<div class="d3" style="margin-top:28px">'+''.join(f'<figure data-src="{E(x["src"])}" data-cap="{E(x.get("t",""))}"><img loading="lazy" src="{E(x["src"])}" alt="{E(x.get("t",""))} – 3D design"></figure>' for x in D['designs3d'][:6])+'</div>'
+    _ix=pages['index.html']
+    _ix=_ix.replace('<img loading="lazy" src="img/bedroom-false-ceiling.jpg" alt="Bedroom with false ceiling and wardrobe">',f'<img loading="lazy" src="{E(_first)}" alt="3D design by Home Scape Interiors">',1)
+    _btn='<a class="btn p" href="3d-designs.html">See our 3D designs</a>'+(f' <a class="btn g" href="{E(D["design_pdf"])}">Download 3D portfolio (PDF)</a>' if D.get('design_pdf') else '')
+    _ix=_ix.replace('<p style="margin-top:24px"><a class="btn p" href="3d-designs.html">View completed 3D designs</a></p></div>\n</div></section>',f'<p style="margin-top:24px">{_btn}</p></div>\n</div>{_strip}</div></section>',1)
+    pages['index.html']=_ix
 
 EPIC_ITEMS=[('2D plans & working drawings','Furniture layouts, elevations and measured drawings your carpenter can build from.'),
 ('3D designs','Realistic 3D views of every room, so you approve the look before any work starts.'),
