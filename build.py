@@ -159,6 +159,25 @@ STEPS='''<div class="steps">
 <div><h3>Work & handover</h3><p>Our team makes and fits everything and hands over a finished home.</p></div>
 </div>'''
 
+TIMELINE='''<section class="band"><div class="wrap"><div class="head"><div><h2>From 3D to your home – 6 steps</h2><p class="lead">One team, from the first visit to handover. ಡಿಸೈನ್‌ನಿಂದ ಹ್ಯಾಂಡೋವರ್‌ವರೆಗೆ ಒಂದೇ ತಂಡ.</p></div></div>
+<ol class="tl">
+<li><b>01</b><h3>Free site visit</h3><p>We measure every wall and understand how your family uses the home.</p></li>
+<li><b>02</b><h3>3D design</h3><p>Every room in 3D – colours, materials, lights. Change anything, free.</p></li>
+<li><b>03</b><h3>Clear quotation</h3><p>Item-wise: size, material and rate for each unit. No hidden extras.</p></li>
+<li><b>04</b><h3>Factory cutting</h3><p>Panels are cut and edge-banded on machines for clean, straight edges.</p></li>
+<li><b>05</b><h3>Site work</h3><p>Our carpenters fit everything, with site supervision and regular updates.</p></li>
+<li><b>06</b><h3>Handover + warranty</h3><p>Deep cleaning, a final check with you, and a written warranty.</p></li>
+</ol></div></section>'''
+MATERIALS='''<section class="band soft"><div class="wrap"><div class="head"><div><h2>What goes into your home</h2><p class="lead">The material decides how long your interiors last. This is what we use as standard – written in your quotation.</p></div></div>
+<div class="mat">
+<article><span>Kitchen</span><h3>Century Club Prime plywood</h3><p>Kitchens face water and heat every day, so every kitchen cabinet is made in Century Club Prime plywood.</p></article>
+<article><span>Wall panelling</span><h3>12 mm plywood</h3><p>Strong, flat panelling for TV walls, bed backs and feature walls that stays straight for years.</p></article>
+<article><span>Wardrobes & storage</span><h3>MR commercial plywood</h3><p>Moisture-resistant plywood for wardrobes, lofts and storage in dry areas.</p></article>
+<article><span>Finish</span><h3>Laminates, acrylic & more</h3><p>Choose laminates, high-gloss acrylic or textured finishes – you see them in your 3D first.</p></article>
+<article><span>Precision</span><h3>Machine-cut panels</h3><p>Factory cutting and edge-banding give clean edges and a perfect fit on site.</p></article>
+<article><span>Peace of mind</span><h3>Written warranty</h3><p>Every project is handed over with a written warranty certificate.</p></article>
+</div></div></section>'''
+
 SERVICES=[('modular-kitchen','Modular kitchens','Layouts planned around how you cook.',['L, U & parallel kitchens','Tall units & pull-outs','Chimney & hob work'],'modular-kitchen-bangalore.html'),
 ('bedroom-false-ceiling','Wardrobes & bedrooms','Made to the exact size of your wall.',['Sliding & hinged wardrobes','Storage beds','Kids rooms'],'bedroom-wardrobe-design.html'),
 ('living-foyer','Living room & TV units','TV walls, panelling and foyer storage.',['Back-lit TV walls','Wall panelling','Crockery & shoe units'],'living-room-interiors.html'),
@@ -290,29 +309,39 @@ if os.path.isdir(_d3dir):
         _rel=os.path.relpath(_f,_dir).replace(os.sep,'/')
         _ext=_f.lower().rsplit('.',1)[-1]
         if _ext in ('jpg','jpeg','png','webp'):
-            _cap=os.path.basename(os.path.dirname(_f)); _cap='' if _cap=='3d' else _cap
+            _cap=os.path.basename(os.path.dirname(_f)); _cap='' if _cap in ('3d','albums') else _cap
+            _bn=os.path.basename(_f)
+            if ' -- ' in _bn: _cap=_bn.split(' -- ')[0].strip()
             _auto.append({'src':'/'.join(_u.quote(x) for x in _rel.split('/')),'t':_cap})
         elif _ext=='pdf' and not _pdf_auto:
             _pdf_auto='/'.join(_u.quote(x) for x in _rel.split('/'))
 D['designs3d']=list(D.get('designs3d') or [])+_auto
 if not D.get('design_pdf') and _pdf_auto: D['design_pdf']=_pdf_auto
+_ALB={}
+for x in D['designs3d']: _ALB.setdefault(x.get('t') or '3D designs',[]).append(x)
+_order=sorted(_ALB, key=lambda k:-len(_ALB[k]))
+def _fig(x,g): return f'<figure data-g="{E(g)}" data-src="{E(x["src"])}" data-cap="{E(g)}"><img loading="lazy" src="{E(x["src"])}" alt="{E(g)} – 3D interior design by Home Scape Interiors"></figure>'
 if D['designs3d']:
-    d3 = '<div class="d3">'+''.join(f'<figure data-src="{E(x["src"])}" data-cap="{E(x.get("t",""))}"><img loading="lazy" src="{E(x["src"])}" alt="{E(x.get("t",""))} – 3D design"></figure>' for x in D['designs3d'])+'</div>'
+    chips='<div class="chips3d" role="tablist"><button class="on" data-f="*">All <span>{}</span></button>'.format(len(D['designs3d']))+''.join(f'<button data-f="{E(g)}">{E(g)} <span>{len(_ALB[g])}</span></button>' for g in _order)+'</div>'
+    d3 = chips+'<div class="d3 d3g">'+''.join(_fig(x,g) for g in _order for x in _ALB[g])+'</div>'
 else:
-    d3 = '<div class="empty"><h3>3D designs are being added</h3><p>Our latest 3D designs for kitchens, bedrooms and living rooms will appear here soon. Want to see your own home in 3D? Book a free site visit.</p><a class="btn p" href="#contact">Get my free 3D design</a></div>'
-pdf = f'<a class="btn p" href="{E(D["design_pdf"])}">Download 3D design portfolio (PDF)</a>' if D['design_pdf'] else ''
-pages['3d-designs.html'] = head('Our 3D Interior Designs – Home Scape Interiors Bangalore','3D interior designs by Home Scape Interiors, Bangalore. Every client gets a free 3D design of their home before work starts.','3d-designs.html') + header('3d-designs.html') + \
- page_hero('bedroom-false-ceiling','Our 3D designs','Our 3D designs','Every home we do starts as a 3D design – free for you. See how ideas look on screen before anything is built.') + \
- f'<section class="band"><div class="wrap"><div class="head"><div><h2>3D design gallery</h2><p class="lead">Apartments, independent houses, kitchens and bedrooms – designed in 3D by Home Scape Interiors and EPIC Architect Design Studio before work starts. Tap any picture to see it big.</p></div>{pdf}</div>{d3}</div></section>' + contact() + footer()
+    d3 = '<div class="empty"><h3>3D designs are being added</h3><p>Our latest 3D designs will appear here soon.</p><a class="btn p" href="#contact">Get my free 3D design</a></div>'
+pdf = f'<a class="btn p" href="{E(D["design_pdf"])}">Download 3D design portfolio (PDF)</a>' if D.get('design_pdf') else ''
+_heroimgs=[_ALB[g][min(1,len(_ALB[g])-1)]['src'] for g in _order][:8]
+_hero3d=('<section class="ph ph3d"><div class="slides">'+''.join(f'<img src="{E(u)}" alt="">' for u in _heroimgs)+'</div><div class="wrap"><div class="crumb"><a href="index.html">Home</a> / Our 3D designs</div><h1>Our 3D designs</h1><p class="lead">'+f'{len(D["designs3d"])} 3D designs from {len(_ALB)} homes – every home we do starts as a 3D design, free for you. See it on screen before anything is built.'+'</p><p class="kn" style="font-weight:700;font-size:19px;color:#f3d9c9">ಕೆಲಸ ಶುರು ಮಾಡೋ ಮುಂಚೆನೇ ನಿಮ್ಮ ಮನೆ 3D‌ನಲ್ಲಿ ನೋಡಿ</p></div></section>\n') if D['designs3d'] else page_hero('bedroom-false-ceiling','Our 3D designs','Our 3D designs','Every home we do starts as a 3D design – free for you.')
+pages['3d-designs.html'] = head('Our 3D Interior Designs – Home Scape Interiors Bangalore','3D interior designs by Home Scape Interiors and EPIC Architect Design Studio, Bangalore – apartments, villas, kitchens, bedrooms and pooja units. Free 3D design before work starts.','3d-designs.html') + header('3d-designs.html') + _hero3d + \
+ f'<section class="band"><div class="wrap"><div class="head"><div><h2>3D design gallery</h2><p class="lead">Pick a home to see its rooms. Tap any picture to see it big.</p></div>{pdf}</div>{d3}</div></section>' + \
+ '<section class="band soft"><div class="wrap split"><div><h2>Want your home in 3D?</h2><p class="lead">Send us your floor plan or book a free site visit. We design every room in 3D – colours, materials, lights and storage – and you change anything until it feels right.</p><p style="margin-top:20px"><a class="btn p" href="#contact">Get my free 3D design</a></p></div><div>'+STEPS+'</div></div></section>' + contact() + footer()
 
-# home page: show real 3D renders + portfolio button
 if D['designs3d']:
     _first=D['designs3d'][0]['src']
-    _strip='<div class="d3" style="margin-top:28px">'+''.join(f'<figure data-src="{E(x["src"])}" data-cap="{E(x.get("t",""))}"><img loading="lazy" src="{E(x["src"])}" alt="{E(x.get("t",""))} – 3D design"></figure>' for x in D['designs3d'][:6])+'</div>'
+    _pick=[_ALB[g][k]['src'] for k in range(3) for g in _order if k<len(_ALB[g])][:18]
+    _imgs=''.join(f'<a href="3d-designs.html"><img loading="lazy" src="{E(u)}" alt="3D interior design"></a>' for u in _pick)
+    _strip=f'<div class="run3d" aria-label="Our latest 3D designs"><div class="track">{_imgs}{_imgs}</div></div>'
     _ix=pages['index.html']
     _ix=_ix.replace('<img loading="lazy" src="img/bedroom-false-ceiling.jpg" alt="Bedroom with false ceiling and wardrobe">',f'<img loading="lazy" src="{E(_first)}" alt="3D design by Home Scape Interiors">',1)
-    _btn='<a class="btn p" href="3d-designs.html">See our 3D designs</a>'+(f' <a class="btn g" href="{E(D["design_pdf"])}">Download 3D portfolio (PDF)</a>' if D.get('design_pdf') else '')
-    _ix=_ix.replace('<p style="margin-top:24px"><a class="btn p" href="3d-designs.html">View completed 3D designs</a></p></div>\n</div></section>',f'<p style="margin-top:24px">{_btn}</p></div>\n</div>{_strip}</div></section>',1)
+    _btn='<a class="btn p" href="3d-designs.html">See all {} 3D designs</a>'.format(len(D['designs3d']))+(f' <a class="btn g" href="{E(D["design_pdf"])}">Download 3D portfolio (PDF)</a>' if D.get('design_pdf') else '')
+    _ix=_ix.replace('<p style="margin-top:24px"><a class="btn p" href="3d-designs.html">View completed 3D designs</a></p></div>\n</div></section>',f'<p style="margin-top:24px">{_btn}</p></div>\n</div>{_strip}</section>'+TIMELINE+MATERIALS,1)
     pages['index.html']=_ix
 
 EPIC_ITEMS=[('2D plans & working drawings','Furniture layouts, elevations and measured drawings your carpenter can build from.'),
