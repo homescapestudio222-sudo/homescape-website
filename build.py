@@ -281,6 +281,21 @@ pages['videos.html'] = head('Completed Project Videos – Home Scape Interiors B
  f'<section class="band dark"><div class="wrap"><div class="vids">{"".join(vid(v) for v in D["videos"])}</div><p class="lead" style="margin-top:28px">More videos on <a href="{D.get('youtube','')}" style="font-weight:600">YouTube</a> and Instagram: <a href="https://www.instagram.com/{D["instagram"]}/" style="font-weight:600">@{D["instagram"]}</a></p></div></section>' + contact() + footer()
 
 # ---------- 3D ----------
+# Auto: every image in 3d/ (and its subfolders) is shown; subfolder name = caption. A PDF in 3d/ = portfolio button.
+import glob as _g, urllib.parse as _u
+_d3dir=os.path.join(_dir,'3d')
+_auto=[]; _pdf_auto=''
+if os.path.isdir(_d3dir):
+    for _f in sorted(_g.glob(os.path.join(_d3dir,'**','*'),recursive=True),key=lambda x:x.lower()):
+        _rel=os.path.relpath(_f,_dir).replace(os.sep,'/')
+        _ext=_f.lower().rsplit('.',1)[-1]
+        if _ext in ('jpg','jpeg','png','webp'):
+            _cap=os.path.basename(os.path.dirname(_f)); _cap='' if _cap=='3d' else _cap
+            _auto.append({'src':'/'.join(_u.quote(x) for x in _rel.split('/')),'t':_cap})
+        elif _ext=='pdf' and not _pdf_auto:
+            _pdf_auto='/'.join(_u.quote(x) for x in _rel.split('/'))
+D['designs3d']=list(D.get('designs3d') or [])+_auto
+if not D.get('design_pdf') and _pdf_auto: D['design_pdf']=_pdf_auto
 if D['designs3d']:
     d3 = '<div class="d3">'+''.join(f'<figure data-src="{E(x["src"])}" data-cap="{E(x.get("t",""))}"><img loading="lazy" src="{E(x["src"])}" alt="{E(x.get("t",""))} – 3D design"></figure>' for x in D['designs3d'])+'</div>'
 else:
