@@ -1,6 +1,24 @@
 {
   "reviews": [
     {
+      "name": "Spoorthi",
+      "area": "Google review",
+      "stars": 5,
+      "text": "A beautiful home is not just about interiors; it is about creating a space filled with comfort, happiness, and warmth. We are truly grateful to the team for turning our dream into reality. Every corner of our home has been designed with so much care, creativity, and perfection. The final outcome is beyond what we imagined. We genuinely appreciate their dedication, patience, and excellent workmanship. Thank you for making our house feel even more special. Wishing the entire team continued success!"
+    },
+    {
+      "name": "Chandana J K",
+      "area": "Google review",
+      "stars": 5,
+      "text": "We are extremely happy with the interior work done for our home. The design is beautiful, elegant, and exactly as we expected. The team did an excellent job with great attention to detail. Their work quality, creativity, and professionalism are truly impressive. They understood our requirements and transformed our home into a beautiful space. Thank you for your wonderful work. Highly recommended"
+    },
+    {
+      "name": "Hema Maranna",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Very happy with the interior work! The design was elegant, modern, and perfectly matched our expectations. The team was friendly, professional, and supportive throughout the project. Excellent workmanship, quality materials, and beautiful finishing. Thank you for making our dream space a reality. Highly recommended!"
+    },
+    {
       "name": "Kalpitha M",
       "area": "Google review",
       "stars": 5,
@@ -29,6 +47,12 @@
       "area": "Google review",
       "stars": 4,
       "text": "Good Desighner."
+    },
+    {
+      "name": "Vagesh Bm",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Reasonable price and good quality interior 👍"
     }
   ]
 }
