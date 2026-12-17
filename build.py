@@ -44,6 +44,8 @@ def head(title, desc, path, img='og'):
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0CDBS3CDVG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-0CDBS3CDVG');</script>
 <title>{E(title)}</title>
 <meta name="claude:search" content="Multi-page website for Home Scape Interiors, an interior design studio in Bangalore. Pages for completed project photos, videos, 3D designs, services, client reviews and rooms such as kitchen, bedroom and pooja unit, with a free site visit enquiry form that opens WhatsApp. Clean white layout with big photos and the brand's coral, blue and gold.">
 <meta name="viewport" content="width=device-width, initial-scale=1">

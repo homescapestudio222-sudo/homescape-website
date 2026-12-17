@@ -12,7 +12,12 @@ $$('video').forEach(v=>v.addEventListener('play',()=>$$('video').forEach(o=>{if(
 // WhatsApp lead forms
 $$('form.lead').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const g=n=>(f.elements[n]?.value||'').trim();
 const t=`Hi Home Scape, I want a FREE site visit & 3D design.\nName: ${g('name')}\nPhone: ${g('phone')}\nHome: ${g('type')} ${g('bhk')}\nArea: ${g('area')}`;
-location.href='https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t)}));
+const go=()=>{location.href='https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t)};
+if(window.gtag){let d=0;const once=()=>{if(!d){d=1;go()}};gtag('event','generate_lead',{form:'site_visit',area:g('area'),event_callback:once,transport_type:'beacon'});setTimeout(once,800)}else go()}));
+// Google Analytics: call & WhatsApp clicks
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;const h=a.getAttribute('href')||'';
+if(h.startsWith('tel:'))gtag('event','phone_click',{link_url:h,page:location.pathname,transport_type:'beacon'});
+else if(h.includes('wa.me/'))gtag('event','whatsapp_click',{link_url:'wa.me',page:location.pathname,transport_type:'beacon'})},true);
 // hero slideshow
 const sl=$$('.slides img');if(sl.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=0;sl[0].classList.add('on');setInterval(()=>{sl[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on')},5000)}else if(sl[0])sl[0].classList.add('on');
 }
