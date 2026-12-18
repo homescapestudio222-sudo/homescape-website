@@ -612,6 +612,18 @@ for k,n,img,intro,dist,near in LOCAL:
 <p style="margin-top:16px"><a class="more" href="interior-designers-north-bangalore.html">All of North Bangalore →</a></p></div></section>
 """+contact()+footer()
 seo['interior-designers-north-bangalore.html']=seo['interior-designers-north-bangalore.html'].replace('<section class="band"><div class="wrap"><h2>Other areas of Bangalore</h2>','<section class="band soft"><div class="wrap"><h2>Near our Kogilu studio</h2><div class="rooms local">'+local_links+'</div></div></section>\n<section class="band"><div class="wrap"><h2>Other areas of Bangalore</h2>',1)
+
+# ---------- PRIVACY POLICY ----------
+seo['privacy.html']=head('Privacy Policy – Home Scape Interiors','How Home Scape Interiors uses the details you share in our enquiry forms.','privacy.html','og')+header('')+ \
+ page_hero('living-foyer','Privacy','Privacy policy','How we use the details you share with us.')+f"""
+<section class="band"><div class="wrap" style="max-width:780px">
+<h2>What we collect</h2><p>When you fill an enquiry form on our website, Facebook or Instagram, we receive the details you enter – such as your name, phone number, area, home type and budget.</p>
+<h2>How we use it</h2><p>We use these details only to contact you about your interior enquiry – to call or WhatsApp you, plan a site visit and share a design and quotation. We do not sell or rent your details to anyone.</p>
+<h2>Who can see it</h2><p>Only the Home Scape Interiors team and our partner studio EPIC Architect Design Studio, when needed for your project.</p>
+<h2>Your choice</h2><p>If you do not want us to contact you, or want your details deleted, call or WhatsApp {PH} and we will remove them.</p>
+<h2>Contact</h2><p>Home Scape Interiors, {E(D['address'])}. Phone / WhatsApp {PH}.</p>
+</div></section>
+"""+contact()+footer()
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
 allp=allp+list(seo)
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
