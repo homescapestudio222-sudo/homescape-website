@@ -12,6 +12,7 @@ $$('video').forEach(v=>v.addEventListener('play',()=>$$('video').forEach(o=>{if(
 // WhatsApp lead forms
 $$('form.lead').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const g=n=>(f.elements[n]?.value||'').trim();
 const t=`Hi Home Scape, I want a FREE site visit & 3D design.\nName: ${g('name')}\nPhone: ${g('phone')}\nHome: ${g('type')} ${g('bhk')}\nArea: ${g('area')}`;
+try{const b=new URLSearchParams({name:g('name'),phone:g('phone'),type:g('type'),bhk:g('bhk'),area:g('area'),page:location.pathname});const L='https://script.google.com/macros/s/AKfycbyas2Tu7lKXMBNMiR489OogTQaM6VZExTQjqi5HsST7SXv_tIJGsKH_kJvAQYjgcw6Z/exec';if(!(navigator.sendBeacon&&navigator.sendBeacon(L,b)))fetch(L,{method:'POST',mode:'no-cors',body:b,keepalive:true})}catch(_){}
 const go=()=>{location.href='https://wa.me/'+f.dataset.wa+'?text='+encodeURIComponent(t)};
 if(window.gtag){let d=0;const once=()=>{if(!d){d=1;go()}};gtag('event','generate_lead',{form:'site_visit',area:g('area'),event_callback:once,transport_type:'beacon'});setTimeout(once,800)}else go()}));
 // Google Analytics: call & WhatsApp clicks
