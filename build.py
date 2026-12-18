@@ -124,7 +124,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="interior-cost-calculator.html">Cost calculator</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="interior-cost-calculator.html">Cost calculator</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -571,6 +571,47 @@ def calc_widget():
 seo['interior-cost-calculator.html']=head('Interior Cost Calculator Bangalore – 2BHK & 3BHK | Home Scape Interiors','Estimate your home interior cost in Bangalore in 10 seconds. 2BHK from ₹7 lakh, 3BHK from ₹8 lakh – Basic, Premium and Luxury finishes. Free site visit and 3D design.','interior-cost-calculator.html','modular-kitchen')+schema()+header('')+ \
  page_hero('living-foyer','Cost calculator','Interior cost calculator','Pick your home size and finish – see your estimated budget in seconds.')+ \
  f'<section class="band"><div class="wrap">{calc_widget()}</div></section><section class="band soft"><div class="wrap"><h2>Want the full breakdown?</h2><p class="lead">See what changes the price – materials, finishes, hardware and lighting.</p><p><a class="btn g" href="interior-design-cost-bangalore.html">Read the cost guide</a></p></div></section>'+contact()+footer()
+
+# ---------- HYPER-LOCAL PAGES (North Bangalore, near studio) ----------
+LOCAL=[
+ ('kogilu','Kogilu','living-foyer','Our studio is right here on Kogilu Main Road (4th Cross Main, near Sangita Mobiles). If your home is in Kogilu, you can walk in, see laminates, hardware and finishes, and meet the designer the same day.','a few minutes',['Kogilu Layout','Kogilu Cross','Agrahara Layout','Bellahalli','Yelahanka New Town']),
+ ('yelahanka','Yelahanka','modular-kitchen','Yelahanka is home ground for us – our studio is on Kogilu Main Road. We design new independent houses, BDA layout homes and apartments across Yelahanka Old Town, New Town and Puttenahalli.','about 5–10 minutes',['Yelahanka New Town','Yelahanka Old Town','Puttenahalli','Attur Layout','Doddaballapur Road','Allalasandra']),
+ ('hebbal','Hebbal','bedroom-false-ceiling','Hebbal has many new apartments and independent houses. From our Yelahanka studio we reach Hebbal quickly for site visits, measurements and regular supervision during work.','about 20 minutes',['Hebbal Kempapura','Kodigehalli','Sahakara Nagar','Bhadrappa Layout','Ganganagar']),
+ ('jakkur','Jakkur','tv-wall-panel','Jakkur sits between our studio and Hebbal. We take up full home interiors for new houses and apartments around Jakkur, Jakkur Plantation and Amruthahalli.','about 10–15 minutes',['Jakkur Plantation','Amruthahalli','Byatarayanapura','GKVK Layout','Shivarama Karanth Nagar']),
+ ('thanisandra','Thanisandra','modular-kitchen','Thanisandra and Hennur have a lot of new apartments. We plan modular kitchens, wardrobes and full home interiors so you can move in soon after you get the keys.','about 20 minutes',['Thanisandra Main Road','Hegde Nagar','Rachenahalli','Hennur','Kothanur']),
+ ('vidyaranyapura','Vidyaranyapura','bedroom-false-ceiling','We have completed a home in Vidyaranyapura and take up independent houses and apartments across the area – full homes or only the kitchen and wardrobes.','about 15 minutes',['BEL Layout','Doddabettahalli','Singapura','Nanjappa Layout','MS Palya']),
+ ('devanahalli','Devanahalli','living-foyer','Many families are building new independent houses and villas around Devanahalli and the airport road. We plan interiors early so carpentry, electrical and false ceiling fit together.','about 20–25 minutes',['Devanahalli Town','Airport Road','Chikkajala','Vidyanagar Cross','Sadahalli']),
+ ('bagalur','Bagalur','tv-wall-panel','Bagalur is close to our Kogilu studio. We design new independent houses and villa projects around Bagalur and Bagalur Cross.','about 10–15 minutes',['Bagalur Cross','Bagalur Main Road','Kannur','Hunasamaranahalli','Byrathi']),
+]
+north=[z for z in ZONES if z['name']=='North Bangalore'][0]
+local_links=''.join(f'<a href="interior-designers-{k}.html"><span>{n}<small>Interior designers in {n} →</small></span></a>' for k,n,*_ in LOCAL)
+for k,n,img,intro,dist,near in LOCAL:
+    slug=f'interior-designers-{k}.html'
+    f=[(f'Do you have an office near {n}?',f'Yes. Our studio is on 4th Cross Main, Kogilu Main Road, near Sangita Mobiles, Kogilu, Yelahanka – {dist} from {n}. You are welcome to visit and see materials.'),
+       (f'How much do home interiors cost in {n}?','Full home interiors start from about ₹7 lakh for a 2BHK. The final cost depends on home size, rooms and finishes. You get an item-wise quotation after the free site visit and free 3D design.'),
+       ('Can I do only the kitchen and wardrobes first?','Yes. Many clients start with the modular kitchen and wardrobes and add the TV unit, pooja unit and false ceiling later.'),
+       (f'Do you do new independent houses in {n}?','Yes – most of our work is new independent houses, plus apartments and villas. It helps to meet us before the electrical and false ceiling work starts.'),
+       ('Is the site visit really free?','Yes. The site visit, measurements and 3D design are free. You decide after seeing the design and quotation.')]
+    pp=[PBY[x] for x in north['proj'] if x in PBY] or BLR[:3]
+    seo[slug]=head(f'Interior Designers in {n}, Bangalore – Home Scape Interiors',f'Interior designers in {n}, Bangalore – studio on Kogilu Main Road, Yelahanka ({dist} away). Free site visit and free 3D design. Full home interiors from ₹7 lakh.',slug,img)+schema()+faqschema(f)+header('')+ \
+     page_hero(img,'North Bangalore',f'Interior designers in {n}',intro)+f"""
+<section class="band"><div class="wrap split"><div><h2>Close to you in {n}</h2>
+<p class="lead">Our studio is {dist} from {n}. That means quicker site visits, faster measurements and closer supervision while the work is going on.</p>
+<h3 style="margin-top:20px">Nearby areas we cover</h3>{chips_html(near)}
+<p style="margin-top:20px"><a class="btn p" href="#contact">Book a free site visit in {n}</a></p></div>
+<div><h2>What you get</h2><ul class="list"><li>Free site visit and measurements at your {n} home</li><li>Free 3D design before work starts</li><li>Clear item-wise quotation – no hidden cost</li><li>Architect and interior designer in one team (with EPIC Architect Design Studio)</li><li>Site supervision until handover</li><li>Written warranty</li><li>{E(COST_LINE)}</li></ul></div></div></section>
+<section class="band soft"><div class="wrap"><h2>How it works</h2><div class="why">
+<div><h3>1. Free site visit</h3><p>We visit your {n} home, take measurements and understand how your family uses each room.</p></div>
+<div><h3>2. Free 3D design</h3><p>See your kitchen, wardrobes, TV unit and ceiling in 3D before any work starts.</p></div>
+<div><h3>3. Item-wise quote</h3><p>Every item, material and finish listed with its price – you choose what fits your budget.</p></div>
+<div><h3>4. Build and handover</h3><p>Factory-finished modules, on-site carpentry and supervision until the keys are handed back to you.</p></div></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><div><h2>Recent projects in North Bangalore</h2></div><a class="more" href="projects.html">All projects →</a></div><div class="pgrid">{''.join(pcard(p) for p in pp)}</div></div></section>
+<section class="band soft"><div class="wrap"><h2>Rooms we design</h2><div class="rooms">{rooms_tiles}</div></div></section>
+<section class="band"><div class="wrap faq"><h2>Questions from {n} homeowners</h2>{faq(f)}</div></section>
+<section class="band soft"><div class="wrap"><h2>Other nearby areas</h2><div class="rooms local">{local_links}</div>
+<p style="margin-top:16px"><a class="more" href="interior-designers-north-bangalore.html">All of North Bangalore →</a></p></div></section>
+"""+contact()+footer()
+seo['interior-designers-north-bangalore.html']=seo['interior-designers-north-bangalore.html'].replace('<section class="band"><div class="wrap"><h2>Other areas of Bangalore</h2>','<section class="band soft"><div class="wrap"><h2>Near our Kogilu studio</h2><div class="rooms local">'+local_links+'</div></div></section>\n<section class="band"><div class="wrap"><h2>Other areas of Bangalore</h2>',1)
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
 allp=allp+list(seo)
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')

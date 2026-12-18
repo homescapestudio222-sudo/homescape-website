@@ -325,3 +325,8 @@ header.scrolled .wrap{padding-top:8px;padding-bottom:8px}
 .mat h3{margin:6px 0 8px;font-size:19px}.mat p{margin:0;color:#6b625b;font-size:15px}
 @media(max-width:800px){.mat{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.run3d .track{animation:none}.tl::before{transition:none;transform:none}}
+.rooms.local{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rooms.local a{aspect-ratio:auto;background:#f4f1ec;color:#2b2622;border:1px solid #e6e0d8}
+.rooms.local span{position:static;padding:16px;background:none;font-size:18px}
+.rooms.local a:hover{background:#ece7df}
+@media(max-width:600px){.rooms.local{grid-template-columns:repeat(2,minmax(0,1fr))}}
