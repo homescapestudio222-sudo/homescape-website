@@ -56,7 +56,7 @@ def head(title, desc, path, img='og'):
 <link rel="icon" href="img/icon.png">
 <link rel="artifact-thumbnail" href="img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 '''
 
