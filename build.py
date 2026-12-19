@@ -56,8 +56,8 @@ def head(title, desc, path, img='og'):
 <link rel="icon" href="img/icon.png">
 <link rel="artifact-thumbnail" href="img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261219d">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261219f">
 '''
 
 def schema():
@@ -131,7 +131,7 @@ def footer():
 <a class="fab" aria-label="Chat on WhatsApp" href="{WALINK}"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <nav class="mbar" aria-label="Quick contact"><a href="tel:+{WA}">Call now</a><a href="{WALINK}">WhatsApp</a></nav>
 <dialog id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
-<script src="site.js?v=20261219d"></script>
+<script src="site.js?v=20261219f"></script>
 </body>
 </html>
 '''
@@ -736,3 +736,131 @@ _llms=f"""# Home Scape Interiors
 - YouTube: {D.get('youtube','')}
 """
 open(os.path.join(out_dir,'llms.txt'),'w').write(_llms)
+
+# ================= HOMEPAGE V3 (HomeLane-style, offer-first) =================
+import urllib.parse as _uq
+def _q(p): return '/'.join(_uq.quote(x) for x in p.split('/'))
+_adir=os.path.join(_dir,'3d','albums')
+_albums={}
+for _f in sorted(os.listdir(_adir)) if os.path.isdir(_adir) else []:
+    if ' -- ' in _f and _f.lower().endswith(('.jpg','.jpeg','.png','.webp')):
+        _albums.setdefault(_f.split(' -- ')[0],[]).append('3d/albums/'+_f)
+def _alb(n,i=0):
+    a=_albums.get(n) or []
+    return _q(a[min(i,len(a)-1)]) if a else 'img/living-foyer.jpg'
+_LT=next((p for p in projects if p['slug']=='luxury-3bhk-apartment'),None)
+def _lt(i,fb):
+    return _LT['imgs'][i] if _LT and len(_LT['imgs'])>i else fb
+_hero_imgs=[_lt(9,_alb('Premium Duplex Home')),_lt(3,_alb('Classic Ivory Bedrooms')),_lt(7,_alb('Modern Kitchen & Bedroom Suite')),_lt(10,_alb('Blush & Walnut Home')),_alb('Premium Duplex Home')]
+_hero=''.join(f'<img src="{s}" alt="{"Home interior 3D design by Home Scape Interiors" if i==0 else ""}"{" fetchpriority=high" if i==0 else " loading=lazy"}>' for i,s in enumerate(_hero_imgs))
+_skip={'ca-office-interior','harapanahalli-home'}
+_ord=['luxury-3bhk-apartment','mattikere-home','prestige-apartment','8th-mile-home','living-and-study-room-project','vidyaranyapura-home','sultan-palya-home','living-room-and-tv-unit-project','davangere-independent-house','hale-kere-home','brigade-apartment']
+_hp=sorted([p for p in projects if p['slug'] not in _skip and p.get('cover')],key=lambda p:_ord.index(p['slug']) if p['slug'] in _ord else 99)
+def _pc(p):
+    sub=' · '.join(x for x in [p['kind'],p['area']] if x) or 'Bangalore'
+    return f'<a class="hl-card" href="project-{p["slug"]}.html"><div class="hl-img"><img loading="lazy" src="{E(p["cover"])}" alt="{E(p["title"])} – Home Scape Interiors"></div><h3>{E(p["title"])}</h3><p>{E(sub)} · {len(p["imgs"])} photos</p></a>'
+_proj_cards=''.join(_pc(p) for p in _hp)
+_alb_cards=''.join(f'<a class="hl-card" href="3d-designs.html"><div class="hl-img"><img loading="lazy" src="{_alb(n)}" alt="{E(n)} – 3D interior design"><span class="hl-chip">3D design</span></div><h3>{E(n)}</h3><p>{len(v)} 3D views</p></a>' for n,v in _albums.items())
+_strip_imgs=[_q(v[1] if len(v)>1 else v[0]) for v in _albums.values()]
+_strip=''.join(f'<img loading="lazy" src="{s}" alt="">' for s in _strip_imgs*2)
+_rooms_h=''.join(f'<a class="hl-room" href="{r["slug"]}.html"><img loading="lazy" src="img/{r["img"]}.jpg" alt="{r["name"]} interiors"><span>{r["name"]}</span></a>' for r in ROOMS)
+_revs_h=''.join(rev(r) for r in D['reviews'][:6])
+_ico=lambda d:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
+_I={'home':'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ 'cube':'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 22V12"/><path d="M21 7l-9 5-9-5"/>',
+ 'doc':'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h7"/>',
+ 'bulb':'<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+ 'star':'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21l1.4-7L2 9.3l7-.8z"/>',
+ 'truck':'<path d="M1 4h14v12H1z"/><path d="M15 8h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'}
+_np3=len(_hp)
+_home3=head('Home Scape Interiors – Interior Designers in Bangalore | Up to 20% OFF','Home Scape Interiors, Bangalore – end-to-end home interiors. New Year & Sankranti offer: up to 20% off, free site visit and free 3D design. Modular kitchens, wardrobes and full home interiors.','index.html')+schema()+ \
+'<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in home_faq]})+'</script>\n'+header('index.html')+f"""
+<section class="hl-hero"><div class="slides">{_hero}</div>
+<div class="hl-hero-in">
+<div class="hl-hcopy">
+<span class="hl-badge"><i></i>New Year &amp; Sankranti Offer · Up to 20% OFF</span>
+<h1>Your Bangalore home.<br>Designed, built <span>&amp; delivered.</span></h1>
+<p class="hl-sub">End-to-end interiors without running around – one team from free 3D design to installation and handover.</p>
+<p class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್ · ಫ್ರೀ 3D ಡಿಸೈನ್ · ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 20% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
+<div class="hl-ctas"><a class="btn p" href="#book">Book Free 3D Design Session →</a><a class="btn w" href="interior-cost-calculator.html">Get Free Estimate</a></div>
+</div>
+{form('Get your FREE 3D design')}
+</div>
+<div class="hl-dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
+</section>
+
+<div class="hl-ticker" aria-label="Offer"><div><span>Up to 20% OFF on your overall project</span><span>FREE 3D design</span><span>FREE site visit</span><span>Complimentary furniture lighting</span><span>Item-wise quotation</span><span>ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಆಫರ್</span><span>Up to 20% OFF on your overall project</span><span>FREE 3D design</span><span>FREE site visit</span><span>Complimentary furniture lighting</span><span>Item-wise quotation</span><span>ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಆಫರ್</span></div></div>
+
+<section class="hl-usp"><div class="wrap">
+<div>{_ico(_I['home'])}<b>Free site visit</b><span>Anywhere in Bangalore</span></div>
+<div>{_ico(_I['cube'])}<b>Free 3D design</b><span>See every room first</span></div>
+<div>{_ico(_I['doc'])}<b>Item-wise quotation</b><span>Clear and easy to compare</span></div>
+<div>{_ico(_I['bulb'])}<b>Furniture lighting</b><span>Complimentary with our units</span></div>
+<div>{_ico(_I['truck'])}<b>Install &amp; deep clean</b><span>Included before handover</span></div>
+</div><div class="hl-mid"><a class="btn p" href="#book">Book Free Consultation</a></div></section>
+
+<section class="hl-offer" id="offer"><img src="{_lt(12,_alb('Premium Duplex Home',2))}" alt="" loading="lazy"><div class="hl-offer-in">
+<div class="hl-fest"><span>Festive Home Offer</span><h2>New Year <em>&amp;</em> Sankranti</h2><p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ವಿಶೇಷ ಆಫರ್</p></div>
+<div class="hl-ocard"><div class="hl-orow"><div><small>Up to</small><b>20% OFF</b><span>on overall project</span></div><i>+</i><div><small>&nbsp;</small><b>FREE</b><span>3D design</span></div><i>+</i><div><small>&nbsp;</small><b>FREE</b><span>Site visit</span></div></div>
+<p>Also enjoy complimentary furniture lighting, channels &amp; profiles.*</p><a class="btn w" href="#book">BOOK NOW</a><small class="hl-tc">*Offer valid till Sankranti. Discount of up to 20% depends on final project scope and value, confirmed in your quotation.</small></div>
+</div></section>
+
+<section class="hl-sec"><div class="wrap">
+<div class="hl-h"><div><h2>Homes we have delivered</h2><p>Real Home Scape projects – photos from finished homes.</p></div><div class="hl-nav"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button><a href="projects.html">View all</a></div></div>
+<div class="hl-rail">{_proj_cards}</div>
+</div></section>
+
+
+<section class="hl-sec hl-feat"><div class="wrap">
+<div class="hl-h"><div><span class="hl-kick">Featured project</span><h2>{E(_LT['title']) if _LT else ''}</h2><p>{E(' · '.join(x for x in [_LT['kind'],_LT['area']] if x)) if _LT else ''} – designed and delivered by Home Scape Interiors.</p></div><a class="btn p" href="project-luxury-3bhk-apartment.html">See full project →</a></div>
+<div class="hl-mosaic">{''.join(f'<figure data-src="{E(_lt(i,""))}" data-cap="{E(_LT["title"]) if _LT else ""}"><img loading="lazy" src="{E(_lt(i,""))}" alt="{E(_LT["title"]) if _LT else ""} – interior photo"></figure>' for i in (9,2,7,10,13) if _lt(i,""))}</div>
+</div></section>
+<section class="hl-sec hl-alt"><div class="wrap">
+<div class="hl-h"><div><h2>3D designs made for Bangalore homes</h2><p>Every home gets a free 3D design before work starts – explore our design styles.</p></div><div class="hl-nav"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button><a href="3d-designs.html">View all</a></div></div>
+<div class="hl-rail">{_alb_cards}</div>
+</div></section>
+
+<div class="hl-strip" aria-hidden="true"><div>{_strip}</div></div>
+
+<section class="hl-sec"><div class="wrap">
+<div class="hl-h"><div><h2>Interiors for every room</h2><p>Modular kitchens, wardrobes, TV units, pooja units and more.</p></div></div>
+<div class="hl-rooms">{_rooms_h}</div>
+</div></section>
+
+<section class="hl-stats"><div class="wrap">
+<div class="reveal"><b><span data-count="{_cp}">{_cp}</span>+</b><span>Completed projects</span></div>
+<div class="reveal"><b><span data-count="{D['google_rating']}" data-dec="1">{D['google_rating']}</span>★</b><span>Google rating</span></div>
+<div class="reveal"><b><span data-count="{len(_albums)}">{len(_albums)}</span></b><span>3D design styles</span></div>
+<div class="reveal"><b>₹<span data-count="0">0</span></b><span>Site visit &amp; 3D design</span></div>
+</div></section>
+
+<section class="hl-sec"><div class="wrap">
+<div class="hl-h"><div><h2>How it works</h2><p>From first call to handover in 4 simple steps.</p></div></div>
+<div class="hl-steps">
+<div><em>1</em><h3>Meet our designer</h3><p>Call or WhatsApp – we visit your home free and take measurements.</p></div>
+<div><em>2</em><h3>Get your 3D design</h3><p>See every room in 3D and change anything you like.</p></div>
+<div><em>3</em><h3>Approve the quote</h3><p>Clear item-wise quotation. Book and work begins.</p></div>
+<div><em>4</em><h3>Move in</h3><p>Factory-made units, installation and deep cleaning before handover.</p></div>
+</div></div></section>
+
+<section class="hl-sec hl-alt"><div class="wrap">
+<div class="hl-h"><div><h2>What our customers say</h2><p>Rated {D['google_rating']} on Google by Bangalore homeowners.</p></div><div class="hl-nav"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button><a href="reviews.html">All reviews</a></div></div>
+<div class="hl-rail hl-revs">{_revs_h}</div>
+</div></section>
+
+<section class="hl-calc"><div class="wrap"><div><h2>How much will your home interiors cost?</h2><p>2BHK from ₹7 lakh · 3BHK from ₹8 lakh – get an instant estimate.</p></div><a class="btn w" href="interior-cost-calculator.html">Calculate now →</a></div></section>
+
+<section class="hl-book" id="book"><div class="wrap">
+<div><span class="hl-badge dark"><i></i>Offer valid till Sankranti</span><h2>Book your free 3D design session</h2><p>Studio on Kogilu Main Road, Yelahanka. Our designers visit homes all over Bangalore.</p>
+<p class="kn">30 ಸೆಕೆಂಡ್ ಫಾರ್ಮ್ ತುಂಬಿ – ನಮ್ಮ ಡಿಸೈನರ್ ನಿಮಗೆ ಕಾಲ್ ಮಾಡ್ತಾರೆ.</p>
+<ul class="hl-ticks"><li>Free site visit &amp; measurement</li><li>Free 3D design of every room</li><li>Up to 20% OFF this festive season</li></ul></div>
+{form('Book your FREE site visit')}
+</div></section>
+
+<section class="hl-sec"><div class="wrap hl-faq"><h2>Frequently asked questions</h2>{faq(home_faq)}</div></section>
+<script>
+document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-rail');if(!r)return;const st=()=>r.clientWidth*0.85;s.querySelector('.next')?.addEventListener('click',()=>r.scrollBy({{left:st(),behavior:'smooth'}}));s.querySelector('.prev')?.addEventListener('click',()=>r.scrollBy({{left:-st(),behavior:'smooth'}}))}});
+(()=>{{const d=[...document.querySelectorAll('.hl-dots b')],sl=[...document.querySelectorAll('.hl-hero .slides img')];if(!d.length)return;const sync=()=>{{const k=sl.findIndex(i=>i.classList.contains('on'));d.forEach((b,i)=>b.classList.toggle('on',i===k))}};sync();setInterval(sync,400)}})();
+</script>
+"""+footer()
+open(os.path.join(out_dir,'index.html'),'w').write(_home3)
