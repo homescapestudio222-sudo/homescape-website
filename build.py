@@ -57,7 +57,7 @@ def head(title, desc, path, img='og'):
 <link rel="artifact-thumbnail" href="img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261219b">
+<link rel="stylesheet" href="site.css?v=20261219c">
 '''
 
 def schema():
@@ -77,7 +77,7 @@ def header(cur):
     rooms = ''.join(f'<li>{a(r["slug"]+".html",r["nav"])}</li>' for r in ROOMS)
     return f'''</head>
 <body>
-<div class="top"><span>Interior designers near you in Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year Home Offer – Free 3D design →</a><a href="tel:+{WA}">Call {PH}</a></div>
+<div class="top"><span>Interior designers near you in Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year &amp; Sankranti Offer – Up to 20% OFF →</a><a href="tel:+{WA}">Call {PH}</a></div>
 <header><div class="wrap">
 <a class="brand" href="index.html" aria-label="Home Scape Interiors – home"><img class="b" src="img/logo.png" alt="Home Scape Interiors" width="182" height="50"><img class="w" src="img/logo-white.png" alt="Home Scape Interiors" width="182" height="50"></a>
 <button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
@@ -131,7 +131,7 @@ def footer():
 <a class="fab" aria-label="Chat on WhatsApp" href="{WALINK}"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <nav class="mbar" aria-label="Quick contact"><a href="tel:+{WA}">Call now</a><a href="{WALINK}">WhatsApp</a></nav>
 <dialog id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
-<script src="site.js?v=20261219b"></script>
+<script src="site.js?v=20261219c"></script>
 </body>
 </html>
 '''
@@ -412,15 +412,15 @@ def _ofr_slides(room):
 _ofr_tabs=''.join(f'<button type="button" role="tab" aria-selected="{"true" if i==0 else "false"}" data-t="{k}">{n}</button>' for i,(k,n) in enumerate(_ofr_rooms))
 _ofr_panes=''.join(f'<div class="o-track" data-p="{k}"{"" if i==0 else " hidden"}>{_ofr_slides(k)}</div>' for i,(k,n) in enumerate(_ofr_rooms))
 _ofr_revs=''.join(rev(r) for r in D['reviews'][:3])
-pages['offer.html']=head('Home Interiors Offer Bangalore – Free 3D Design | Home Scape Interiors','Book your home interiors with Home Scape Interiors, Bangalore: free site visit, free 3D design, item-wise quotation and complimentary furniture lighting. Studio in Kogilu, Yelahanka.','offer.html')+schema()+header('offer.html')+f"""
+pages['offer.html']=head('New Year & Sankranti Offer – Up to 20% OFF Home Interiors | Home Scape Interiors','New Year & Sankranti offer: up to 20% off your overall interior project with Home Scape Interiors, Bangalore. Free site visit, free 3D design, item-wise quotation and complimentary furniture lighting. Studio in Kogilu, Yelahanka.','offer.html')+schema()+header('offer.html')+f"""
 <section class="o-hero"><div class="slides"><img src="img/living-foyer.jpg" alt="Living room interior by Home Scape Interiors" fetchpriority="high"><img src="img/bedroom-false-ceiling.jpg" alt="" loading="lazy"><img src="img/modular-kitchen.jpg" alt="" loading="lazy"><img src="img/tv-wall-panel.jpg" alt="" loading="lazy"></div>
 <div class="wrap o-grid"><div class="o-copy">
-<span class="o-badge"><i></i>New Year Home Offer · Bangalore</span>
+<span class="o-badge"><i></i>New Year &amp; Sankranti Offer · Up to 20% OFF</span>
 <h1>Your Bangalore home.<br><em>Designed, built</em> &amp; handed over.</h1>
-<p class="kn">ನಿಮ್ಮ ಕನಸಿನ ಮನೆ – ಡಿಸೈನ್‌ನಿಂದ ಹ್ಯಾಂಡೋವರ್‌ವರೆಗೂ ನಾವೇ ನೋಡ್ಕೊಳ್ತೀವಿ</p>
+<p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಪ್ರಯುಕ್ತ – ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 20% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
 <p class="lead">End-to-end interiors for apartments and independent houses – one team from 3D design to installation, without you running around.</p>
 <div class="o-cta"><a class="btn p" href="#book">Book free 3D design</a><a class="btn w" href="tel:+{WA}">Call {PH}</a></div>
-</div>{form('Claim your FREE 3D design')}</div></section>
+</div>{form('Claim up to 20% OFF')}</div></section>
 
 <section class="o-usp"><div class="wrap">
 <div><span class="o-ic">⌂</span><b>Free site visit</b><small>Anywhere in Bangalore</small></div>
@@ -432,13 +432,15 @@ pages['offer.html']=head('Home Interiors Offer Bangalore – Free 3D Design | Ho
 
 <section class="o-offer" id="offer"><div class="wrap">
 <div class="o-card">
-<span class="o-tag">This month's offer</span>
+<span class="o-tag">New Year &amp; Sankranti Festive Offer</span>
+<div class="o-big"><small>Up to</small><b>20<sup>%</sup> OFF</b><span>on your overall interior project</span><p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಆಫರ್</p></div>
 <div class="o-items">
 <div><b>FREE</b><span>3D design of every room</span></div><i>+</i>
 <div><b>FREE</b><span>Site visit &amp; measurement</span></div><i>+</i>
 <div><b>FREE</b><span>Furniture lighting, channels &amp; profiles</span></div>
 </div>
 <p class="o-more">Also included: transportation, installation and deep cleaning before handover.</p>
+<p class="o-tc">*Offer valid till Sankranti. Discount of up to 20% depends on the final project scope and value, confirmed in your quotation.</p>
 <a class="btn w" href="#book">Book now →</a>
 </div></div></section>
 
@@ -463,7 +465,7 @@ pages['offer.html']=head('Home Interiors Offer Bangalore – Free 3D Design | Ho
 </div></section>
 
 <section class="band o-final" id="book"><div class="wrap o-grid">
-<div><h2>Get your <em>free 3D design</em> this week</h2>
+<div><h2>Book before Sankranti – <em>up to 20% OFF</em></h2>
 <p class="kn">30 ಸೆಕೆಂಡ್ ಫಾರ್ಮ್ ತುಂಬಿ – ನಮ್ಮ ಡಿಸೈನರ್ ನಿಮಗೆ ಕಾಲ್ ಮಾಡ್ತಾರೆ.</p>
 <p class="lead">Studio on Kogilu Main Road, Yelahanka. We visit homes across Bangalore.</p></div>
 {form('Book your FREE site visit')}
