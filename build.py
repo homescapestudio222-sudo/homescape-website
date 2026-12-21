@@ -57,15 +57,16 @@ def head(title, desc, path, img='og'):
 <link rel="artifact-thumbnail" href="img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Noto+Serif:ital,wght@0,400;0,500;1,400&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261220a">
+<link rel="stylesheet" href="site.css?v=20261221a">
 '''
 
 def schema():
-    s = {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Home Scape Interiors","description":"Interior designers in Bangalore – modular kitchens, wardrobes, full home interiors with free 3D design. With EPIC Architect Design Studio.","priceRange":"₹₹",
+    s = {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Home Scape Interiors","description":"Interior designers in Yelahanka and Bangalore – modular kitchens, wardrobes, full home interiors with free 3D design. With EPIC Architect Design Studio.","priceRange":"₹₹",
       "alternateName":["Homescape Interiors","Homescape Interior Bangalore","ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್"],
       "url":SITE,"logo":SITE+"img/logo.png","image":SITE+"img/og.jpg","telephone":"+91-"+WA[2:],
       "address":{"@type":"PostalAddress","streetAddress":"4th Cross Main, Kogilu Main Road, Near Sangita Mobiles, Kogilu","addressLocality":"Yelahanka, Bengaluru","addressRegion":"Karnataka","postalCode":"560064","addressCountry":"IN"},
-      "areaServed":{"@type":"City","name":"Bengaluru"},
+      "areaServed":[{"@type":"Place","name":n} for n in ["Yelahanka","Yelahanka New Town","Kogilu","Jakkur","Hebbal","Thanisandra","Vidyaranyapura","Bagalur","Sahakara Nagar","Devanahalli","North Bangalore"]]+[{"@type":"City","name":"Bengaluru"}],
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":str(D["google_rating"]),"reviewCount":"16","bestRating":"5"},
       "geo":{"@type":"GeoCoordinates","latitude":13.1042022,"longitude":77.6162741},
       "hasMap":"https://www.google.com/maps?cid=1378356161994664532",
       "sameAs":["https://www.instagram.com/"+D['instagram']+"/"]+([D['facebook']] if D.get('facebook') else [])+([D['youtube']] if D.get('youtube') else [])}
@@ -77,7 +78,7 @@ def header(cur):
     rooms = ''.join(f'<li>{a(r["slug"]+".html",r["nav"])}</li>' for r in ROOMS)
     return f'''</head>
 <body>
-<div class="top"><span>Interior designers near you in Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year &amp; Sankranti Offer – Up to 20% OFF →</a><a href="tel:+{WA}">Call {PH}</a></div>
+<div class="top"><span>Interior designers in Yelahanka &amp; Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year &amp; Sankranti Offer – Up to 10% OFF →</a><a href="tel:+{WA}">Call {PH}</a></div>
 <header><div class="wrap">
 <a class="brand" href="index.html" aria-label="Home Scape Interiors – home"><img class="b" src="img/logo.png" alt="Home Scape Interiors" width="182" height="50"><img class="w" src="img/logo-white.png" alt="Home Scape Interiors" width="182" height="50"></a>
 <button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
@@ -131,7 +132,7 @@ def footer():
 <a class="fab" aria-label="Chat on WhatsApp" href="{WALINK}"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <nav class="mbar" aria-label="Quick contact"><a href="tel:+{WA}">Call now</a><a href="{WALINK}">WhatsApp</a></nav>
 <dialog id="lb"><button id="lbx" aria-label="Close">×</button><img id="lbi" alt=""><p id="lbc"></p></dialog>
-<script src="site.js?v=20261220a"></script>
+<script src="site.js?v=20261221a"></script>
 </body>
 </html>
 '''
@@ -412,15 +413,15 @@ def _ofr_slides(room):
 _ofr_tabs=''.join(f'<button type="button" role="tab" aria-selected="{"true" if i==0 else "false"}" data-t="{k}">{n}</button>' for i,(k,n) in enumerate(_ofr_rooms))
 _ofr_panes=''.join(f'<div class="o-track" data-p="{k}"{"" if i==0 else " hidden"}>{_ofr_slides(k)}</div>' for i,(k,n) in enumerate(_ofr_rooms))
 _ofr_revs=''.join(rev(r) for r in D['reviews'][:3])
-pages['offer.html']=head('New Year & Sankranti Offer – Up to 20% OFF Home Interiors | Home Scape Interiors','New Year & Sankranti offer: up to 20% off your overall interior project with Home Scape Interiors, Bangalore. Free site visit, free 3D design, item-wise quotation and complimentary furniture lighting. Studio in Kogilu, Yelahanka.','offer.html')+schema()+header('offer.html')+f"""
+pages['offer.html']=head('New Year & Sankranti Offer – Up to 10% OFF Home Interiors | Home Scape Interiors','New Year & Sankranti offer: up to 10% off your overall interior project with Home Scape Interiors, Bangalore. Free site visit, free 3D design, item-wise quotation and complimentary furniture lighting. Studio in Kogilu, Yelahanka.','offer.html')+schema()+header('offer.html')+f"""
 <section class="o-hero"><div class="slides"><img src="img/living-foyer.jpg" alt="Living room interior by Home Scape Interiors" fetchpriority="high"><img src="img/bedroom-false-ceiling.jpg" alt="" loading="lazy"><img src="img/modular-kitchen.jpg" alt="" loading="lazy"><img src="img/tv-wall-panel.jpg" alt="" loading="lazy"></div>
 <div class="wrap o-grid"><div class="o-copy">
-<span class="o-badge"><i></i>New Year &amp; Sankranti Offer · Up to 20% OFF</span>
+<span class="o-badge"><i></i>New Year &amp; Sankranti Offer · Up to 10% OFF</span>
 <h1>Your Bangalore home.<br><em>Designed, built</em> &amp; handed over.</h1>
-<p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಪ್ರಯುಕ್ತ – ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 20% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
+<p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಪ್ರಯುಕ್ತ – ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 10% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
 <p class="lead">End-to-end interiors for apartments and independent houses – one team from 3D design to installation, without you running around.</p>
 <div class="o-cta"><a class="btn p" href="#book">Book free 3D design</a><a class="btn w" href="tel:+{WA}">Call {PH}</a></div>
-</div>{form('Claim up to 20% OFF')}</div></section>
+</div>{form('Claim up to 10% OFF')}</div></section>
 
 <section class="o-usp"><div class="wrap">
 <div><span class="o-ic">⌂</span><b>Free site visit</b><small>Anywhere in Bangalore</small></div>
@@ -433,14 +434,14 @@ pages['offer.html']=head('New Year & Sankranti Offer – Up to 20% OFF Home Inte
 <section class="o-offer" id="offer"><div class="wrap">
 <div class="o-card">
 <span class="o-tag">New Year &amp; Sankranti Festive Offer</span>
-<div class="o-big"><small>Up to</small><b>20<sup>%</sup> OFF</b><span>on your overall interior project</span><p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಆಫರ್</p></div>
+<div class="o-big"><small>Up to</small><b>10<sup>%</sup> OFF</b><span>on your overall interior project</span><p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಆಫರ್</p></div>
 <div class="o-items">
 <div><b>FREE</b><span>3D design of every room</span></div><i>+</i>
 <div><b>FREE</b><span>Site visit &amp; measurement</span></div><i>+</i>
 <div><b>FREE</b><span>Furniture lighting, channels &amp; profiles</span></div>
 </div>
 <p class="o-more">Also included: transportation, installation and deep cleaning before handover.</p>
-<p class="o-tc">*Offer valid till Sankranti. Discount of up to 20% depends on the final project scope and value, confirmed in your quotation.</p>
+<p class="o-tc">*Offer valid till Sankranti. Discount of up to 10% depends on the final project scope and value, confirmed in your quotation.</p>
 <a class="btn w" href="#book">Book now →</a>
 </div></div></section>
 
@@ -465,7 +466,7 @@ pages['offer.html']=head('New Year & Sankranti Offer – Up to 20% OFF Home Inte
 </div></section>
 
 <section class="band o-final" id="book"><div class="wrap o-grid">
-<div><h2>Book before Sankranti – <em>up to 20% OFF</em></h2>
+<div><h2>Book before Sankranti – <em>up to 10% OFF</em></h2>
 <p class="kn">30 ಸೆಕೆಂಡ್ ಫಾರ್ಮ್ ತುಂಬಿ – ನಮ್ಮ ಡಿಸೈನರ್ ನಿಮಗೆ ಕಾಲ್ ಮಾಡ್ತಾರೆ.</p>
 <p class="lead">Studio on Kogilu Main Road, Yelahanka. We visit homes across Bangalore.</p></div>
 {form('Book your FREE site visit')}
@@ -661,8 +662,11 @@ for k,n,img,intro,dist,near in LOCAL:
        ('Can I do only the kitchen and wardrobes first?','Yes. Many clients start with the modular kitchen and wardrobes and add the TV unit, pooja unit and false ceiling later.'),
        (f'Do you do new independent houses in {n}?','Yes – most of our work is new independent houses, plus apartments and villas. It helps to meet us before the electrical and false ceiling work starts.'),
        ('Is the site visit really free?','Yes. The site visit, measurements and 3D design are free. You decide after seeing the design and quotation.')]
+    if k in ('yelahanka','kogilu'):
+        f.insert(0,(f'Who are good interior designers near {n}?',f'Home Scape Interiors is an interior design studio located in {n} area itself – on Kogilu Main Road, Yelahanka, Bengaluru 560064. It is rated {D["google_rating"]} on Google, has completed 60+ projects, and offers a free site visit and free 3D design for homes in {n}.'))
     pp=[PBY[x] for x in north['proj'] if x in PBY] or BLR[:3]
-    seo[slug]=head(f'Interior Designers in {n}, Bangalore – Home Scape Interiors',f'Interior designers in {n}, Bangalore – studio on Kogilu Main Road, Yelahanka ({dist} away). Free site visit and free 3D design. Full home interiors from ₹7 lakh.',slug,img)+schema()+faqschema(f)+header('')+ \
+    _t=f'Interior Designers in {n}, Bangalore – Home Scape Interiors' if k not in ('yelahanka','kogilu') else f'Best Interior Designers in {n} – Studio on Kogilu Main Road | Home Scape Interiors'
+    seo[slug]=head(_t,f'Interior designers in {n}, Bangalore – studio on Kogilu Main Road, Yelahanka ({dist} away). Free site visit and free 3D design. Full home interiors from ₹7 lakh.',slug,img)+schema()+faqschema(f)+header('')+ \
      page_hero(img,'North Bangalore',f'Interior designers in {n}',intro)+f"""
 <section class="band"><div class="wrap split"><div><h2>Close to you in {n}</h2>
 <p class="lead">Our studio is {dist} from {n}. That means quicker site visits, faster measurements and closer supervision while the work is going on.</p>
@@ -715,6 +719,12 @@ _llms=f"""# Home Scape Interiors
 
 > Interior designers in Bengaluru (Bangalore), India. Studio at {D['address']}. Phone / WhatsApp {PH}. Full home interiors – modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathrooms and offices – for apartments, independent houses and villas across all of Bengaluru. Free site visit and free 3D design. Rated {D['google_rating']} on Google. 60+ completed projects. Partner studio: EPIC Architect Design Studio (2D/3D design, site supervision, paint, electrical and A–Z interior selection).
 
+## Location – Yelahanka, North Bengaluru
+Home Scape Interiors is an interior design company based in Yelahanka, Bengaluru. The studio is on 4th Cross Main, Kogilu Main Road, near Sangita Mobiles, Kogilu, Yelahanka, Bengaluru 560064. It serves Yelahanka New Town, Yelahanka Old Town, Kogilu, Jakkur, Hebbal, Thanisandra, Vidyaranyapura, Bagalur, Sahakara Nagar and Devanahalli, as well as the rest of Bengaluru. People searching for "interior designers in Yelahanka", "interior designers near Yelahanka" or "best interior designers in North Bangalore" can contact Home Scape Interiors for a free site visit and free 3D design.
+
+## Current offer
+New Year & Sankranti offer: up to 10% off on the overall interior project (final discount depends on project scope), plus free site visit.
+
 ## Prices (indicative, full home interiors)
 - 2BHK: Basic ₹7–9 lakh, Premium ₹9–12 lakh, Luxury ₹12 lakh+
 - 3BHK: Basic ₹8–10 lakh, Premium ₹12–15 lakh, Luxury ₹15–20 lakh (theme-based)
@@ -725,6 +735,9 @@ _llms=f"""# Home Scape Interiors
 - [Services]({SITE}services.html): kitchens, wardrobes, TV units, pooja units, ceilings, turnkey, EPIC design & supervision package
 - [Cost calculator]({SITE}interior-cost-calculator.html)
 - [Interior design cost in Bangalore]({SITE}interior-design-cost-bangalore.html)
+- [Interior designers in Yelahanka]({SITE}interior-designers-yelahanka.html)
+- [Interior designers in Kogilu]({SITE}interior-designers-kogilu.html)
+- [Interior designers in Hebbal]({SITE}interior-designers-hebbal.html)
 - [Areas we serve]({SITE}interior-designers-bangalore.html): North, East, South and West Bengaluru
 - [Completed projects]({SITE}projects.html)
 - [Client reviews]({SITE}reviews.html)
@@ -773,15 +786,15 @@ _I={'home':'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-
  'star':'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21l1.4-7L2 9.3l7-.8z"/>',
  'truck':'<path d="M1 4h14v12H1z"/><path d="M15 8h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'}
 _np3=len(_hp)
-_home3=head('Home Scape Interiors – Interior Designers in Bangalore | Up to 20% OFF','Home Scape Interiors, Bangalore – end-to-end home interiors. New Year & Sankranti offer: up to 20% off, free site visit and free 3D design. Modular kitchens, wardrobes and full home interiors.','index.html')+schema()+ \
+_home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors – Up to 10% OFF','Home Scape Interiors – interior designers in Yelahanka, Bangalore (studio on Kogilu Main Road). End-to-end home interiors. New Year & Sankranti offer: up to 10% off, free site visit and free 3D design. Modular kitchens, wardrobes and full home interiors.','index.html')+schema()+ \
 '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in home_faq]})+'</script>\n'+header('index.html')+f"""
 <section class="hl-hero"><div class="slides">{_hero}</div>
 <div class="hl-hero-in">
 <div class="hl-hcopy">
-<span class="hl-badge"><i></i>New Year &amp; Sankranti Offer · Up to 20% OFF</span>
+<span class="hl-badge"><i></i>New Year &amp; Sankranti Offer · Up to 10% OFF</span>
 <h1>Your Bangalore home.<br>Designed, built <span>&amp; delivered.</span></h1>
 <p class="hl-sub">End-to-end interiors without running around – one team from free 3D design to installation and handover.</p>
-<p class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್ · ಫ್ರೀ 3D ಡಿಸೈನ್ · ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 20% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
+<p class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್ · ಫ್ರೀ 3D ಡಿಸೈನ್ · ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 10% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
 <div class="hl-ctas"><a class="btn p" href="#book">Book Free 3D Design Session →</a><a class="btn w" href="interior-cost-calculator.html">Get Free Estimate</a></div>
 </div>
 {form('Get your FREE 3D design')}
@@ -789,7 +802,7 @@ _home3=head('Home Scape Interiors – Interior Designers in Bangalore | Up to 20
 <div class="hl-dots" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
 </section>
 
-<div class="hl-ticker" aria-label="Offer"><div><span>Up to 20% OFF on your overall project</span><span>FREE 3D design</span><span>FREE site visit</span><span>Complimentary furniture lighting</span><span>Item-wise quotation</span><span>ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಆಫರ್</span><span>Up to 20% OFF on your overall project</span><span>FREE 3D design</span><span>FREE site visit</span><span>Complimentary furniture lighting</span><span>Item-wise quotation</span><span>ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಆಫರ್</span></div></div>
+<div class="hl-ticker" aria-label="Offer"><div><span>Up to 10% OFF on your overall project</span><span>FREE 3D design</span><span>FREE site visit</span><span>Complimentary furniture lighting</span><span>Item-wise quotation</span><span>ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಆಫರ್</span><span>Up to 10% OFF on your overall project</span><span>FREE 3D design</span><span>FREE site visit</span><span>Complimentary furniture lighting</span><span>Item-wise quotation</span><span>ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಆಫರ್</span></div></div>
 
 <section class="hl-usp"><div class="wrap">
 <div>{_ico(_I['home'])}<b>Free site visit</b><span>Anywhere in Bangalore</span></div>
@@ -801,8 +814,8 @@ _home3=head('Home Scape Interiors – Interior Designers in Bangalore | Up to 20
 
 <section class="hl-offer" id="offer"><img src="{_lt(12,_alb('Premium Duplex Home',2))}" alt="" loading="lazy"><div class="hl-offer-in">
 <div class="hl-fest"><span>Festive Home Offer</span><h2>New Year <em>&amp;</em> Sankranti</h2><p class="kn">ಹೊಸ ವರ್ಷ &amp; ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ವಿಶೇಷ ಆಫರ್</p></div>
-<div class="hl-ocard"><div class="hl-orow"><div><small>Up to</small><b>20% OFF</b><span>on overall project</span></div><i>+</i><div><small>&nbsp;</small><b>FREE</b><span>3D design</span></div><i>+</i><div><small>&nbsp;</small><b>FREE</b><span>Site visit</span></div></div>
-<p>Also enjoy complimentary furniture lighting, channels &amp; profiles.*</p><a class="btn w" href="#book">BOOK NOW</a><small class="hl-tc">*Offer valid till Sankranti. Discount of up to 20% depends on final project scope and value, confirmed in your quotation.</small></div>
+<div class="hl-ocard"><div class="hl-orow"><div><small>Up to</small><b>10% OFF</b><span>on overall project</span></div><i>+</i><div><small>&nbsp;</small><b>FREE</b><span>3D design</span></div><i>+</i><div><small>&nbsp;</small><b>FREE</b><span>Site visit</span></div></div>
+<p>Also enjoy complimentary furniture lighting, channels &amp; profiles.*</p><a class="btn w" href="#book">BOOK NOW</a><small class="hl-tc">*Offer valid till Sankranti. Discount of up to 10% depends on final project scope and value, confirmed in your quotation.</small></div>
 </div></section>
 
 <section class="hl-sec"><div class="wrap">
@@ -853,10 +866,17 @@ _home3=head('Home Scape Interiors – Interior Designers in Bangalore | Up to 20
 <section class="hl-book" id="book"><div class="wrap">
 <div><span class="hl-badge dark"><i></i>Offer valid till Sankranti</span><h2>Book your free 3D design session</h2><p>Studio on Kogilu Main Road, Yelahanka. Our designers visit homes all over Bangalore.</p>
 <p class="kn">30 ಸೆಕೆಂಡ್ ಫಾರ್ಮ್ ತುಂಬಿ – ನಮ್ಮ ಡಿಸೈನರ್ ನಿಮಗೆ ಕಾಲ್ ಮಾಡ್ತಾರೆ.</p>
-<ul class="hl-ticks"><li>Free site visit &amp; measurement</li><li>Free 3D design of every room</li><li>Up to 20% OFF this festive season</li></ul></div>
+<ul class="hl-ticks"><li>Free site visit &amp; measurement</li><li>Free 3D design of every room</li><li>Up to 10% OFF this festive season</li></ul></div>
 {form('Book your FREE site visit')}
 </div></section>
 
+<section class="hl-sec hl-alt hl-local"><div class="wrap">
+<div class="hl-h"><div><span class="hl-kick">Near you</span><h2>Interior designers in Yelahanka, Bangalore</h2></div></div>
+<div class="hl-localtxt"><p>Home Scape Interiors is an interior design studio based in <strong>Yelahanka</strong> – our office is on 4th Cross Main, <strong>Kogilu Main Road</strong>, near Sangita Mobiles. Because we are local, our designers reach homes in Yelahanka New Town, Yelahanka Old Town, Kogilu, Jakkur, Hebbal, Thanisandra, Vidyaranyapura and Bagalur quickly for free site visits, measurements and regular supervision.</p>
+<p>We do complete home interiors for apartments, independent houses and villas – modular kitchens, wardrobes, TV units, pooja units, false ceilings and bathroom works – with an item-wise quotation and a free 3D design before work starts. 2BHK interiors start from ₹7 lakh and 3BHK from ₹8 lakh. You are welcome to visit our Yelahanka studio to see laminates, hardware and finishes.</p>
+<p class="kn">ಯಲಹಂಕದಲ್ಲಿ ಇಂಟೀರಿಯರ್ ಡಿಸೈನರ್ ಹುಡುಕ್ತಿದ್ದೀರಾ? ನಮ್ಮ ಸ್ಟುಡಿಯೋ ಕೋಗಿಲು ಮೇನ್ ರೋಡ್‌ನಲ್ಲೇ ಇದೆ – ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್, ಫ್ರೀ 3D ಡಿಸೈನ್.</p></div>
+<div class="hl-chips">{''.join(f'<a href="interior-designers-{k}.html">Interior designers in {n}</a>' for k,n,*_ in LOCAL)}<a href="interior-designers-north-bangalore.html">North Bangalore</a><a href="https://www.google.com/maps?cid=1378356161994664532" rel="noopener">Get directions to our Yelahanka studio →</a></div>
+</div></section>
 <section class="hl-sec"><div class="wrap hl-faq"><h2>Frequently asked questions</h2>{faq(home_faq)}</div></section>
 <script>
 document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-rail');if(!r)return;const st=()=>r.clientWidth*0.85;s.querySelector('.next')?.addEventListener('click',()=>r.scrollBy({{left:st(),behavior:'smooth'}}));s.querySelector('.prev')?.addEventListener('click',()=>r.scrollBy({{left:-st(),behavior:'smooth'}}))}});

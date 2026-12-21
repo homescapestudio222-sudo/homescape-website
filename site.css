@@ -559,3 +559,8 @@ header{background:#fff}header .btn.p{min-height:44px;padding:0 20px}
 
 /* teal theme 2026-12-20 */
 :root{--acc:#12625e;--acc-d:#0b3f3d}
+.hl-localtxt{max-width:900px;color:#4a4540;font-size:16.5px;line-height:1.75}
+.hl-localtxt .kn{color:var(--acc);font-weight:700}
+.hl-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hl-chips a{padding:10px 16px;border:1px solid #d6e4e2;border-radius:30px;background:#fff;color:var(--acc);font-weight:600;font-size:14.5px;text-decoration:none;transition:.25s}
+.hl-chips a:hover{background:var(--acc);color:#fff}
