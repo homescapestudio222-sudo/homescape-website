@@ -350,17 +350,19 @@ if D['designs3d']:
 
 EPIC_ITEMS=[('2D plans & working drawings','Furniture layouts, elevations and measured drawings your carpenter can build from.'),
 ('3D designs','Realistic 3D views of every room, so you approve the look before any work starts.'),
+ ('Cut list and carpentry','Panel sizes so you know what to buy, and a carpentry team to make and fit it.'),
 ('Site supervision','Regular site visits to check measurements, quality and finishing while work is going on.'),
 ('Paint selection','Colour schemes, finishes and brands chosen for each wall and room.'),
 ('Electrical selection','Light points, switches, fittings and lighting design planned with the furniture layout.'),
-('A to Z interior selection','Laminates, tiles, stone, hardware, handles, lights and fittings – we help you choose everything.')]
+('A to Z interior selection','Laminates, tiles, stone, hardware, handles, lights and fittings – we help you choose everything.'),
+ ('Digital marketing','Also available for businesses, as a separate paid service.')]
 def epic_section(short=False):
     items=''.join(f'<div class="ep-i reveal"><span>{i+1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(EPIC_ITEMS))
     more='' if not short else '<p style="margin-top:22px"><a class="btn g" href="services.html#epic">Know more</a></p>'
     return f'''<section class="band epic-sec" id="epic"><div class="wrap">
 <div class="ep-head reveal"><img src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="200" height="153" loading="lazy">
 <div><p class="eyebrow">Design &amp; supervision package</p><h2>Buying the materials yourself? <em>We'll design and guide it.</em></h2>
-<p class="lead">With our partner studio <b>EPIC Architect Design Studio</b>, you get the full design and expert guidance – while you purchase the materials directly. Ideal if you have your own carpenter or want full control of the budget.</p></div></div>
+<p class="lead">With our partner studio <b>EPIC Architect Design Studio</b>, you get the full design and expert guidance – while you purchase the materials directly. Ideal if you have your own carpenter or want full control of the budget.</p><p>Charges apply for 3D design, consultancy and site supervision. <a href="epic-architect-design-studio-bangalore.html">See EPIC services and charges</a></p></div></div>
 <div class="ep-grid">{items}</div>
 <p class="kn" style="font-weight:700;margin-top:26px">ಎಪಿಕ್ ಆರ್ಕಿಟೆಕ್ಟ್ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ – 2D, 3D, ಸೈಟ್ ಸೂಪರ್ವಿಷನ್, ಪೇಂಟ್ & ಎಲೆಕ್ಟ್ರಿಕಲ್ ಸೆಲೆಕ್ಷನ್</p>{more}
 </div></section>'''
@@ -891,4 +893,5 @@ document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-r
 open(os.path.join(out_dir,'index.html'),'w').write(_home3)
 
 # New design (Dec 2026): homepage, header, footer and theme for every page
+exec(open(os.path.join(_dir,'content','seo.py')).read())  # content/seo.py
 exec(open(os.path.join(_dir,'content','theme.py')).read())  # content/theme.py
