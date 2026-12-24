@@ -33,7 +33,7 @@ _SWAP=[
 ]
 _STEP=_re.compile(r'(<div><h3>Free 3D design</h3>.*?</div>)\s*(<div><h3>Clear quotation</h3>.*?</div>)',_re.S)
 _AREA=_re.compile(r'(<div><h3>2\. Free 3D design</h3>.*?</div>)(\s*)(<div><h3>3\. Item-wise quote</h3>.*?</div>)',_re.S)
-_css='<link rel="stylesheet" href="theme.css?v=20261224">\n'
+_css='<link rel="stylesheet" href="theme.css?v=20261224b">\n'
 _menu="<script>(()=>{const h=document.getElementById('hd'),b=document.getElementById('hmb');b.onclick=()=>b.setAttribute('aria-expanded',h.classList.toggle('open'))})()</script>\n"
 for _f in _g.glob(os.path.join(out_dir,'*.html')):
     _n=os.path.basename(_f)

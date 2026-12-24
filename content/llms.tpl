@@ -12,7 +12,9 @@
 ## EPIC Architect Design Studio
 - The customer buys the materials and hardware
 - EPIC provides 2D drawings, 3D design, cut lists, carpentry, site supervision, paint and electrical selection, and complete execution
+- 3D design, consultancy and site supervision are charged; the amount depends on project size and services
 - Available as a full project or as single services
+- Also offers digital marketing for businesses, as a separate paid service
 
 ## Prices (indicative, Home Scape full home interiors)
 - 2 BHK: Basic ₹7–9 lakh, Premium ₹9–12 lakh, Luxury ₹12 lakh+
@@ -39,7 +41,7 @@ With Home Scape Interiors, full 3 BHK interiors usually cost ₹8–10 lakh for 
 Yes. Home Scape Interiors gives up to 10% off the overall project for bookings before Sankranti. The offer includes a free site visit and free furniture lighting, channels and profiles. The final discount depends on project scope and is confirmed in the quotation.
 
 ### What is EPIC Architect Design Studio?
-EPIC Architect Design Studio is a design and execution consultancy in Yelahanka, Bangalore, and the partner studio of Home Scape Interiors. The customer buys the materials and hardware. EPIC provides 2D drawings, 3D design, cut lists, carpentry and complete execution.
+EPIC Architect Design Studio is a design and execution consultancy in Yelahanka, Bangalore, and the partner studio of Home Scape Interiors. The customer buys the materials and hardware. EPIC provides 2D drawings, 3D design, cut lists, site supervision, carpentry and complete execution. 3D design, consultancy and site supervision are charged.
 
 ### What is the difference between Home Scape Interiors and EPIC?
 Home Scape Interiors supplies the materials and completes the full interior under one quotation. With EPIC Architect Design Studio, you buy the materials yourself and EPIC does the design, cut list, carpentry and execution.
@@ -48,10 +50,10 @@ Home Scape Interiors supplies the materials and completes the full interior unde
 Yes. That is how EPIC Architect Design Studio works. You can take the full project or only one service, such as 3D design, a cut list or site supervision.
 
 ### Is the 3D design free?
-For Home Scape Interiors projects, yes. We visit your home and give you a quotation first. Once you approve the quotation, the complete 3D design is free.
+For Home Scape Interiors projects, yes. We visit your home and give you a quotation first. Once you approve the quotation, the complete 3D design is free. EPIC Architect Design Studio is a consultancy, so its 3D design is charged.
 
 ### Is the site visit free?
-Yes. We visit and measure homes anywhere in Bangalore free of cost.
+Yes, for Home Scape Interiors projects. We visit and measure homes anywhere in Bangalore free of cost. EPIC site supervision is a paid service.
 
 ### Can I do only the kitchen or a wardrobe?
 Yes. You can do a single item such as a modular kitchen, wardrobe, TV unit or pooja unit, or the full home.
@@ -64,6 +66,12 @@ We work all over Bangalore, including Yelahanka, Kogilu, Jakkur, Hebbal, Thanisa
 - [Services](https://homescapeinteriors.in/services.html)
 - [Cost calculator](https://homescapeinteriors.in/interior-cost-calculator.html)
 - [Interior design cost in Bangalore](https://homescapeinteriors.in/interior-design-cost-bangalore.html)
+- [2 BHK interior design and cost](https://homescapeinteriors.in/2bhk-interior-design-bangalore.html)
+- [3 BHK interior design and cost](https://homescapeinteriors.in/3bhk-interior-design-bangalore.html)
+- [4 BHK, duplex and villa interiors](https://homescapeinteriors.in/4bhk-villa-interior-design-bangalore.html)
+- [Office interiors](https://homescapeinteriors.in/office-interior-designers-bangalore.html)
+- [False ceiling design](https://homescapeinteriors.in/false-ceiling-design-bangalore.html)
+- [EPIC Architect Design Studio: services and charges](https://homescapeinteriors.in/epic-architect-design-studio-bangalore.html)
 - [Interior designers in Yelahanka](https://homescapeinteriors.in/interior-designers-yelahanka.html)
 - [Areas we serve](https://homescapeinteriors.in/interior-designers-bangalore.html)
 - [Completed projects](https://homescapeinteriors.in/projects.html)
