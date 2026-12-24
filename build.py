@@ -516,6 +516,11 @@ for d in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
     cover=m.get('cover') or (out[0] if out else '')
     projects.append(dict(slug=slug,title=m.get('title') or d,area=m.get('area',''),kind=m.get('type',''),desc=m.get('description',''),cover=cover,imgs=out,vids=vv,order=m.get('order',0)))
 projects.sort(key=lambda p:(-int(p['order'] or 0),p['title']))
+_RANK=['luxury-3bhk-apartment','mattikere-home','prestige-apartment','8th-mile-home','vidyaranyapura-home','brigade-apartment','davangere-independent-house','living-and-study-room-project','ca-office-interior','living-room-and-tv-unit-project','sultan-palya-home','harapanahalli-home','hale-kere-home']
+projects.sort(key=lambda p:(-int(p['order'] or 0),_RANK.index(p['slug']) if p['slug'] in _RANK else -1))  # new projects show first
+for _p in projects:
+    _c={'davangere-independent-house':4,'prestige-apartment':10,'vidyaranyapura-home':9,'brigade-apartment':13,'ca-office-interior':1}.get(_p['slug'])
+    if _c is not None and len(_p['imgs'])>_c and _p['cover']==_p['imgs'][0]: _p['cover']=_p['imgs'][_c]
 
 def pcard(p):
     sub=' · '.join(x for x in [p['kind'],p['area']] if x)
@@ -884,3 +889,6 @@ document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-r
 </script>
 """+footer()
 open(os.path.join(out_dir,'index.html'),'w').write(_home3)
+
+# New design (Dec 2026): homepage, header, footer and theme for every page
+exec(open(os.path.join(_dir,'content','theme.py')).read())  # content/theme.py
