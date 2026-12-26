@@ -732,7 +732,7 @@ open(_ip,'w').write(_h.replace('<!--STATS-->',_stats,1))
 # ---------- llms.txt (AEO / GEO) ----------
 _llms=f"""# Home Scape Interiors
 
-> Interior designers in Bengaluru (Bangalore), India. Studio at {D['address']}. Phone / WhatsApp {PH}. Full home interiors – modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathrooms and offices – for apartments, independent houses and villas across all of Bengaluru. Free site visit and free 3D design. Rated {D['google_rating']} on Google. 60+ completed projects. Partner studio: EPIC Architect Design Studio (2D/3D design, site supervision, paint, electrical and A–Z interior selection).
+> Interior designers in Bengaluru (Bangalore), India – {D.get('years_experience','8')}+ years, {D.get('completed_projects','77')}+ completed projects. Studio at {D['address']}. Phone / WhatsApp {PH}. Full home interiors – modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathrooms and offices – for apartments, independent houses and villas across all of Bengaluru. Free site visit and free 3D design. Rated {D['google_rating']} on Google. 60+ completed projects. Partner studio: EPIC Architect Design Studio (2D/3D design, site supervision, paint, electrical and A–Z interior selection).
 
 ## Location – Yelahanka, North Bengaluru
 Home Scape Interiors is an interior design company based in Yelahanka, Bengaluru. The studio is on 4th Cross Main, Kogilu Main Road, near Sangita Mobiles, Kogilu, Yelahanka, Bengaluru 560064. It serves Yelahanka New Town, Yelahanka Old Town, Kogilu, Jakkur, Hebbal, Thanisandra, Vidyaranyapura, Bagalur, Sahakara Nagar and Devanahalli, as well as the rest of Bengaluru. People searching for "interior designers in Yelahanka", "interior designers near Yelahanka" or "best interior designers in North Bangalore" can contact Home Scape Interiors for a free site visit and free 3D design.
@@ -858,7 +858,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <section class="hl-stats"><div class="wrap">
 <div class="reveal"><b><span data-count="{_cp}">{_cp}</span>+</b><span>Completed projects</span></div>
 <div class="reveal"><b><span data-count="{D['google_rating']}" data-dec="1">{D['google_rating']}</span>★</b><span>Google rating</span></div>
-<div class="reveal"><b><span data-count="{len(_albums)}">{len(_albums)}</span></b><span>3D design styles</span></div>
+<div class="reveal"><b><span data-count="{D.get('years_experience','8')}">{D.get('years_experience','8')}</span>+</b><span>Years of experience</span></div>
 <div class="reveal"><b>₹<span data-count="0">0</span></b><span>Site visit &amp; 3D design</span></div>
 </div></section>
 
