@@ -66,7 +66,7 @@ def schema():
       "url":SITE,"logo":SITE+"img/logo.png","image":SITE+"img/og.jpg","telephone":"+91-"+WA[2:],
       "address":{"@type":"PostalAddress","streetAddress":"4th Cross Main, Kogilu Main Road, Near Sangita Mobiles, Kogilu","addressLocality":"Yelahanka, Bengaluru","addressRegion":"Karnataka","postalCode":"560064","addressCountry":"IN"},
       "areaServed":[{"@type":"Place","name":n} for n in ["Yelahanka","Yelahanka New Town","Kogilu","Jakkur","Hebbal","Thanisandra","Vidyaranyapura","Bagalur","Sahakara Nagar","Devanahalli","North Bangalore"]]+[{"@type":"City","name":"Bengaluru"}],
-      "aggregateRating":{"@type":"AggregateRating","ratingValue":str(D["google_rating"]),"reviewCount":"16","bestRating":"5"},
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":str(D["google_rating"]),"reviewCount":str(D["google_count"]),"bestRating":"5"},
       "geo":{"@type":"GeoCoordinates","latitude":13.1042022,"longitude":77.6162741},
       "hasMap":"https://www.google.com/maps?cid=1378356161994664532",
       "sameAs":["https://www.instagram.com/"+D['instagram']+"/"]+([D['facebook']] if D.get('facebook') else [])+([D['youtube']] if D.get('youtube') else [])}
