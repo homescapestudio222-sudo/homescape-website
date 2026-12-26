@@ -125,7 +125,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="interior-cost-calculator.html">Cost calculator</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="interior-cost-calculator.html">Cost calculator</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -350,19 +350,17 @@ if D['designs3d']:
 
 EPIC_ITEMS=[('2D plans & working drawings','Furniture layouts, elevations and measured drawings your carpenter can build from.'),
 ('3D designs','Realistic 3D views of every room, so you approve the look before any work starts.'),
- ('Cut list and carpentry','Panel sizes so you know what to buy, and a carpentry team to make and fit it.'),
 ('Site supervision','Regular site visits to check measurements, quality and finishing while work is going on.'),
 ('Paint selection','Colour schemes, finishes and brands chosen for each wall and room.'),
 ('Electrical selection','Light points, switches, fittings and lighting design planned with the furniture layout.'),
-('A to Z interior selection','Laminates, tiles, stone, hardware, handles, lights and fittings – we help you choose everything.'),
- ('Digital marketing','Also available for businesses, as a separate paid service.')]
+('A to Z interior selection','Laminates, tiles, stone, hardware, handles, lights and fittings – we help you choose everything.')]
 def epic_section(short=False):
     items=''.join(f'<div class="ep-i reveal"><span>{i+1:02d}</span><h3>{E(t)}</h3><p>{E(d)}</p></div>' for i,(t,d) in enumerate(EPIC_ITEMS))
     more='' if not short else '<p style="margin-top:22px"><a class="btn g" href="services.html#epic">Know more</a></p>'
     return f'''<section class="band epic-sec" id="epic"><div class="wrap">
 <div class="ep-head reveal"><img src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="200" height="153" loading="lazy">
 <div><p class="eyebrow">Design &amp; supervision package</p><h2>Buying the materials yourself? <em>We'll design and guide it.</em></h2>
-<p class="lead">With our partner studio <b>EPIC Architect Design Studio</b>, you get the full design and expert guidance – while you purchase the materials directly. Ideal if you have your own carpenter or want full control of the budget.</p><p>Charges apply for 3D design, consultancy and site supervision. <a href="epic-architect-design-studio-bangalore.html">See EPIC services and charges</a></p></div></div>
+<p class="lead">With our partner studio <b>EPIC Architect Design Studio</b>, you get the full design and expert guidance – while you purchase the materials directly. Ideal if you have your own carpenter or want full control of the budget.</p></div></div>
 <div class="ep-grid">{items}</div>
 <p class="kn" style="font-weight:700;margin-top:26px">ಎಪಿಕ್ ಆರ್ಕಿಟೆಕ್ಟ್ ಡಿಸೈನ್ ಸ್ಟುಡಿಯೋ – 2D, 3D, ಸೈಟ್ ಸೂಪರ್ವಿಷನ್, ಪೇಂಟ್ & ಎಲೆಕ್ಟ್ರಿಕಲ್ ಸೆಲೆಕ್ಷನ್</p>{more}
 </div></section>'''
@@ -518,11 +516,6 @@ for d in sorted(os.listdir(pdir)) if os.path.isdir(pdir) else []:
     cover=m.get('cover') or (out[0] if out else '')
     projects.append(dict(slug=slug,title=m.get('title') or d,area=m.get('area',''),kind=m.get('type',''),desc=m.get('description',''),cover=cover,imgs=out,vids=vv,order=m.get('order',0)))
 projects.sort(key=lambda p:(-int(p['order'] or 0),p['title']))
-_RANK=['luxury-3bhk-apartment','mattikere-home','prestige-apartment','8th-mile-home','vidyaranyapura-home','brigade-apartment','davangere-independent-house','living-and-study-room-project','ca-office-interior','living-room-and-tv-unit-project','sultan-palya-home','harapanahalli-home','hale-kere-home']
-projects.sort(key=lambda p:(-int(p['order'] or 0),_RANK.index(p['slug']) if p['slug'] in _RANK else -1))  # new projects show first
-for _p in projects:
-    _c={'davangere-independent-house':4,'prestige-apartment':10,'vidyaranyapura-home':9,'brigade-apartment':13,'ca-office-interior':1}.get(_p['slug'])
-    if _c is not None and len(_p['imgs'])>_c and _p['cover']==_p['imgs'][0]: _p['cover']=_p['imgs'][_c]
 
 def pcard(p):
     sub=' · '.join(x for x in [p['kind'],p['area']] if x)
@@ -692,6 +685,21 @@ for k,n,img,intro,dist,near in LOCAL:
 <p style="margin-top:16px"><a class="more" href="interior-designers-north-bangalore.html">All of North Bangalore →</a></p></div></section>
 """+contact()+footer()
 seo['interior-designers-north-bangalore.html']=seo['interior-designers-north-bangalore.html'].replace('<section class="band"><div class="wrap"><h2>Other areas of Bangalore</h2>','<section class="band soft"><div class="wrap"><h2>Near our Kogilu studio</h2><div class="rooms local">'+local_links+'</div></div></section>\n<section class="band"><div class="wrap"><h2>Other areas of Bangalore</h2>',1)
+
+# ---------- HOME DESIGN / ARCHITECT PAGE (North Bangalore) ----------
+arch_faq=[('Do you do home design in North Bangalore?','Yes. With our partner studio EPIC Architect Design Studio we plan homes in Yelahanka, Kogilu, Hebbal, Jakkur, Thanisandra, Devanahalli and across North Bangalore – 2D layouts, 3D design and full interior planning.'),
+ ('Can you design only, and I get the work done myself?','Yes. EPIC works as a design consultancy – 3D design, 2D drawings, cut lists and site supervision. You can buy materials yourself and we guide the carpenters, or Home Scape Interiors can execute everything.'),
+ ('Can I see my home before work starts?','Yes – you see your rooms in realistic 3D before a single board is cut, so changes happen on screen, not on site.'),
+ ('Where is your office?','Our studio is on Kogilu Main Road, Yelahanka, Bangalore 560064 – you can visit and see materials.')]
+seo['house-design-architects-north-bangalore.html']=head('Home Design & Architects in North Bangalore – 3D & 2D House Design | Home Scape Interiors','Home architecture and house design in North Bangalore – 2D layouts, realistic 3D design, cut lists and site supervision with EPIC Architect Design Studio. Studio in Kogilu, Yelahanka.','house-design-architects-north-bangalore.html','living-foyer')+schema()+faqschema(arch_faq)+header('')+ \
+ page_hero('living-foyer','Home design','Home design and architects in North Bangalore','Plan your house properly before you spend on it – 2D layouts, realistic 3D design and site supervision, from our studio in Kogilu, Yelahanka.')+f"""
+<section class="band"><div class="wrap split"><div><h2>House design services</h2><ul class="list"><li>2D layout and furniture planning for every room</li><li>Realistic 3D design of your home</li><li>Working drawings and cut lists for carpenters</li><li>Site supervision while work is going on</li><li>Design-only consultancy, or full execution by Home Scape Interiors</li></ul>
+<p style="margin-top:20px"><a class="btn p" href="#contact">Book a free site visit</a></p></div>
+<div><h2>Why plan with us</h2><ul class="list"><li>Architect and interior designer in one team, with EPIC Architect Design Studio</li><li>Studio in North Bangalore – quick site visits in Yelahanka, Kogilu, Hebbal, Jakkur, Thanisandra and Devanahalli</li><li>You approve the 3D before work starts</li><li>Clear item-wise quotation</li></ul></div></div></section>
+<section class="band soft"><div class="wrap"><div class="head"><div><h2>Recent projects</h2></div><a class="more" href="projects.html">All projects →</a></div><div class="pgrid">{''.join(pcard(p) for p in BLR[:3])}</div></div></section>
+<section class="band"><div class="wrap faq"><h2>Questions about home design</h2>{faq(arch_faq)}</div></section>
+"""+contact()+footer()
+seo['interior-designers-north-bangalore.html']=seo['interior-designers-north-bangalore.html'].replace('<h2>What you get</h2>','<p style="margin:0 0 14px"><a href="house-design-architects-north-bangalore.html">Need home design &amp; 3D/2D planning? See our architect services →</a></p><h2>What you get</h2>',1)
 
 # ---------- PRIVACY POLICY ----------
 seo['privacy.html']=head('Privacy Policy – Home Scape Interiors','How Home Scape Interiors uses the details you share in our enquiry forms.','privacy.html','og')+header('')+ \
@@ -891,7 +899,3 @@ document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-r
 </script>
 """+footer()
 open(os.path.join(out_dir,'index.html'),'w').write(_home3)
-
-# New design (Dec 2026): homepage, header, footer and theme for every page
-exec(open(os.path.join(_dir,'content','seo.py')).read())  # content/seo.py
-exec(open(os.path.join(_dir,'content','theme.py')).read())  # content/theme.py
