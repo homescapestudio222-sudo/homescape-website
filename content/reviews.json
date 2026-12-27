@@ -1,6 +1,54 @@
 {
   "reviews": [
     {
+      "name": "Sulochana",
+      "area": "Google review",
+      "stars": 5,
+      "text": "A house becomes a home when it reflects our dreams and lifestyle. Home Scape Interiors helped us achieve that feeling. Thank you Manu and Adarsh for your patience, support, and beautiful work."
+    },
+    {
+      "name": "Rama Ramu",
+      "area": "Google review",
+      "stars": 5,
+      "text": "We always dreamed of having a beautiful home, and our interior work has made that dream feel real. Thank you Home Scape Interiors, Manu and Adarsh, for helping us create a lovely space for our family."
+    },
+    {
+      "name": "Nisha",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Very happy with our home interior work. Manu and Adarsh were very helpful and understood what we wanted. Our home looks beautiful now. Thank you Home Scape Interiors."
+    },
+    {
+      "name": "Sowmya Sahana",
+      "area": "Google review",
+      "stars": 4,
+      "text": "The interiors have turned out elegant and beautiful. We really appreciate the attention to detail and the effort put into our home. Manu and Adarsh did a wonderful job. Happy to have chosen Home Scape Interiors."
+    },
+    {
+      "name": "Girish",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Excellent interior design work! The designs are elegant, creative and thoughtfully planned. Every space has been transformed beautifully with a perfect combination of colours, lighting, furniture and modern styles. The team is professional, friendly and attentive to every detail. Truly impressed with the quality of work and overall experience. Highly recommended for anyone looking to make their home beautiful and stylish!"
+    },
+    {
+      "name": "Adarsh Poojary",
+      "area": "Google review",
+      "stars": 5,
+      "text": "Very happy with Home Scape Interiors! We got our HOME done by them. The team understood what we wanted, suggested practical ideas and kept us updated through the work. The finishing and material quality were very good. Thank you, and I'd recommend them for home interiors."
+    },
+    {
+      "name": "Sudeep N",
+      "area": "Google review",
+      "stars": 5,
+      "text": "ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್ ಅವರ ಕೆಲಸ ನಮಗೆ ತುಂಬಾ ಇಷ್ಟವಾಯಿತು. ನಮ್ಮ ಮನೆ ಇಂಟೀರಿಯರ್ ಕೆಲಸವನ್ನು ಅಚ್ಚುಕಟ್ಟಾಗಿ ಮಾಡಿಕೊಟ್ಟರು. ನಮ್ಮ ಅಗತ್ಯವನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು ಒಳ್ಳೆಯ ಸಲಹೆಗಳನ್ನು ನೀಡಿದರು. ಫಿನಿಶಿಂಗ್ ಕೂಡ ಚೆನ್ನಾಗಿದೆ. ಇಂಟೀರಿಯರ್ ಕೆಲಸಕ್ಕೆ ಇವರನ್ನು ಖಂಡಿತ ಶಿಫಾರಸು ಮಾಡುತ್ತೇನೆ."
+    },
+    {
+      "name": "Akshay Poojary",
+      "area": "Google review",
+      "stars": 4,
+      "text": "Great experience with Home Scape Interiors. The team was responsive, understood my requirements well, and delivered neat, good-quality work. Overall very happy with the outcome. I would recommend them."
+    },
+    {
       "name": "Spoorthi",
       "area": "Google review",
       "stars": 5,
