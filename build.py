@@ -125,7 +125,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="free-3d.html">Upload floor plan</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -203,7 +203,7 @@ rooms_tiles = ''.join(f'<a href="{r["slug"]}.html"><img loading="lazy" src="img/
 revs = ''.join(rev(r) for r in D['reviews'][:3])
 home_faq=[('Do you give a free site visit and 3D design?','Yes. We visit your home anywhere in Bangalore, take measurements and prepare a 3D design free of cost, so you can see the look before work starts.'),
 ('Which areas of Bangalore do you work in?','All over Bangalore. Our studio is on Kogilu Main Road, Yelahanka, and our team visits homes across the city – North, South, East and West Bangalore.'),
-('How much does home interior cost in Bangalore?','Full home interiors with us start from about ₹7 lakh. The final cost depends on the size of your home, the rooms you choose and the materials and finishes – from smart-budget homes up to luxury interiors. After a free site visit we give a clear item-wise quotation.'),
+('How much does home interior cost in Bangalore?','There is no fixed package price – the cost depends on the size of your home, the rooms you choose and the materials and finishes – from smart-budget homes up to luxury interiors. After a free site visit we give a clear item-wise quotation.'),
 ('Do you do only kitchens, or the full home?','Both. You can do one item such as a modular kitchen or wardrobe, or the full home: kitchen, wardrobes, TV unit, pooja unit, false ceiling, lighting and finishing.'),
 ('How do I get a quotation?',f'Call or WhatsApp {PH}. We visit, measure, share the 3D design and give a clear item-wise quotation that you can compare with others.')]
 IG='\n<section class="band"><div class="wrap">\n<div class="head"><div><h2>Follow our work on Instagram</h2><p class="lead">New projects, reels and before-and-afters every week.</p></div><a class="btn p" href="https://www.instagram.com/{ig}/">Follow @{ig}</a></div>\n<div class="ig">{tiles}</div>\n</div></section>\n'
@@ -577,15 +577,15 @@ PBY={p['slug']:p for p in projects}
 BLR=[p for p in projects if p['slug'] not in ('davangere-independent-house','hale-kere-home','harapanahalli-home')]
 def faqschema(items): return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in items]},ensure_ascii=False)+'</script>\n'
 def chips_html(lst): return '<ul class="list" style="columns:2;max-width:640px">'+''.join(f'<li>{E(a)}</li>' for a in lst)+'</ul>'
-COST_LINE='Full home interiors start from about ₹7 lakh. Luxury homes are planned to your budget – the final cost depends on your home size, rooms and finishes.'
+COST_LINE='From smart-budget homes to luxury – the cost depends on your home size, rooms and finishes. Get an item-wise quotation in 2 minutes on our website.'
 seo={}
 zlinks=''.join(f'<a href="{z["slug"]}.html"><img loading="lazy" src="img/{z["img"]}.jpg" alt="Interior designers in {z["name"]}"><span>{z["name"]}<small>{E(", ".join(z["areas"][:4]))} …</small></span></a>' for z in ZONES)
 for z in ZONES:
     pp=[PBY[k] for k in z['proj'] if k in PBY] or BLR[:3]
     ptitle='Our projects in '+z['name'] if any(k in PBY for k in z['proj']) else 'Recent projects across Bangalore'
     others=''.join(f'<a href="{o["slug"]}.html"><img loading="lazy" src="img/{o["img"]}.jpg" alt=""><span>{o["name"]}<small>See areas →</small></span></a>' for o in ZONES if o is not z)
-    f=z['faq']+[('How much does interior design cost?','Full home interiors with us start from about ₹7 lakh. The final cost depends on your home size, the rooms you choose and the finishes – up to luxury interiors. You get an item-wise quotation after the free site visit.'),('Is the site visit really free?','Yes. The site visit, measurements and 3D design are free. You decide after seeing the design and quotation.')]
-    seo[z['slug']+'.html']=head(f'Interior Designers in {z["name"]} – Home Scape Interiors',f'Interior designers in {z["name"]} – {", ".join(z["areas"][:5])}. Free site visit and free 3D design. Full home interiors from ₹7 lakh to luxury.',z['slug']+'.html',z['img'])+schema()+faqschema(f)+header('')+ \
+    f=z['faq']+[('How much does interior design cost?','The cost depends on your home size, the rooms you choose and the finishes – from smart-budget homes up to luxury. Get an item-wise quotation in 2 minutes on our website. You get an item-wise quotation after the free site visit.'),('Is the site visit really free?','Yes. The site visit, measurements and 3D design are free. You decide after seeing the design and quotation.')]
+    seo[z['slug']+'.html']=head(f'Interior Designers in {z["name"]} – Home Scape Interiors',f'Interior designers in {z["name"]} – {", ".join(z["areas"][:5])}. Free site visit, free 3D design and an instant item-wise quotation.',z['slug']+'.html',z['img'])+schema()+faqschema(f)+header('')+ \
      page_hero(z['img'],'Areas we serve',f'Interior designers in {z["name"]}',z['intro'])+f"""
 <section class="band"><div class="wrap split"><div><h2>Areas we cover in {z['name']}</h2>{chips_html(z['areas'])}
 <p style="margin-top:18px">Don't see your area? We visit homes all over Bengaluru – just call or WhatsApp {PH}.</p>
@@ -597,21 +597,21 @@ for z in ZONES:
 <section class="band"><div class="wrap"><h2>Other areas of Bangalore</h2><div class="rooms">{others}</div></div></section>
 """+contact()+footer()
 hub_faq=[('Which areas of Bangalore do you cover?','All of Bengaluru – North, East, South and West. Our studio is in Kogilu, Yelahanka, and our team travels across the city for site visits and execution.'),
- ('How much does home interior cost in Bangalore?','Full home interiors with us start from about ₹7 lakh and go up to luxury interiors. The cost depends on home size, rooms and finishes.'),
+ ('How much does home interior cost in Bangalore?','From smart-budget homes up to luxury interiors – the cost depends on home size, rooms and finishes. Get an item-wise quotation in 2 minutes on our website.'),
  ('Do you work outside Bangalore?','Our focus is Bengaluru. For other places, call us and we will tell you honestly whether we can take it up.')]
-seo['interior-designers-bangalore.html']=head('Interior Designers in Bangalore – Areas We Serve | Home Scape Interiors','Interior designers in Bangalore serving North, East, South and West Bengaluru. Free site visit, free 3D design. Full home interiors from ₹7 lakh to luxury.','interior-designers-bangalore.html','og')+schema()+faqschema(hub_faq)+header('')+ \
+seo['interior-designers-bangalore.html']=head('Interior Designers in Bangalore – Areas We Serve | Home Scape Interiors','Interior designers in Bangalore serving North, East, South and West Bengaluru. Free site visit, free 3D design and an instant item-wise quotation.','interior-designers-bangalore.html','og')+schema()+faqschema(hub_faq)+header('')+ \
  page_hero('tv-wall-panel','Areas we serve','Interior designers across Bangalore','From our studio in Kogilu, Yelahanka, we design and build homes all over Bengaluru – apartments, independent houses, villas and offices.')+f"""
 <section class="band"><div class="wrap"><h2>Choose your area</h2><div class="rooms">{zlinks}</div></div></section>
 <section class="band soft"><div class="wrap"><div class="head"><div><h2>Completed projects</h2></div><a class="more" href="projects.html">All projects →</a></div><div class="pgrid">{''.join(pcard(p) for p in BLR[:6])}</div></div></section>
 <section class="band"><div class="wrap faq"><h2>Questions</h2>{faq(hub_faq)}</div></section>
 """+contact()+footer()
-cost_faq=[('What is the starting cost for full home interiors?','Full home interiors with Home Scape Interiors start from about ₹7 lakh. There is no fixed upper limit – luxury homes are planned to the client\'s budget.'),
+cost_faq=[('What is the starting cost for full home interiors?','It depends on your home size, the rooms you choose and the finishes. Use our instant quotation page to see an item-wise estimate for your own home in 2 minutes. There is no fixed upper limit – luxury homes are planned to the client\'s budget.'),
  ('Why do two quotations for the same flat look so different?','Because of materials and scope: plywood grade, laminate or acrylic or veneer finish, hardware brand, how many wardrobes and lofts, false ceiling area and lighting. Always compare item by item.'),
  ('Can I do interiors in stages?','Yes. Many clients start with the kitchen and wardrobes and add the TV unit, pooja unit and ceiling later.'),
  ('Do you give a written quotation?','Yes – an item-wise quotation after the free site visit and 3D design, so you know exactly what you are paying for.')]
 FACT=[('Home size and rooms','A 2BHK, 3BHK or villa – and whether you do every room or only the kitchen and wardrobes.'),('Materials','Plywood grade, board type and wet-area materials for kitchens and bathrooms.'),('Finishes','Laminate, acrylic, veneer, lacquer and glass – each has a different price and look.'),('Hardware','Hinges, channels, baskets and fittings – standard or premium brands.'),('False ceiling and lighting','Area of ceiling, cove lights, profile lights and fittings.'),('Custom and luxury work','Panelling, backlit units, special stone, wallpaper and loose furniture.')]
-seo['interior-design-cost-bangalore.html']=head('Interior Design Cost in Bangalore – From ₹7 Lakh to Luxury | Home Scape Interiors','How much do home interiors cost in Bangalore? Full home interiors from about ₹7 lakh up to luxury. What changes the price, and how to get an item-wise quotation.','interior-design-cost-bangalore.html','modular-kitchen')+schema()+faqschema(cost_faq)+header('')+ \
- page_hero('modular-kitchen','Cost guide','Interior design cost in Bangalore','Full home interiors with us start from about ₹7 lakh. From smart-budget homes to luxury – here is what decides the price.')+f"""
+seo['interior-design-cost-bangalore.html']=head('Interior Design Cost in Bangalore – Item-wise Rates | Home Scape Interiors','How much do home interiors cost in Bangalore? From smart-budget homes to luxury. What changes the price, and how to get an item-wise quotation.','interior-design-cost-bangalore.html','modular-kitchen')+schema()+faqschema(cost_faq)+header('')+ \
+ page_hero('modular-kitchen','Cost guide','Interior design cost in Bangalore','From smart-budget homes to luxury – here is what decides the price. Get your item-wise quotation in 2 minutes.')+f"""
 <section class="band"><div class="wrap"><h2>What decides the cost</h2><div class="why">{''.join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in FACT)}</div>
 <p class="lead" style="margin-top:24px;max-width:70ch">Every home is different, so we don't give one fixed rate. After a free site visit we prepare a 3D design and an item-wise quotation that matches your budget.</p>
 <p style="margin-top:18px"><a class="btn p" href="quote.html">Get instant quotation</a></p></div></section>
@@ -658,7 +658,7 @@ local_links=''.join(f'<a href="interior-designers-{k}.html"><span>{n}<small>Inte
 for k,n,img,intro,dist,near in LOCAL:
     slug=f'interior-designers-{k}.html'
     f=[(f'Do you have an office near {n}?',f'Yes. Our studio is on 4th Cross Main, Kogilu Main Road, near Sangita Mobiles, Kogilu, Yelahanka – {dist} from {n}. You are welcome to visit and see materials.'),
-       (f'How much do home interiors cost in {n}?','Full home interiors start from about ₹7 lakh for a 2BHK. The final cost depends on home size, rooms and finishes. You get an item-wise quotation after the free site visit and free 3D design.'),
+       (f'How much do home interiors cost in {n}?','The cost depends on home size, rooms and finishes. You get an item-wise quotation after the free site visit and free 3D design.'),
        ('Can I do only the kitchen and wardrobes first?','Yes. Many clients start with the modular kitchen and wardrobes and add the TV unit, pooja unit and false ceiling later.'),
        (f'Do you do new independent houses in {n}?','Yes – most of our work is new independent houses, plus apartments and villas. It helps to meet us before the electrical and false ceiling work starts.'),
        ('Is the site visit really free?','Yes. The site visit, measurements and 3D design are free. You decide after seeing the design and quotation.')]
@@ -666,7 +666,7 @@ for k,n,img,intro,dist,near in LOCAL:
         f.insert(0,(f'Who are good interior designers near {n}?',f'Home Scape Interiors is an interior design studio located in {n} area itself – on Kogilu Main Road, Yelahanka, Bengaluru 560064. It is rated {D["google_rating"]} on Google, has completed 60+ projects, and offers a free site visit and free 3D design for homes in {n}.'))
     pp=[PBY[x] for x in north['proj'] if x in PBY] or BLR[:3]
     _t=f'Interior Designers in {n}, Bangalore – Home Scape Interiors' if k not in ('yelahanka','kogilu') else f'Best Interior Designers in {n} – Studio on Kogilu Main Road | Home Scape Interiors'
-    seo[slug]=head(_t,f'Interior designers in {n}, Bangalore – studio on Kogilu Main Road, Yelahanka ({dist} away). Free site visit and free 3D design. Full home interiors from ₹7 lakh.',slug,img)+schema()+faqschema(f)+header('')+ \
+    seo[slug]=head(_t,f'Interior designers in {n}, Bangalore – studio on Kogilu Main Road, Yelahanka ({dist} away). Free site visit, free 3D design and an instant item-wise quotation.',slug,img)+schema()+faqschema(f)+header('')+ \
      page_hero(img,'North Bangalore',f'Interior designers in {n}',intro)+f"""
 <section class="band"><div class="wrap split"><div><h2>Close to you in {n}</h2>
 <p class="lead">Our studio is {dist} from {n}. That means quicker site visits, faster measurements and closer supervision while the work is going on.</p>
@@ -713,7 +713,7 @@ seo['privacy.html']=head('Privacy Policy – Home Scape Interiors','How Home Sca
 </div></section>
 """+contact()+footer()
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
-allp=allp+list(seo)+['quote.html']
+allp=allp+list(seo)+['quote.html','free-3d.html','studio-visit.html']
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
 print('seo pages',len(seo))
 
@@ -802,6 +802,8 @@ _I={'home':'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-
  'star':'<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21l1.4-7L2 9.3l7-.8z"/>',
  'truck':'<path d="M1 4h14v12H1z"/><path d="M15 8h4l4 4v4h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>'}
 _np3=len(_hp)
+_rv=[v for v in D['videos'] if v.get('review')]
+_vrev=('<section class="hl-sec hl-alt"><div class="wrap"><div class="hl-h"><div><h2>Hear it from our clients</h2><p>Real homeowners, real homes – in their own words.</p></div><a class="btn" href="videos.html">All videos</a></div><div class="vids">'+''.join(vid(v) for v in _rv[:3])+'</div></div></section>') if _rv else ''
 _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors – Up to 10% OFF','Home Scape Interiors – interior designers in Yelahanka, Bangalore (studio on Kogilu Main Road). End-to-end home interiors. New Year & Sankranti offer: up to 10% off, free site visit and free 3D design. Modular kitchens, wardrobes and full home interiors.','index.html')+schema()+ \
 '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in home_faq]})+'</script>\n'+header('index.html')+f"""
 <section class="hl-hero"><div class="slides">{_hero}</div>
@@ -863,14 +865,51 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <div class="reveal"><b>₹<span data-count="0">0</span></b><span>Site visit &amp; 3D design</span></div>
 </div></section>
 
+<style>
+.hx-steps{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;counter-reset:s}}
+.hx-steps div{{background:#fff;border:1px solid #e9e2d6;border-radius:18px;padding:18px;position:relative}}
+.hx-steps em{{font-style:normal;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#2f2b27;color:#fff;font-weight:700;margin-bottom:8px}}
+.hx-steps h3{{margin:0 0 4px;font-size:18px}}.hx-steps p{{margin:0;color:#6b645b;font-size:14.5px}}
+.hx-note{{margin-top:14px;color:#6b645b;font-size:14px}}
+.hx-war{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}}
+.hx-war div{{background:#2f2b27;color:#fff;border-radius:20px;padding:22px}}
+.hx-war b{{display:block;font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:34px;line-height:1.1}}
+.hx-war span{{display:block;font-weight:600;margin:6px 0 4px}}.hx-war small{{color:#d9cfc2;font-size:14px;line-height:1.45;display:block}}
+.hx-cta{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}}
+.hx-cta a{{display:block;background:#fff;border:1.5px solid #e9e2d6;border-radius:20px;padding:22px;text-decoration:none;color:inherit}}
+.hx-cta a:hover{{border-color:#2f2b27}}.hx-cta i{{font-style:normal;font-size:30px}}.hx-cta h3{{margin:8px 0 4px;font-size:20px}}.hx-cta p{{margin:0 0 12px;color:#6b645b}}.hx-cta u{{font-weight:700;text-decoration:none;color:#2f2b27}}
+</style>
 <section class="hl-sec"><div class="wrap">
-<div class="hl-h"><div><h2>How it works</h2><p>From first call to handover in 4 simple steps.</p></div></div>
-<div class="hl-steps">
-<div><em>1</em><h3>Meet our designer</h3><p>Call or WhatsApp – we visit your home free and take measurements.</p></div>
-<div><em>2</em><h3>Get your 3D design</h3><p>See every room in 3D and change anything you like.</p></div>
-<div><em>3</em><h3>Approve the quote</h3><p>Clear item-wise quotation. Book and work begins.</p></div>
-<div><em>4</em><h3>Move in</h3><p>Factory-made units, installation and deep cleaning before handover.</p></div>
-</div></div></section>
+<div class="hl-h"><div><h2>Our process – from first call to handover</h2><p>One team handles everything. You always know what happens next.</p></div></div>
+<div class="hx-steps">
+<div><em>1</em><h3>Free site visit</h3><p>Our designer visits your home anywhere in Bangalore and takes exact measurements.</p></div>
+<div><em>2</em><h3>Layout &amp; item-wise quotation</h3><p>Clear sq ft × rate for every item – kitchen, wardrobes, TV unit, ceiling and more.</p></div>
+<div><em>3</em><h3>Free 3D design</h3><p>Once you approve the quotation, see every room in 3D and change anything you like.</p></div>
+<div><em>4</em><h3>Agreement &amp; booking</h3><p>Written agreement with item list, payment schedule and 10-year warranty.</p></div>
+<div><em>5</em><h3>Production &amp; site work</h3><p>Units are made and fitted, with regular site supervision and updates to you.</p></div>
+<div><em>6</em><h3>Installation, cleaning &amp; handover</h3><p>Final fitting, deep cleaning and a walkthrough before we hand over your keys.</p></div>
+</div>
+<p class="hx-note">Your project timeline is written in your agreement, based on your scope. <span class="kn">ಪ್ರತಿ step ನ ಸಮಯ ನಿಮ್ಮ agreement ಅಲ್ಲೇ ಬರೆದಿರುತ್ತೆ.</span></p>
+</div></section>
+
+<section class="hl-sec hl-alt" id="warranty"><div class="wrap">
+<div class="hl-h"><div><span class="hl-kick">Peace of mind</span><h2>Warranty you get in writing</h2><p>No verbal promises – everything is in your signed agreement.</p></div></div>
+<div class="hx-war">
+<div><b>10 years</b><span>Written warranty</span><small>Every Home Scape project comes with a 10-year warranty, written into your agreement – at no extra cost.</small></div>
+<div><b>25 years</b><span>Plywood certificate</span><small>You also get a separate 25-year warranty certificate for the plywood used in your home.</small></div>
+<div><b>Stamp paper</b><span>Legal agreement</span><small>Your agreement is on Karnataka government stamp paper and notarised – item list, prices and payment schedule included.</small></div>
+</div>
+</div></section>
+
+<section class="hl-sec"><div class="wrap">
+<div class="hl-h"><div><h2>Start your home in the way that suits you</h2></div></div>
+<div class="hx-cta">
+<a href="free-3d.html"><i>📐</i><h3>Upload your floor plan</h3><p>Send your flat plan – our designer calls you with layout ideas and a quotation. 3D design free once you approve.</p><u>Upload plan →</u></a>
+<a href="quote.html"><i>🧮</i><h3>Instant item-wise quotation</h3><p>Choose your package and items – see sq ft, rate and amount in 2 minutes.</p><u>Get quotation →</u></a>
+<a href="studio-visit.html"><i>🏠</i><h3>Visit our studio</h3><p>See laminates, acrylic, PU finishes and hardware at Kogilu Main Road, Yelahanka.</p><u>Book a slot →</u></a>
+</div>
+</div></section>
+{_vrev}
 
 <section class="hl-sec hl-alt"><div class="wrap">
 <div class="hl-h"><div><h2>What our customers say</h2><p>Rated {D['google_rating']} on Google by Bangalore homeowners.</p></div><div class="hl-nav"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button><a href="reviews.html">All reviews</a></div></div>
