@@ -86,7 +86,7 @@ def header(cur):
 <li>{a('index.html#rooms','Rooms ▾')}<ul>{rooms}</ul></li>
 <li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Our 3D designs')}</li></ul></li>
 <li>{a('services.html','Services')}</li>
-<li>{a('interior-cost-calculator.html','Cost calculator')}</li>
+<li>{a('quote.html','Instant quotation')}</li>
 <li>{a('reviews.html','Reviews')}</li>
 <li>{a('index.html#contact','Contact')}</li>
 </ul>
@@ -125,7 +125,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="interior-cost-calculator.html">Cost calculator</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -614,7 +614,7 @@ seo['interior-design-cost-bangalore.html']=head('Interior Design Cost in Bangalo
  page_hero('modular-kitchen','Cost guide','Interior design cost in Bangalore','Full home interiors with us start from about ₹7 lakh. From smart-budget homes to luxury – here is what decides the price.')+f"""
 <section class="band"><div class="wrap"><h2>What decides the cost</h2><div class="why">{''.join(f'<div><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a,b in FACT)}</div>
 <p class="lead" style="margin-top:24px;max-width:70ch">Every home is different, so we don't give one fixed rate. After a free site visit we prepare a 3D design and an item-wise quotation that matches your budget.</p>
-<p style="margin-top:18px"><a class="btn p" href="interior-cost-calculator.html">Try the cost calculator</a></p></div></section>
+<p style="margin-top:18px"><a class="btn p" href="quote.html">Get instant quotation</a></p></div></section>
 <section class="band soft"><div class="wrap"><h2>Rooms</h2><div class="rooms">{rooms_tiles}</div></div></section>
 <section class="band"><div class="wrap faq"><h2>Cost questions</h2>{faq(cost_faq)}</div></section>
 <section class="band soft"><div class="wrap"><h2>Areas we serve</h2><div class="rooms">{zlinks}</div></div></section>
@@ -639,7 +639,7 @@ def calc_widget():
 <a class="btn p c-wa" href="#">Get my exact quote on WhatsApp</a></div>
 </div>'''
 seo['interior-cost-calculator.html']=head('Interior Cost Calculator Bangalore – 2BHK & 3BHK | Home Scape Interiors','Estimate your home interior cost in Bangalore in 10 seconds. 2BHK from ₹7 lakh, 3BHK from ₹8 lakh – Basic, Premium and Luxury finishes. Free site visit and 3D design.','interior-cost-calculator.html','modular-kitchen')+schema()+header('')+ \
- page_hero('living-foyer','Cost calculator','Interior cost calculator','Pick your home size and finish – see your estimated budget in seconds.')+ \
+ page_hero('living-foyer','Cost calculator','Interior cost calculator','Pick your home size and finish – see your estimated budget in seconds.')+'<section class="calc-cta"><div class="wrap"><div><b>Want an item-wise quotation?</b><span>Kitchen, wardrobes, TV unit, ceiling – sq ft × rate, with PDF</span></div><a class="btn p" href="quote.html">Get instant quotation →</a></div></section>'+ \
  f'<section class="band"><div class="wrap">{calc_widget()}</div></section><section class="band soft"><div class="wrap"><h2>Want the full breakdown?</h2><p class="lead">See what changes the price – materials, finishes, hardware and lighting.</p><p><a class="btn g" href="interior-design-cost-bangalore.html">Read the cost guide</a></p></div></section>'+contact()+footer()
 
 # ---------- HYPER-LOCAL PAGES (North Bangalore, near studio) ----------
@@ -713,7 +713,7 @@ seo['privacy.html']=head('Privacy Policy – Home Scape Interiors','How Home Sca
 </div></section>
 """+contact()+footer()
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
-allp=allp+list(seo)
+allp=allp+list(seo)+['quote.html']
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
 print('seo pages',len(seo))
 
@@ -726,7 +726,7 @@ _stats=f'''<section class="stats"><div class="wrap">
 <div class="reveal"><b><span data-count="{D['google_rating']}" data-dec="1">{D['google_rating']}</span>★</b><span>Google &amp; client rating</span></div>
 <div class="reveal"><b>₹<span data-count="0">0</span></b><span>Site visit &amp; 3D design</span></div>
 </div></section>'''
-_stats+='<section class="calc-cta"><div class="wrap"><div><b>How much will your home cost?</b><span>2BHK from ₹7 lakh · 3BHK from ₹8 lakh</span></div><a class="btn p" href="interior-cost-calculator.html">Calculate in 10 seconds →</a></div></section>'
+_stats+='<section class="calc-cta"><div class="wrap"><div><b>How much will your home cost?</b><span>2BHK from ₹7 lakh · 3BHK from ₹8 lakh</span></div><a class="btn p" href="quote.html">Get instant quotation →</a></div></section>'
 open(_ip,'w').write(_h.replace('<!--STATS-->',_stats,1))
 
 # ---------- llms.txt (AEO / GEO) ----------
@@ -748,6 +748,7 @@ New Year & Sankranti offer: up to 10% off on the overall interior project (final
 ## Key pages
 - [Home]({SITE}): overview, free site visit form
 - [Services]({SITE}services.html): kitchens, wardrobes, TV units, pooja units, ceilings, turnkey, EPIC design & supervision package
+- [Instant item-wise quotation]({SITE}quote.html)
 - [Cost calculator]({SITE}interior-cost-calculator.html)
 - [Interior design cost in Bangalore]({SITE}interior-design-cost-bangalore.html)
 - [Interior designers in Yelahanka]({SITE}interior-designers-yelahanka.html)
@@ -810,7 +811,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <h1>Your Bangalore home.<br>Designed, built <span>&amp; delivered.</span></h1>
 <p class="hl-sub">End-to-end interiors without running around – one team from free 3D design to installation and handover.</p>
 <p class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್ · ಫ್ರೀ 3D ಡಿಸೈನ್ · ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 10% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
-<div class="hl-ctas"><a class="btn p" href="#book">Book Free 3D Design Session →</a><a class="btn w" href="interior-cost-calculator.html">Get Free Estimate</a></div>
+<div class="hl-ctas"><a class="btn p" href="#book">Book Free 3D Design Session →</a><a class="btn w" href="quote.html">Get Instant Quotation</a></div>
 </div>
 {form('Get your FREE 3D design')}
 </div>
@@ -876,7 +877,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <div class="hl-rail hl-revs">{_revs_h}</div>
 </div></section>
 
-<section class="hl-calc"><div class="wrap"><div><h2>How much will your home interiors cost?</h2><p>2BHK from ₹7 lakh · 3BHK from ₹8 lakh – get an instant estimate.</p></div><a class="btn w" href="interior-cost-calculator.html">Calculate now →</a></div></section>
+<section class="hl-calc"><div class="wrap"><div><h2>How much will your home interiors cost?</h2><p>2BHK from ₹7 lakh · 3BHK from ₹8 lakh – get an instant estimate.</p></div><a class="btn w" href="quote.html">Get item-wise quotation →</a></div></section>
 
 <section class="hl-book" id="book"><div class="wrap">
 <div><span class="hl-badge dark"><i></i>Offer valid till Sankranti</span><h2>Book your free 3D design session</h2><p>Studio on Kogilu Main Road, Yelahanka. Our designers visit homes all over Bangalore.</p>
