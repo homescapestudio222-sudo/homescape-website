@@ -41,8 +41,17 @@ input:focus,select:focus,.opt:focus-visible,button:focus-visible{outline:2px sol
 .hint{font-size:13px;color:var(--mut);margin-top:6px}
 </style>
 <main>
+<!-- STEP 4 -->
+<section class="st on" id="s4">
+<h2>Let's start with your details</h2><p class="sub">So we can send you your quotation. <span class="kn">ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ನಂಬರ್ ಕೊಡಿ.</span></p>
+<label class="f" for="nm">Your name</label><input type="text" id="nm" autocomplete="name" placeholder="Name">
+<label class="f" for="ph">Mobile number</label><input type="tel" id="ph" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="14">
+<p class="hint" id="err" style="color:#b3261e"></p>
+<p class="hint">We'll only call you about your home. No spam.</p>
+</section>
+
 <!-- STEP 1 -->
-<section class="st on" id="s1">
+<section class="st" id="s1">
 <h2>Your home</h2><p class="sub">Choose your home size and type.</p>
 <div class="grid" data-k="bhk">
 <button class="opt" data-v="1"><b>1 BHK</b></button><button class="opt" data-v="2" aria-pressed="true"><b>2 BHK</b></button>
@@ -88,15 +97,6 @@ input:focus,select:focus,.opt:focus-visible,button:focus-visible{outline:2px sol
 <div id="items"></div>
 </section>
 
-<!-- STEP 4 -->
-<section class="st" id="s4">
-<h2>Where should we send your quotation?</h2><p class="sub">Your estimate is ready. Enter your details to see it.</p>
-<label class="f" for="nm">Your name</label><input type="text" id="nm" autocomplete="name" placeholder="Name">
-<label class="f" for="ph">Mobile number</label><input type="tel" id="ph" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="14">
-<p class="hint" id="err" style="color:#b3261e"></p>
-<p class="hint">We'll only call you about your home. No spam.</p>
-</section>
-
 <!-- RESULT -->
 <style>
 #res{display:none}#res.on{display:block;animation:in .4s ease}
@@ -121,7 +121,8 @@ td.r,th.r{text-align:right;white-space:nowrap}
 <p class="ex">Not included (quoted after site visit): electrical work, painting, civil and plumbing. GST extra as applicable.</p>
 <div class="note"><b>This is an estimate.</b> Your final item-wise quotation is given after a <b>free site visit</b>. Rates depend on the material, finish and thickness you choose. <span class="kn">ಫೈನಲ್ quotation ಉಚಿತ site visit ಆದ ಮೇಲೆ.</span></div>
 <div class="btns">
-<a class="btn b1" id="wa" href="#">💬 Send this quotation on WhatsApp</a>
+<a class="btn b1" id="wa" href="#">💬 Send quotation on WhatsApp</a>
+<button class="btn b3" id="img" type="button">🖼️ Save quotation image</button>
 <button class="btn b2" id="pdf" type="button">📄 Download / Save as PDF</button>
 <a class="btn b3" href="tel:+917795825143">📞 Call 77958 25143 – book free site visit</a>
 <button class="btn b3" id="again" type="button">Change my selections</button></div>
@@ -198,28 +199,62 @@ function calc(){const rows=[];let tot=0;
  return{rows,tot}}
 function summary(c){return c.rows.map(r=>`• ${r[0]} – ${inr(r[3])}`).join('\n')}
 
-function show(n){S.step=n;['s1','s2','s3','s4'].forEach((id,i)=>$(id).classList.toggle('on',i+1===n));
+const ORDER=['s4','s1','s2','s3'];
+function show(n){S.step=n;ORDER.forEach((id,i)=>$(id).classList.toggle('on',i+1===n));
  $('res').classList.toggle('on',n===5);$('nav').style.display=n===5?'none':'flex';$('back').style.visibility=n===1?'hidden':'visible';
  $('next').textContent=n===4?'See my quotation →':'Next →';
  document.querySelectorAll('#bar i').forEach((x,i)=>x.classList.toggle('on',i<Math.min(n,4)));$('stepn').textContent=n===5?'Your quotation':'Step '+n+' of 4';
  scrollTo({top:0,behavior:'smooth'})}
 $('back').onclick=()=>show(Math.max(1,S.step-1));
 $('again').onclick=()=>show(3);
+let sent=false,who={};
+function lead(extra){if(sent)return;sent=true;
+ try{const b=new URLSearchParams(Object.assign({name:who.nm,phone:who.ph,type:S.htype,bhk:(S.bhk>=5?'Villa':S.bhk+' BHK'),area:$('zone').value,page:'/quote-calculator'},extra));
+  if(!(navigator.sendBeacon&&navigator.sendBeacon(LEAD,b)))fetch(LEAD,{method:'POST',mode:'no-cors',body:b,keepalive:true})}catch(_){}}
+addEventListener('pagehide',()=>{if(who.ph&&!sent)lead({bhk:(S.bhk>=5?'Villa':S.bhk+' BHK')+' – left before estimate'})});
+let QUOTE=null;
 $('next').onclick=()=>{
+ if(S.step===1){const nm=$('nm').value.trim(),ph=$('ph').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+  if(nm.length<2)return $('err').textContent='Please enter your name.';
+  if(!/^[6-9]\d{9}$/.test(ph))return $('err').textContent='Please enter a valid 10-digit mobile number.';
+  $('err').textContent='';who={nm,ph};try{window.fbq&&fbq('track','Lead');window.gtag&&gtag('event','generate_lead',{form:'quote_calculator'})}catch(_){}
+  return show(2)}
  if(S.step<4)return show(S.step+1);
- const nm=$('nm').value.trim(),ph=$('ph').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
- if(nm.length<2)return $('err').textContent='Please enter your name.';
- if(!/^[6-9]\d{9}$/.test(ph))return $('err').textContent='Please enter a valid 10-digit mobile number.';
- $('err').textContent='';const c=calc(),lo=c.tot*0.95,hi=c.tot*1.08;
- $('rsub').textContent=`${nm} · ${S.bhk>=5?'5 BHK / Villa':S.bhk+' BHK'} ${S.htype} · ${$('zone').value} · ${TIERS[S.tier]} package`;
+ const {nm,ph}=who,c=calc(),lo=c.tot*0.95,hi=c.tot*1.08;
+ const home=`${S.bhk>=5?'5 BHK / Villa':S.bhk+' BHK'} ${S.htype}`;
+ $('rsub').textContent=`${nm} · ${home} · ${$('zone').value} · ${TIERS[S.tier]} package`;
  $('rt').textContent=lakh(lo)+' – '+lakh(hi);$('rt2').textContent='Item total '+inr(c.tot)+' · '+new Date().toLocaleDateString('en-IN');
  $('rows').innerHTML=c.rows.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${inr(r[3])}</td></tr>`).join('')+`<tr><th>Total</th><th></th><th></th><th class="r">${inr(c.tot)}</th></tr>`;
- const msg=`Hi Home Scape, I got this estimate on your website.\nName: ${nm}\nPhone: ${ph}\nHome: ${S.bhk>=5?'5 BHK / Villa':S.bhk+' BHK'} ${S.htype}, ${$('carpet').value} sq ft, ${$('zone').value}\nPackage: ${TIERS[S.tier]} (kitchen ${S.kfin==='acr'?'acrylic':'laminate'})\n${summary(c)}\nEstimate: ${lakh(lo)} – ${lakh(hi)}\nPlease call me for a free site visit.`;
- $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
- try{const b=new URLSearchParams({name:nm,phone:ph,type:S.htype,bhk:(S.bhk>=5?'Villa':S.bhk+' BHK')+' – '+TIERS[S.tier]+' – est '+lakh(lo)+'-'+lakh(hi),area:$('zone').value,page:'/quote-calculator',note:msg});
-  if(!(navigator.sendBeacon&&navigator.sendBeacon(LEAD,b)))fetch(LEAD,{method:'POST',mode:'no-cors',body:b,keepalive:true})}catch(_){}
- try{window.fbq&&fbq('track','Lead');window.gtag&&gtag('event','generate_lead',{form:'quote_calculator'})}catch(_){}
+ const msg=`Hi Home Scape, I got this estimate on your website.\nName: ${nm}\nPhone: ${ph}\nHome: ${home}, ${$('carpet').value} sq ft, ${$('zone').value}\nPackage: ${TIERS[S.tier]}\nEstimate: ${lakh(lo)} – ${lakh(hi)}\nPlease call me for a free site visit.`;
+ QUOTE={nm,ph,home,c,lo,hi,msg,pkg:TIERS[S.tier]+' package · kitchen '+(S.kfin==='acr'?'acrylic':'laminate'),zone:$('zone').value,carpet:$('carpet').value};
+ lead({bhk:home+' – '+TIERS[S.tier]+' – est '+lakh(lo)+'-'+lakh(hi),note:msg+'\n'+summary(c)});
  show(5)};
+const LOGO=new Image();LOGO.src='img/logo.png';
+async function quoteImage(){const q=QUOTE;try{await document.fonts.ready}catch(_){}
+ const W=1080,P=64,RH=62,H=560+q.c.rows.length*RH+330,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle='#faf8f4';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.fillRect(0,0,W,150);
+ try{const h=86,w=LOGO.naturalWidth*h/LOGO.naturalHeight;x.drawImage(LOGO,P,32,w,h)}catch(_){}
+ x.textAlign='right';x.fillStyle='#2f2b27';x.font='700 30px Inter';x.fillText('INTERIOR QUOTATION',W-P,72);x.font='400 22px Inter';x.fillStyle='#7a7268';x.fillText('Estimate · '+new Date().toLocaleDateString('en-IN'),W-P,108);
+ x.textAlign='left';x.fillStyle='#2b2a28';x.font='700 34px "Plus Jakarta Sans",Inter';x.fillText(q.nm,P,215);
+ x.font='400 23px Inter';x.fillStyle='#7a7268';x.fillText(`${q.home} · ${q.carpet} sq ft · ${q.zone}`,P,252);x.fillText(q.pkg,P,286);
+ x.fillStyle='#2f2b27';rr(x,P,316,W-2*P,140,22);x.fill();x.fillStyle='#d9cfc2';x.font='500 22px Inter';x.fillText('Estimated interior cost',P+32,360);
+ x.fillStyle='#fff';x.font='800 54px "Plus Jakarta Sans",Inter';x.fillText(lakh(q.lo)+' – '+lakh(q.hi),P+32,428);
+ let y=500;x.fillStyle='#f3ede4';x.fillRect(P,y,W-2*P,54);x.fillStyle='#5a5249';x.font='700 20px Inter';
+ const cX=[P+20,640,800,W-P-20];x.fillText('ITEM',cX[0],y+35);x.textAlign='right';x.fillText('SIZE',cX[1],y+35);x.fillText('RATE',cX[2],y+35);x.fillText('AMOUNT',cX[3],y+35);y+=54;
+ q.c.rows.forEach((r,i)=>{x.fillStyle=i%2?'#fbf9f6':'#fff';x.fillRect(P,y,W-2*P,RH);x.fillStyle='#2b2a28';x.font='500 23px Inter';x.textAlign='left';x.fillText(r[0],cX[0],y+40);
+  x.textAlign='right';x.fillStyle='#5a5249';x.font='400 22px Inter';x.fillText(r[1],cX[1],y+40);x.fillText(r[2],cX[2],y+40);x.fillStyle='#2b2a28';x.font='600 23px Inter';x.fillText(inr(r[3]),cX[3],y+40);y+=RH});
+ x.fillStyle='#f3ede4';x.fillRect(P,y,W-2*P,64);x.fillStyle='#2b2a28';x.font='800 26px Inter';x.textAlign='left';x.fillText('Total',cX[0],y+42);x.textAlign='right';x.fillText(inr(q.c.tot),cX[3],y+42);y+=100;
+ x.textAlign='left';x.fillStyle='#5a5249';x.font='400 21px Inter';
+ ['This is an estimate. Final item-wise quotation after a FREE site visit.','Electrical, painting, civil & plumbing quoted after site visit. GST extra.'].forEach(t=>{x.fillText(t,P,y);y+=34});
+ y+=30;x.fillStyle='#2f2b27';x.fillRect(0,y,W,H-y);x.fillStyle='#fff';x.font='700 26px Inter';x.fillText('Home Scape Interiors · Kogilu, Yelahanka, Bangalore',P,y+52);
+ x.font='400 23px Inter';x.fillStyle='#d9cfc2';x.fillText('📞 / WhatsApp 77958 25143   ·   homescapeinteriors.in',P,y+92);
+ return new Promise(res=>cv.toBlob(b=>res(new File([b],'Home Scape Quotation - '+q.nm.replace(/[^\w ]/g,'')+'.png',{type:'image/png'})),'image/png'))}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function dl(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+$('wa').onclick=async e=>{e.preventDefault();if(!QUOTE)return;const f=await quoteImage();
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:QUOTE.msg});return}}catch(err){if(err&&err.name==='AbortError')return}
+ dl(f);setTimeout(()=>location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(QUOTE.msg+'\n(Quotation image downloaded – attaching it here)'),700)};
+$('img').onclick=async()=>{if(QUOTE)dl(await quoteImage())};
 $('pdf').onclick=()=>{try{window.print()}catch(_){}};
 initSel();drawItems();show(1);
 }
