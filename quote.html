@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instant Interior Quotation – Home Scape Interiors</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Kannada:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#2b2a28;--mut:#7a7268;--line:#e9e2d6;--dk:#2f2b27;--acc:#9a6a3a;--soft:#f3ede4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Kannada",sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0;line-height:1.15}
+.kn{font-family:"Noto Sans Kannada",Inter,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top img{height:38px}.top a{font-weight:700;font-size:14px;color:var(--dk);text-decoration:none;border:1.5px solid var(--dk);border-radius:30px;padding:7px 14px}
+.hero{padding:26px 18px 8px;max-width:760px;margin:auto}
+.hero h1{font-size:clamp(26px,6vw,38px)}.hero p{color:var(--mut);margin:8px 0 0}
+.bar{display:flex;gap:6px;margin:18px 0 6px}.bar i{flex:1;height:6px;border-radius:6px;background:var(--line)}.bar i.on{background:var(--dk)}
+.stepn{font-size:13px;color:var(--mut)}
+</style>
+<header class="top"><img src="img/logo.png" alt="Home Scape Interiors" onerror="this.replaceWith(Object.assign(document.createElement('b'),{textContent:'HOME SCAPE INTERIORS'}))"><a href="tel:+917795825143">📞 77958 25143</a></header>
+<section class="hero"><h1>Get your interior quotation in 2 minutes</h1>
+<p>4 simple steps · Real Home Scape rates · <span class="kn">ನಿಮ್ಮ ಮನೆಗೆ ಎಷ್ಟು ಆಗುತ್ತೆ ಅಂತ ಈಗಲೇ ನೋಡಿ</span></p>
+<div class="bar" id="bar"><i class="on"></i><i></i><i></i><i></i></div><div class="stepn" id="stepn">Step 1 of 4</div></section>
+
+<style>
+main{max-width:760px;margin:auto;padding:6px 18px 120px}
+.st{display:none}.st.on{display:block;animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.st h2{font-size:22px;margin:14px 0 4px}.st .sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.opt{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.opt b{display:block;font-size:17px}.opt small{color:var(--mut);font-size:13px;line-height:1.35;display:block;margin-top:3px}
+.opt[aria-pressed=true]{border-color:var(--dk);background:var(--soft);box-shadow:0 0 0 1px var(--dk)}
+label.f{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input[type=text],input[type=tel],input[type=number],select{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,.opt:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hint{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+<main>
+<!-- STEP 1 -->
+<section class="st on" id="s1">
+<h2>Your home</h2><p class="sub">Choose your home size and type.</p>
+<div class="grid" data-k="bhk">
+<button class="opt" data-v="1"><b>1 BHK</b></button><button class="opt" data-v="2" aria-pressed="true"><b>2 BHK</b></button>
+<button class="opt" data-v="3"><b>3 BHK</b></button><button class="opt" data-v="4"><b>4 BHK</b></button><button class="opt" data-v="5"><b>5 BHK / Villa</b></button></div>
+<label class="f">Home type</label>
+<div class="grid" data-k="htype">
+<button class="opt" data-v="Apartment" aria-pressed="true"><b>Apartment</b></button>
+<button class="opt" data-v="Independent house"><b>Independent house</b></button>
+<button class="opt" data-v="Villa / Duplex"><b>Villa / Duplex</b></button></div>
+<label class="f" for="carpet">Carpet area (sq ft)</label>
+<input type="number" id="carpet" inputmode="numeric" value="900" min="300" max="6000">
+<p class="hint">Not sure? Keep our default for your BHK.</p>
+<label class="f" for="zone">Where is your home?</label>
+<select id="zone"><option>North Bangalore</option><option>East Bangalore</option><option>South Bangalore</option><option>West Bangalore</option><option>Outside Bangalore</option></select>
+</section>
+
+<!-- STEP 2 -->
+<section class="st" id="s2">
+<h2>Choose your package</h2><p class="sub">You can change this anytime. Prices are per sq ft.</p>
+<div class="grid" data-k="tier" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))">
+<button class="opt" data-v="0"><b>Basic</b><small>Smart laminate finish, durable and value for money</small></button>
+<button class="opt" data-v="1" aria-pressed="true"><b>Medium</b><small>Better finishes, acrylic options, more detailing</small></button>
+<button class="opt" data-v="2"><b>Premium</b><small>High-end finishes and premium hardware</small></button>
+<button class="opt" data-v="3"><b>PU Finish</b><small>Painted PU – seamless luxury look</small></button></div>
+<label class="f">Kitchen finish</label>
+<div class="grid" data-k="kfin">
+<button class="opt" data-v="lam" aria-pressed="true"><b>Laminate</b></button><button class="opt" data-v="acr"><b>Acrylic</b><small>Glossy, from Medium</small></button></div>
+</section>
+
+<!-- STEP 3 -->
+<style>
+.it{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.it.on{border-color:var(--dk)}
+.it input[type=checkbox]{width:22px;height:22px;accent-color:#2f2b27}
+.it .n{font-weight:600;font-size:15px}.it .d{font-size:12.5px;color:var(--mut)}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.qty span{min-width:18px;text-align:center;font-weight:700}
+.sz{display:none;grid-column:2/4;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.it.on .sz{display:flex}.sz input{width:90px;padding:8px 10px;font-size:16px}
+</style>
+<section class="st" id="s3">
+<h2>What do you need?</h2><p class="sub">Tick the items. We have filled common sizes – change them if you know your size.</p>
+<div id="items"></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="st" id="s4">
+<h2>Where should we send your quotation?</h2><p class="sub">Your estimate is ready. Enter your details to see it.</p>
+<label class="f" for="nm">Your name</label><input type="text" id="nm" autocomplete="name" placeholder="Name">
+<label class="f" for="ph">Mobile number</label><input type="tel" id="ph" autocomplete="tel" inputmode="numeric" placeholder="10-digit mobile number" maxlength="14">
+<p class="hint" id="err" style="color:#b3261e"></p>
+<p class="hint">We'll only call you about your home. No spam.</p>
+</section>
+
+<!-- RESULT -->
+<style>
+#res{display:none}#res.on{display:block;animation:in .4s ease}
+.tot{background:var(--dk);color:#fff;border-radius:18px;padding:20px;margin:14px 0}
+.tot small{opacity:.75;font-size:13px}.tot b{display:block;font-family:"Plus Jakarta Sans";font-size:clamp(28px,8vw,40px);margin:4px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line)}th{background:var(--soft);font-size:12.5px}
+td.r,th.r{text-align:right;white-space:nowrap}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{display:block;text-align:center;font:600 16px Inter;padding:15px;border-radius:40px;text-decoration:none;cursor:pointer;border:0}
+.b1{background:#1f7a4d;color:#fff}.b2{background:var(--dk);color:#fff}.b3{background:#fff;color:var(--dk);border:1.5px solid var(--dk)}
+.note{background:var(--soft);border-radius:14px;padding:14px;font-size:13.5px;color:#5a5249;margin-top:14px}
+.ex{font-size:13.5px;color:var(--mut);margin-top:10px}
+.pr{display:none}
+@media print{.top,.hero,.btns,.nav,#err{display:none!important}body{background:#fff}.pr{display:block}main{padding:0}}
+</style>
+<section id="res">
+<div class="pr"><img src="img/logo.png" style="height:46px"><p style="margin:6px 0 0;font-size:13px">Home Scape Interiors · Kogilu, Yelahanka, Bangalore · 77958 25143 · homescapeinteriors.in</p></div>
+<h2 id="rh" style="margin-top:14px">Your estimate</h2><p class="sub" id="rsub"></p>
+<div class="tot"><small>Estimated interior cost</small><b id="rt"></b><small id="rt2"></small></div>
+<table><thead><tr><th>Item</th><th class="r">Size</th><th class="r">Rate</th><th class="r">Amount</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="ex">Not included (quoted after site visit): electrical work, painting, civil and plumbing. GST extra as applicable.</p>
+<div class="note"><b>This is an estimate.</b> Your final item-wise quotation is given after a <b>free site visit</b>. Rates depend on the material, finish and thickness you choose. <span class="kn">ಫೈನಲ್ quotation ಉಚಿತ site visit ಆದ ಮೇಲೆ.</span></div>
+<div class="btns">
+<a class="btn b1" id="wa" href="#">💬 Send this quotation on WhatsApp</a>
+<button class="btn b2" id="pdf" type="button">📄 Download / Save as PDF</button>
+<a class="btn b3" href="tel:+917795825143">📞 Call 77958 25143 – book free site visit</a>
+<button class="btn b3" id="again" type="button">Change my selections</button></div>
+</section>
+</main>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 18px;display:flex;gap:10px;justify-content:center}
+.nav button{flex:1;max-width:360px;font:700 16px Inter;padding:15px;border-radius:40px;border:0;cursor:pointer}
+#back{background:#fff;border:1.5px solid var(--line);color:var(--ink);flex:0 0 96px}#next{background:var(--dk);color:#fff}
+</style>
+<div class="nav" id="nav"><button id="back" type="button">Back</button><button id="next" type="button">Next →</button></div>
+
+<script>
+{
+const WA='917795825143',LEAD='https://script.google.com/macros/s/AKfycbyas2Tu7lKXMBNMiR489OogTQaM6VZExTQjqi5HsST7SXv_tIJGsKH_kJvAQYjgcw6Z/exec';
+const TIERS=['Basic','Medium','Premium','PU Finish'];
+const CARPET={1:550,2:900,3:1250,4:1700,5:2400};
+const KITCHEN={1:70,2:90,3:110,4:130,5:150};
+const DESIGN={1:15000,2:15000,3:20000,4:25000,5:30000};
+// rates per tier [Basic, Medium, Premium, PU]; size = sq ft for one unit; q = default count fn(bhk)
+const ITEMS=[
+ {id:'kit',n:'Modular kitchen',d:'Base + wall units',r:null,sz:b=>KITCHEN[b],q:()=>1,on:1,max:1},
+ {id:'kloft',n:'Kitchen loft',d:'Laminate ₹800 · Acrylic ₹1,000',r:null,sz:b=>b<3?24:30,q:()=>1,on:1,max:1},
+ {id:'ward',n:'Wardrobe',d:'7 ft × 7 ft each',r:[1000,1200,1400,1500],sz:()=>49,q:b=>Math.min(b,4),on:1,max:6},
+ {id:'wloft',n:'Wardrobe loft',d:'7 ft × 2 ft each',r:[800,900,1000,1000],sz:()=>14,q:b=>Math.min(b,4),on:1,max:6},
+ {id:'tv',n:'TV unit',d:'8 ft × 7 ft',r:[750,875,1000,1200],sz:()=>56,q:()=>1,on:1,max:3},
+ {id:'shoe',n:'Shoe rack',d:'3 ft × 4 ft',r:[1000,1200,1400,1400],sz:()=>12,q:()=>1,on:1,max:2},
+ {id:'pooja',n:'Pooja unit',d:'3 ft × 6 ft',r:[1200,1400,1600,1600],sz:()=>18,q:()=>1,on:1,max:1},
+ {id:'crock',n:'Crockery unit',d:'4 ft × 7 ft',r:[1450,1900,1900,2100],sz:()=>28,q:()=>1,on:0,max:2},
+ {id:'bedp',n:'Bed back panelling',d:'7 ft × 8 ft each',r:[650,750,750,900],sz:()=>56,q:b=>Math.min(b,4),on:0,max:6},
+ {id:'cot',n:'Cot with storage',d:'Queen 5 × 6.5 ft · ₹1,200/sq ft',r:[1200,1200,1200,1200],sz:()=>32.5,q:()=>1,on:0,max:6},
+ {id:'study',n:'Study table',d:'4 ft × 5 ft',r:[1000,1200,1450,1450],sz:()=>20,q:()=>1,on:0,max:3},
+ {id:'dress',n:'Dressing unit + mirror',d:'3 ft × 6 ft',r:[1000,1200,1450,1450],sz:()=>18,q:()=>1,on:0,max:4},
+ {id:'van',n:'Bathroom vanity',d:'2 ft × 3 ft each',r:[1000,1200,1400,1400],sz:()=>6,q:b=>Math.min(b,4),on:0,max:6},
+ {id:'foy',n:'Foyer / console unit',d:'Panelling with box',r:[650,750,1000,1000],sz:()=>20,q:()=>1,on:0,max:2},
+ {id:'util',n:'Utility / balcony storage',d:'4 ft × 6 ft',r:[1000,1200,1450,1450],sz:()=>24,q:()=>1,on:0,max:2},
+ {id:'ceil',n:'False ceiling',d:'About 60% of carpet area',r:[85,85,125,125],sz:()=>Math.round(+$('carpet').value*0.6||0),q:()=>1,on:1,max:1},
+ {id:'mould',n:'French moulding',d:'Wall design · from ₹360/sq ft',r:[360,360,360,360],sz:()=>80,q:()=>1,on:0,max:1},
+ {id:'d3',n:'3D design',d:'Full home 3D views',fixed:b=>DESIGN[b],q:()=>1,on:1,max:1},
+];
+const $=i=>document.getElementById(i);
+const S={step:1,bhk:2,htype:'Apartment',tier:1,kfin:'lam',sel:{}};
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const lakh=n=>'₹'+(n/1e5).toFixed(1)+' L';
+
+function rate(it){const t=S.tier;
+ if(it.id==='kit'){return S.kfin==='acr'?[1900,1900,2100,2100][t]:[1250,1450,1650,2100][t]}
+ if(it.id==='kloft'){return S.kfin==='acr'||t>=2?1000:800}
+ return it.r[t]}
+function initSel(){ITEMS.forEach(it=>{S.sel[it.id]={on:!!it.on,q:it.q(S.bhk),sz:it.sz?it.sz(S.bhk):0}})}
+function drawItems(){
+ $('items').innerHTML=ITEMS.map(it=>{const s=S.sel[it.id];
+  const qty=it.max>1?`<div class="qty"><button type="button" data-m="-1" data-i="${it.id}" aria-label="less">−</button><span>${s.q}</span><button type="button" data-m="1" data-i="${it.id}" aria-label="more">+</button></div>`:'<span></span>';
+  const sz=it.fixed?'':`<div class="sz">Size each: <input type="number" inputmode="decimal" id="sz_${it.id}" value="${s.sz}"> sq ft</div>`;
+  return `<div class="it ${s.on?'on':''}"><input type="checkbox" id="c_${it.id}" ${s.on?'checked':''}><label for="c_${it.id}"><div class="n">${it.n}</div><div class="d">${it.d}</div></label>${qty}${sz}</div>`}).join('')}
+$('items').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;const s=S.sel[b.dataset.i],it=ITEMS.find(x=>x.id===b.dataset.i);s.q=Math.max(1,Math.min(it.max,s.q+ +b.dataset.m));s.on=true;drawItems()});
+$('items').addEventListener('change',e=>{const t=e.target;if(t.id.startsWith('c_')){S.sel[t.id.slice(2)].on=t.checked;t.closest('.it').classList.toggle('on',t.checked)}
+ if(t.id.startsWith('sz_')){S.sel[t.id.slice(3)].sz=Math.max(0,+t.value||0)}});
+
+document.querySelectorAll('.grid[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;
+ g.querySelectorAll('.opt').forEach(x=>x.setAttribute('aria-pressed',x===b));const k=g.dataset.k,v=b.dataset.v;
+ S[k]=k==='htype'||k==='kfin'?v:+v;
+ if(k==='bhk'){$('carpet').value=CARPET[S.bhk];initSel();drawItems()}
+ if(k==='tier'&&S.tier===0&&S.kfin==='acr'){S.kfin='lam';document.querySelectorAll('[data-k=kfin] .opt').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='lam'))}
+}));
+$('carpet').addEventListener('change',()=>{S.sel.ceil.sz=Math.round(+$('carpet').value*0.6||0);drawItems()});
+
+function calc(){const rows=[];let tot=0;
+ ITEMS.forEach(it=>{const s=S.sel[it.id];if(!s.on)return;
+  if(it.fixed){const a=it.fixed(S.bhk);tot+=a;rows.push([it.n,S.bhk>=5?'Villa':S.bhk+' BHK','Fixed',a]);return}
+  const r=rate(it),area=s.sz*s.q,a=area*r;tot+=a;
+  rows.push([it.n+(s.q>1?' × '+s.q:''),Math.round(area)+' sq ft',inr(r),a])});
+ return{rows,tot}}
+function summary(c){return c.rows.map(r=>`• ${r[0]} – ${inr(r[3])}`).join('\n')}
+
+function show(n){S.step=n;['s1','s2','s3','s4'].forEach((id,i)=>$(id).classList.toggle('on',i+1===n));
+ $('res').classList.toggle('on',n===5);$('nav').style.display=n===5?'none':'flex';$('back').style.visibility=n===1?'hidden':'visible';
+ $('next').textContent=n===4?'See my quotation →':'Next →';
+ document.querySelectorAll('#bar i').forEach((x,i)=>x.classList.toggle('on',i<Math.min(n,4)));$('stepn').textContent=n===5?'Your quotation':'Step '+n+' of 4';
+ scrollTo({top:0,behavior:'smooth'})}
+$('back').onclick=()=>show(Math.max(1,S.step-1));
+$('again').onclick=()=>show(3);
+$('next').onclick=()=>{
+ if(S.step<4)return show(S.step+1);
+ const nm=$('nm').value.trim(),ph=$('ph').value.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+ if(nm.length<2)return $('err').textContent='Please enter your name.';
+ if(!/^[6-9]\d{9}$/.test(ph))return $('err').textContent='Please enter a valid 10-digit mobile number.';
+ $('err').textContent='';const c=calc(),lo=c.tot*0.95,hi=c.tot*1.08;
+ $('rsub').textContent=`${nm} · ${S.bhk>=5?'5 BHK / Villa':S.bhk+' BHK'} ${S.htype} · ${$('zone').value} · ${TIERS[S.tier]} package`;
+ $('rt').textContent=lakh(lo)+' – '+lakh(hi);$('rt2').textContent='Item total '+inr(c.tot)+' · '+new Date().toLocaleDateString('en-IN');
+ $('rows').innerHTML=c.rows.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td><td class="r">${inr(r[3])}</td></tr>`).join('')+`<tr><th>Total</th><th></th><th></th><th class="r">${inr(c.tot)}</th></tr>`;
+ const msg=`Hi Home Scape, I got this estimate on your website.\nName: ${nm}\nPhone: ${ph}\nHome: ${S.bhk>=5?'5 BHK / Villa':S.bhk+' BHK'} ${S.htype}, ${$('carpet').value} sq ft, ${$('zone').value}\nPackage: ${TIERS[S.tier]} (kitchen ${S.kfin==='acr'?'acrylic':'laminate'})\n${summary(c)}\nEstimate: ${lakh(lo)} – ${lakh(hi)}\nPlease call me for a free site visit.`;
+ $('wa').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+ try{const b=new URLSearchParams({name:nm,phone:ph,type:S.htype,bhk:(S.bhk>=5?'Villa':S.bhk+' BHK')+' – '+TIERS[S.tier]+' – est '+lakh(lo)+'-'+lakh(hi),area:$('zone').value,page:'/quote-calculator',note:msg});
+  if(!(navigator.sendBeacon&&navigator.sendBeacon(LEAD,b)))fetch(LEAD,{method:'POST',mode:'no-cors',body:b,keepalive:true})}catch(_){}
+ try{window.fbq&&fbq('track','Lead');window.gtag&&gtag('event','generate_lead',{form:'quote_calculator'})}catch(_){}
+ show(5)};
+$('pdf').onclick=()=>{try{window.print()}catch(_){}};
+initSel();drawItems();show(1);
+}
+</script>
+</body></html>
