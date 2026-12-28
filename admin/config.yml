@@ -50,6 +50,7 @@ collections:
               - {label: "Cover photo (optional)", name: poster, widget: image, required: false}
               - {label: "Title", name: t, widget: string}
               - {label: "Short description", name: d, widget: string, required: false}
+              - {label: "Client review video? (shows on home page under 'Hear it from our clients')", name: review, widget: boolean, default: false, required: false}
       - name: designs
         label: "Completed 3D designs + PDF"
         file: content/designs.json
