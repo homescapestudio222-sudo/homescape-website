@@ -638,7 +638,7 @@ def calc_widget():
 <p class="c-note">Indicative range for complete home interiors. Luxury price depends on the theme. Your exact item-wise quote comes after a FREE site visit and FREE 3D design.</p>
 <a class="btn p c-wa" href="#">Get my exact quote on WhatsApp</a></div>
 </div>'''
-seo['interior-cost-calculator.html']=head('Interior Cost Calculator Bangalore – 2BHK & 3BHK | Home Scape Interiors','Estimate your home interior cost in Bangalore in 10 seconds. 2BHK from ₹7 lakh, 3BHK from ₹8 lakh – Basic, Premium and Luxury finishes. Free site visit and 3D design.','interior-cost-calculator.html','modular-kitchen')+schema()+header('')+ \
+seo['interior-cost-calculator.html']=head('Interior Cost Calculator Bangalore – 2BHK & 3BHK | Home Scape Interiors','Estimate your home interior cost in Bangalore. Get an item-wise quotation in 2 minutes – Basic, Medium, Premium and PU packages. Free site visit and 3D design.','interior-cost-calculator.html','modular-kitchen')+schema()+header('')+ \
  page_hero('living-foyer','Cost calculator','Interior cost calculator','Pick your home size and finish – see your estimated budget in seconds.')+'<section class="calc-cta"><div class="wrap"><div><b>Want an item-wise quotation?</b><span>Kitchen, wardrobes, TV unit, ceiling – sq ft × rate, with PDF</span></div><a class="btn p" href="quote.html">Get instant quotation →</a></div></section>'+ \
  f'<section class="band"><div class="wrap">{calc_widget()}</div></section><section class="band soft"><div class="wrap"><h2>Want the full breakdown?</h2><p class="lead">See what changes the price – materials, finishes, hardware and lighting.</p><p><a class="btn g" href="interior-design-cost-bangalore.html">Read the cost guide</a></p></div></section>'+contact()+footer()
 
@@ -726,7 +726,7 @@ _stats=f'''<section class="stats"><div class="wrap">
 <div class="reveal"><b><span data-count="{D['google_rating']}" data-dec="1">{D['google_rating']}</span>★</b><span>Google &amp; client rating</span></div>
 <div class="reveal"><b>₹<span data-count="0">0</span></b><span>Site visit &amp; 3D design</span></div>
 </div></section>'''
-_stats+='<section class="calc-cta"><div class="wrap"><div><b>How much will your home cost?</b><span>2BHK from ₹7 lakh · 3BHK from ₹8 lakh</span></div><a class="btn p" href="quote.html">Get instant quotation →</a></div></section>'
+_stats+='<section class="calc-cta"><div class="wrap"><div><b>How much will your home cost?</b><span>Get your exact item-wise quotation in 2 minutes</span></div><a class="btn p" href="quote.html">Get instant quotation →</a></div></section>'
 open(_ip,'w').write(_h.replace('<!--STATS-->',_stats,1))
 
 # ---------- llms.txt (AEO / GEO) ----------
@@ -877,7 +877,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <div class="hl-rail hl-revs">{_revs_h}</div>
 </div></section>
 
-<section class="hl-calc"><div class="wrap"><div><h2>How much will your home interiors cost?</h2><p>2BHK from ₹7 lakh · 3BHK from ₹8 lakh – get an instant estimate.</p></div><a class="btn w" href="quote.html">Get item-wise quotation →</a></div></section>
+<section class="hl-calc"><div class="wrap"><div><h2>How much will your home interiors cost?</h2><p>Get your exact item-wise quotation in 2 minutes – kitchen, wardrobes, TV unit and more, at real Home Scape rates.</p></div><a class="btn w" href="quote.html">Get item-wise quotation →</a></div></section>
 
 <section class="hl-book" id="book"><div class="wrap">
 <div><span class="hl-badge dark"><i></i>Offer valid till Sankranti</span><h2>Book your free 3D design session</h2><p>Studio on Kogilu Main Road, Yelahanka. Our designers visit homes all over Bangalore.</p>
@@ -889,7 +889,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <section class="hl-sec hl-alt hl-local"><div class="wrap">
 <div class="hl-h"><div><span class="hl-kick">Near you</span><h2>Interior designers in Yelahanka, Bangalore</h2></div></div>
 <div class="hl-localtxt"><p>Home Scape Interiors is an interior design studio based in <strong>Yelahanka</strong> – our office is on 4th Cross Main, <strong>Kogilu Main Road</strong>, near Sangita Mobiles. Because we are local, our designers reach homes in Yelahanka New Town, Yelahanka Old Town, Kogilu, Jakkur, Hebbal, Thanisandra, Vidyaranyapura and Bagalur quickly for free site visits, measurements and regular supervision.</p>
-<p>We do complete home interiors for apartments, independent houses and villas – modular kitchens, wardrobes, TV units, pooja units, false ceilings and bathroom works – with an item-wise quotation and a free 3D design before work starts. 2BHK interiors start from ₹7 lakh and 3BHK from ₹8 lakh. You are welcome to visit our Yelahanka studio to see laminates, hardware and finishes.</p>
+<p>We do complete home interiors for apartments, independent houses and villas – modular kitchens, wardrobes, TV units, pooja units, false ceilings and bathroom works – with an item-wise quotation and a free 3D design before work starts. Get an item-wise quotation for your home in 2 minutes on our website. You are welcome to visit our Yelahanka studio to see laminates, hardware and finishes.</p>
 <p class="kn">ಯಲಹಂಕದಲ್ಲಿ ಇಂಟೀರಿಯರ್ ಡಿಸೈನರ್ ಹುಡುಕ್ತಿದ್ದೀರಾ? ನಮ್ಮ ಸ್ಟುಡಿಯೋ ಕೋಗಿಲು ಮೇನ್ ರೋಡ್‌ನಲ್ಲೇ ಇದೆ – ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್, ಫ್ರೀ 3D ಡಿಸೈನ್.</p></div>
 <div class="hl-chips">{''.join(f'<a href="interior-designers-{k}.html">Interior designers in {n}</a>' for k,n,*_ in LOCAL)}<a href="interior-designers-north-bangalore.html">North Bangalore</a><a href="https://www.google.com/maps?cid=1378356161994664532" rel="noopener">Get directions to our Yelahanka studio →</a></div>
 </div></section>
