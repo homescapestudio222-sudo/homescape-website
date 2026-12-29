@@ -84,7 +84,7 @@ def header(cur):
 <button id="mb" aria-label="Menu" aria-expanded="false">☰</button>
 <ul class="menu">
 <li>{a('index.html#rooms','Rooms ▾')}<ul>{rooms}</ul></li>
-<li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Our 3D designs')}</li></ul></li>
+<li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Our 3D designs')}</li><li>{a('case-studies.html','Project budgets &amp; scope')}</li></ul></li>
 <li>{a('services.html','Services')}</li>
 <li>{a('quote.html','Instant quotation')}</li><li>{a('plan-3d.html','Free 3D from plan')}</li>
 <li>{a('reviews.html','Reviews')}</li>
@@ -125,7 +125,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li><li><a href="guides.html">Home interior guides</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li><li><a href="guides.html">Home interior guides</a></li><li><a href="case-studies.html">Project budgets &amp; scope</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -814,6 +814,45 @@ _gl=''.join(f'<a href="{s}"><span>{E(h)}<small>{E(d[:110])}… →</small></span
 seo['guides.html']=head('Home Interior Guides – Materials, Kitchens & Planning | Home Scape Interiors','Simple guides for Bangalore homeowners – plywood vs particle board, laminate vs acrylic, kitchen drawers and an interior checklist.','guides.html','og')+schema()+header('')+ \
  page_hero('living-foyer','Guides','Home interior guides','Simple, honest guides to help you plan your home and compare quotations.')+ \
  f'<section class="band"><div class="wrap"><div class="rooms local">{_gl}</div></div></section>'+contact()+footer()
+# ---------- CASE STUDIES (real budgets, no client names) ----------
+CASES=[
+ ('Apartment, Bangalore','3BHK apartment','₹8 Lakh','Acrylic kitchen · premium plywood · laminate',['Acrylic modular kitchen','2 wardrobes','3 cots incl. 1 Murphy bed','2 study tables with storage','Gypsum false ceiling','Entrance partition'],'project-brigade-apartment.html'),
+ ('Belagere, Varthur – Bangalore','Own house + 1BHK & 2BHK rental homes','₹22 Lakh','Acrylic kitchen',['Acrylic modular kitchen','3 wardrobes with storage','3 cots','TV unit','Pooja room','Hand-wash area','Shoe boxes','Gypsum false ceiling','Interiors for 1BHK + 2BHK rental houses'],''),
+ ('Madavara, Nelamangala','Own house + 1BHK rental home','₹12 Lakh','Acrylic kitchen & wardrobes',['Acrylic modular kitchen','3 wardrobes','3 cots','3 study tables','TV unit','Gypsum false ceiling'],''),
+ ('Bangalore','6 × 2BHK rental homes + own house','₹40 Lakh','Acrylic kitchen (own house)',['Rental homes: 2 wardrobes, kitchen & TV unit in each 2BHK','Own house: TV unit, sliding (Aristo) wardrobes, acrylic kitchen','Cots, storage areas, shoe rack','Hand-wash areas, foyer','Gypsum false ceiling'],''),
+ ('Ranebennur','Independent house','₹7 Lakh','Acrylic kitchen',['Acrylic modular kitchen','Wardrobe + walk-in wardrobe','Bed back panelling','Foyer entrance with decorative painting'],''),
+ ('Bangalore','Home interiors','₹7 Lakh','Acrylic kitchen',['Acrylic modular kitchen','2 compact wardrobes + 1 sliding (Aristo) wardrobe','TV unit','Gypsum false ceiling'],''),
+ ('Harihar, Davangere district','Independent house','₹16.75 Lakh','Acrylic kitchen',['Acrylic modular kitchen','4 wardrobes','4 cots','TV unit','Partition','Foyer','Gypsum ceiling in all rooms'],''),
+ ('Bangalore','Home interiors','₹7 Lakh','Acrylic kitchen',['Acrylic modular kitchen','2 wardrobes','2 cots','2 study tables','Gypsum + WPC ceiling (about 1,800 sq ft)'],''),
+ ('Hallikere, Harapanahalli taluk','Independent house','₹6 Lakh','Laminate kitchen',['Laminate modular kitchen','4 wardrobes','3 lofts','2 cots','TV unit','Shoe rack'],''),
+ ('Bangalore','Home interiors','₹15.5 Lakh','Acrylic kitchen',['Acrylic modular kitchen','3 wardrobes','4 cots','TV unit','Partition','Gypsum + wooden ceiling in all rooms'],''),
+ ('Bangalore','Home interiors','₹13 Lakh','Acrylic kitchen',['Acrylic modular kitchen','4 wardrobes','Gypsum false ceiling (about 1,300 sq ft)'],''),
+ ('Bangalore','Home interiors','₹6 Lakh','Laminate kitchen',['Laminate modular kitchen','4 wardrobes','2 cots','Study table','TV unit'],''),
+ ('Mandya city','Home interiors','—','Acrylic kitchen',['Acrylic modular kitchen','Wardrobe + sliding wardrobe','2 cots','Study table','TV unit','Shoe rack','Gypsum + WPC ceiling (about 1,450 sq ft)'],''),
+ ('Laggere – Nandini Layout, Bangalore','Independent house','₹21 Lakh','Acrylic kitchen',['Acrylic kitchen + dining table + crockery unit','4 wardrobes, 4 cots, 3 bed back panels','TV unit, pooja room, foyer','Gypsum & aluminium partitions, fish tank','Hidden door','Gypsum ceiling (about 2,150 sq ft)'],''),
+ ('Hebbal, Bangalore','3BHK apartment','₹12.5 Lakh','Acrylic kitchen',['Acrylic modular kitchen','2 sliding (Aristo) wardrobes','2 cots with bed-side back panelling','Study table, dressing unit, crockery unit','Sofa back panelling'],'project-luxury-3bhk-apartment.html'),
+ ('Whitefield, Bangalore','Office interiors','₹45 Lakh','Commercial fit-out',['Workstations, cabinets','Reception table and rooms','Partitions, play area','Gypsum ceiling','Electrical, painting','AC and ducting'],'project-living-and-study-room-project.html'),
+ ('Channagiri taluk, Davangere district','Home interiors','₹2 Lakh','—',['Kitchen','Sliding wardrobe','2 chajja lofts'],''),
+ ('Tumakuru','12 rental houses','₹25 Lakh','Plywood kitchens, particle board elsewhere',['12 wardrobes + 12 lofts','12 compact kitchens (plywood)','12 TV units (5×7 ft)'],''),
+ ('Hallikere, Harapanahalli taluk','Independent house','₹6 Lakh','Laminate kitchen',['Laminate modular kitchen','2 wardrobes + 2 lofts','Entrance partition with TV unit','Shoe rack'],''),
+ ('Davangere','Commercial space','₹4 Lakh','Office fit-out',['Office partitions','Workstations'],''),
+ ('Kogilu, Yelahanka – Bangalore','Independent house','₹22 Lakh','Lacquered glass kitchen',['Lacquered glass kitchen','4 sliding (Aristo) wardrobes','4 cots with back panelling & French moulding','TV unit, partitions','Gypsum ceiling (about 1,300 sq ft)'],''),
+ ('Bangalore','6 rental houses','₹19 Lakh','Rental package',['4 wardrobes','4 kitchens + 2 compact kitchens','6 TV units'],''),
+]
+def _case(c):
+    loc,typ,bud,mat,items,link=c
+    more=f'<p style="margin:10px 0 0"><a class="more" href="{link}">See photos & 3D →</a></p>' if link else ''
+    return f'''<div class="case" style="border:1px solid #e7e1d8;border-radius:14px;padding:18px;background:#fff">
+<p style="margin:0;font-size:.82rem;color:#8a7f72">{E(loc)}</p><h3 style="margin:4px 0 6px;font-size:1.08rem">{E(typ)}</h3>
+<p style="margin:0 0 10px"><b style="font-size:1.2rem">{E(bud)}</b>{' · ' if mat!='—' else ''}<span style="color:#6b6157">{'' if mat=='—' else E(mat)}</span></p>
+<ul class="list" style="margin:0;font-size:.92rem">{''.join(f'<li>{E(i)}</li>' for i in items)}</ul>{more}</div>'''
+case_faq=[('Are these real project budgets?','Yes. These are completed Home Scape Interiors projects with their actual scope and budget. We do not show client names – only the area.'),
+ ('Can I get a similar home in my budget?','Yes. Pick the items you need on our instant quotation page, or book a free site visit and we will plan the scope to your budget.'),
+ ('Do you do projects outside Bangalore?','Our studio is in Kogilu, Yelahanka. Along with Bangalore we have completed homes in Davangere, Harihar, Harapanahalli, Ranebennur, Mandya, Tumakuru and Nelamangala.')]
+seo['case-studies.html']=head('Interior Project Budgets & Scope – Real Case Studies | Home Scape Interiors','Real completed interior projects with budget and scope – ₹2 Lakh to ₹45 Lakh. Kitchens, wardrobes, ceilings, rental homes and offices in Bangalore and Karnataka.','case-studies.html','living-foyer')+schema()+faqschema(case_faq)+header('')+ \
+ page_hero('living-foyer','Case studies','Real projects, real budgets','What our clients actually got for their budget – item by item. Client names are private; we show the area only.')+ \
+ '<section class="band"><div class="wrap"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">'+''.join(_case(c) for c in CASES)+'</div>'+_cta()+'</div></section>'+ \
+ f'<section class="band soft"><div class="wrap faq"><h2>Questions</h2>{faq(case_faq)}</div></section>'+contact()+footer()
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
 allp=allp+list(seo)+['quote.html','plan-3d.html','free-3d.html','studio-visit.html']
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
