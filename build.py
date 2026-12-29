@@ -86,7 +86,7 @@ def header(cur):
 <li>{a('index.html#rooms','Rooms ▾')}<ul>{rooms}</ul></li>
 <li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Our 3D designs')}</li></ul></li>
 <li>{a('services.html','Services')}</li>
-<li>{a('quote.html','Instant quotation')}</li>
+<li>{a('quote.html','Instant quotation')}</li><li>{a('free-3d.html','Free 3D from plan')}</li>
 <li>{a('reviews.html','Reviews')}</li>
 <li>{a('index.html#contact','Contact')}</li>
 </ul>
@@ -813,7 +813,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <h1>Your Bangalore home.<br>Designed, built <span>&amp; delivered.</span></h1>
 <p class="hl-sub">End-to-end interiors without running around – one team from free 3D design to installation and handover.</p>
 <p class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್ · ಫ್ರೀ 3D ಡಿಸೈನ್ · ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 10% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
-<div class="hl-ctas"><a class="btn p" href="#book">Book Free 3D Design Session →</a><a class="btn w" href="quote.html">Get Instant Quotation</a></div>
+<div class="hl-ctas"><a class="btn p" href="free-3d.html">Upload floor plan – Free 3D →</a><a class="btn w" href="quote.html">Get Instant Quotation</a></div>
 </div>
 {form('Get your FREE 3D design')}
 </div>
