@@ -86,7 +86,7 @@ def header(cur):
 <li>{a('index.html#rooms','Rooms ▾')}<ul>{rooms}</ul></li>
 <li>{a('projects.html','Projects ▾')}<ul><li>{a('projects.html','All completed projects')}</li><li>{a('photos.html','Completed project photos')}</li><li>{a('videos.html','Completed project videos')}</li><li>{a('3d-designs.html','Our 3D designs')}</li></ul></li>
 <li>{a('services.html','Services')}</li>
-<li>{a('quote.html','Instant quotation')}</li><li>{a('free-3d.html','Free 3D from plan')}</li>
+<li>{a('quote.html','Instant quotation')}</li><li>{a('plan-3d.html','Free 3D from plan')}</li>
 <li>{a('reviews.html','Reviews')}</li>
 <li>{a('index.html#contact','Contact')}</li>
 </ul>
@@ -125,7 +125,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="free-3d.html">Upload floor plan</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -713,7 +713,7 @@ seo['privacy.html']=head('Privacy Policy – Home Scape Interiors','How Home Sca
 </div></section>
 """+contact()+footer()
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
-allp=allp+list(seo)+['quote.html','free-3d.html','studio-visit.html']
+allp=allp+list(seo)+['quote.html','plan-3d.html','free-3d.html','studio-visit.html']
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
 print('seo pages',len(seo))
 
@@ -813,7 +813,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <h1>Your Bangalore home.<br>Designed, built <span>&amp; delivered.</span></h1>
 <p class="hl-sub">End-to-end interiors without running around – one team from free 3D design to installation and handover.</p>
 <p class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್ · ಫ್ರೀ 3D ಡಿಸೈನ್ · ಪೂರ್ತಿ ಪ್ರಾಜೆಕ್ಟ್ ಮೇಲೆ 10% ವರೆಗೆ ರಿಯಾಯಿತಿ</p>
-<div class="hl-ctas"><a class="btn p" href="free-3d.html">Upload floor plan – Free 3D →</a><a class="btn w" href="quote.html">Get Instant Quotation</a></div>
+<div class="hl-ctas"><a class="btn p" href="plan-3d.html">Upload floor plan – See it in 3D →</a><a class="btn w" href="quote.html">Get Instant Quotation</a></div>
 </div>
 {form('Get your FREE 3D design')}
 </div>
@@ -904,7 +904,7 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 <section class="hl-sec"><div class="wrap">
 <div class="hl-h"><div><h2>Start your home in the way that suits you</h2></div></div>
 <div class="hx-cta">
-<a href="free-3d.html"><i>📐</i><h3>Upload your floor plan</h3><p>Send your flat plan – our designer calls you with layout ideas and a quotation. 3D design free once you approve.</p><u>Upload plan →</u></a>
+<a href="plan-3d.html"><i>📐</i><h3>Your floor plan in 3D</h3><p>Upload your plan, tap the walls and see your home in 3D instantly – add kitchen, wardrobes, TV unit and more.</p><u>Try it free →</u></a>
 <a href="quote.html"><i>🧮</i><h3>Instant item-wise quotation</h3><p>Choose your package and items – see sq ft, rate and amount in 2 minutes.</p><u>Get quotation →</u></a>
 <a href="studio-visit.html"><i>🏠</i><h3>Visit our studio</h3><p>See laminates, acrylic, PU finishes and hardware at Kogilu Main Road, Yelahanka.</p><u>Book a slot →</u></a>
 </div>
