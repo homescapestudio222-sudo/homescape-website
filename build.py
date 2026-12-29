@@ -810,6 +810,86 @@ guide('home-interior-checklist-before-keys.html','living-foyer',
   ('How long does full home interior work take?','It depends on scope. The timeline is written in your agreement after the design and quotation are approved.'),
   ('What should be in an interior quotation?','Each item with its size, board type and grade, finish, hardware and rate – plus what is not included.')])
 
+guide('modular-kitchen-layouts.html','modular-kitchen',
+ 'Modular Kitchen Layouts – L-shape, U-shape, Parallel, Straight | Home Scape Interiors',
+ 'Modular kitchen layouts – which shape fits your home?',
+ 'L-shape, U-shape, parallel or straight – how to choose the right modular kitchen layout for your Bangalore home, with storage and work-triangle tips.',
+ 'L-shape, U-shape, parallel or straight – pick the layout that suits your room and the way you cook.',
+ '''<h2>Start with the work triangle</h2><p>Hob, sink and fridge should form a comfortable triangle, so you are not walking back and forth while cooking. Keep the counter clear between the sink and hob for cutting and preparation.</p>
+<h2>L-shaped kitchen</h2><ul class="list"><li>Most common in Bangalore apartments.</li><li>Uses two walls and a corner – good storage with a corner unit.</li><li>Works for small and medium kitchens.</li></ul>
+<h2>U-shaped kitchen</h2><ul class="list"><li>Three walls of counter – maximum storage.</li><li>Best for bigger kitchens and families that cook a lot.</li><li>Needs enough width in the middle to open drawers comfortably.</li></ul>
+<h2>Parallel (galley) kitchen</h2><ul class="list"><li>Two counters facing each other.</li><li>Great for narrow kitchens – one side for cooking, one for washing.</li><li>Many independent houses use this with a utility area behind.</li></ul>
+<h2>Straight (single-wall) kitchen</h2><ul class="list"><li>All units on one wall.</li><li>Ideal for 1BHK and rental homes.</li><li>Add tall units and lofts to get more storage.</li></ul>
+<h2>Don't forget</h2><ul class="list"><li>Chimney and hob position before tiling and electricals.</li><li>Waterproof plywood for the sink base.</li><li>Lofts up to the ceiling for rarely used items.</li><li>Light under the wall units for the counter.</li></ul>''',
+ [('Which kitchen layout is best for a 2BHK apartment?','Most 2BHK apartments suit an L-shaped or parallel kitchen. The final choice depends on the room size, door and window positions.'),
+  ('Can a small kitchen be modular?','Yes. A straight or parallel layout with tall units and lofts gives good storage even in a small kitchen.'),
+  ('Do you measure the kitchen before design?','Yes. We measure on the free site visit and then plan the layout in 3D.')])
+
+guide('sliding-vs-hinged-wardrobe.html','bedroom-false-ceiling',
+ 'Sliding vs Hinged Wardrobe – Which is Better? | Home Scape Interiors',
+ 'Sliding vs hinged wardrobe – which should you choose?',
+ 'Sliding or openable (hinged) wardrobe doors? Space, looks, life and cost compared, with tips for lofts and inside storage.',
+ 'Room size, looks, maintenance and budget – choose the right wardrobe door for each bedroom.',
+ '''<h2>The short answer</h2><p><b>Sliding wardrobes</b> save space in front of the wardrobe and look modern – good for compact bedrooms and large wall-to-wall units. <b>Hinged (openable) wardrobes</b> cost less, open fully so you see everything at once, and are easy to repair.</p>
+<h2>Sliding wardrobe</h2><ul class="list"><li>No door swing – fits rooms where the cot is close to the wardrobe.</li><li>Clean look for large units, can use glass or mirror shutters.</li><li>Needs good-quality sliding channels (e.g. aluminium profile systems).</li><li>Only one section opens at a time.</li></ul>
+<h2>Hinged wardrobe</h2><ul class="list"><li>Lower cost.</li><li>Full opening – easy to see and reach everything.</li><li>Needs about 2 ft free space in front for the doors.</li><li>Soft-close hinges make it quiet and long-lasting.</li></ul>
+<h2>Plan the inside too</h2><ul class="list"><li>Hanging space for long and short clothes.</li><li>Drawers for daily wear, a locker if needed.</li><li>Loft above for suitcases and seasonal items.</li><li>Internal light for deep wardrobes.</li></ul>''',
+ [('Are sliding wardrobes costly?','Usually more than hinged wardrobes because of the sliding system and shutters. The difference depends on size and finish.'),
+  ('Which is better for a small bedroom?','A sliding wardrobe, because the doors do not need space to swing open.'),
+  ('Can I add a loft above a sliding wardrobe?','Yes. Lofts can be added with hinged or sliding shutters.')])
+
+guide('false-ceiling-gypsum-pop-pvc.html','bedroom-false-ceiling',
+ 'False Ceiling Guide – Gypsum vs POP vs PVC vs WPC | Home Scape Interiors',
+ 'False ceiling – gypsum, POP, PVC or WPC?',
+ 'Gypsum, POP, PVC or WPC false ceiling? Finish, speed, moisture, cost and where each works best in a Bangalore home.',
+ 'Which ceiling material to use where – and what to plan before the electrician comes.',
+ '''<h2>Gypsum board</h2><ul class="list"><li>Smooth finish, quick to install, less mess on site.</li><li>Most popular for living rooms and bedrooms.</li><li>Not for wet areas.</li></ul>
+<h2>POP (plaster of Paris)</h2><ul class="list"><li>Made on site, can be shaped into curves and designs.</li><li>Takes more time and makes more dust.</li></ul>
+<h2>PVC panels</h2><ul class="list"><li>Water resistant – used in bathrooms, balconies and utility areas.</li><li>Budget-friendly, but looks less premium in living spaces.</li></ul>
+<h2>WPC / wooden panels</h2><ul class="list"><li>Warm wooden look, often combined with gypsum as a feature.</li><li>Good for living, dining and bedroom highlights.</li></ul>
+<h2>Plan before you start</h2><ul class="list"><li>Fix the light layout – cove, profile, spot and fan points.</li><li>Keep AC pipes and wiring inside before the ceiling closes.</li><li>Leave enough height – usually the drop is kept small in apartments.</li></ul>''',
+ [('Which false ceiling is best for a living room?','Gypsum is the most common choice. Many homes add a wooden or WPC feature over the TV or dining area.'),
+  ('Can I put false ceiling in a bathroom?','Use moisture-resistant material such as PVC, not normal gypsum.'),
+  ('How is false ceiling charged?','It is usually charged per square foot of ceiling area, with lights and special designs extra. Our instant quotation shows the ceiling separately.')])
+
+guide('rental-house-interiors.html','tv-wall-panel',
+ 'Interiors for Rental Houses – Budget Plan for Owners | Home Scape Interiors',
+ 'Interiors for rental houses – what to do and what to skip',
+ 'Building rental houses? A practical interior plan for owners – which items attract good tenants, which materials last, and how to keep the budget under control.',
+ 'What tenants actually look for, which materials survive frequent shifting, and where to save.',
+ '''<h2>What tenants look for</h2><ul class="list"><li>A working modular kitchen with storage.</li><li>Wardrobes in every bedroom, with lofts.</li><li>A simple TV unit and shoe rack.</li><li>Good lighting and fans.</li></ul>
+<h2>Where to spend</h2><ul class="list"><li><b>Kitchen:</b> waterproof plywood for the base units – water damage is the most common complaint.</li><li><b>Hardware:</b> strong hinges and SS baskets that survive daily use.</li></ul>
+<h2>Where to save</h2><ul class="list"><li>Pre-laminated particle board for wardrobes and lofts in dry areas.</li><li>Laminate instead of acrylic.</li><li>Simple ceiling – skip heavy false ceiling designs.</li><li>Same design for all units – saves design and production time.</li></ul>
+<h2>Plan many houses together</h2><p>When you build several rental houses, one standard design repeated across all units keeps cost and timeline under control. We have done rental projects with 6 and 12 houses at once – see our <a href="case-studies.html">project budgets page</a>.</p>''',
+ [('Should I use plywood or particle board in rental houses?','A common choice is plywood for kitchens and particle board for wardrobes and lofts. See our plywood vs particle board guide.'),
+  ('Do you do interiors for many rental houses at once?','Yes. We have completed projects with several rental houses in one go, using one standard design.'),
+  ('Can you give two options – own house and rental?','Yes. We often quote premium items for the owner’s house and a budget package for the rental units.')])
+
+guide('how-to-compare-interior-quotations.html','living-foyer',
+ 'How to Compare Interior Quotations – 10-Point Checklist | Home Scape Interiors',
+ 'How to compare interior quotations – a 10-point checklist',
+ 'Got 2–3 interior quotations? Use this 10-point checklist to compare board, finish, hardware, sizes, exclusions, warranty and payment terms – not just the total.',
+ 'The lowest total is not always the cheapest. Compare these 10 points before you sign.',
+ '''<ol class="list" style="padding-left:20px"><li><b>Sizes:</b> is every item listed with width × height or sq ft?</li><li><b>Board:</b> plywood or particle board, grade and thickness for each item.</li><li><b>Kitchen sink base:</b> waterproof plywood?</li><li><b>Finish:</b> laminate, acrylic, PU or glass – inside and outside.</li><li><b>Hardware:</b> hinges, channels, baskets, tandem – brand and type.</li><li><b>Lofts and back panels:</b> included or extra?</li><li><b>False ceiling and lights:</b> area, design and fittings.</li><li><b>Exclusions:</b> electrical, painting, civil work, transport, GST.</li><li><b>Warranty:</b> how many years, written, and what it covers.</li><li><b>Payment and timeline:</b> stages linked to work done, timeline written in the agreement.</li></ol>
+<h2>Red flags</h2><ul class="list"><li>Only a lump-sum total with no item list.</li><li>"Branded plywood" without naming grade.</li><li>Large advance before design approval.</li></ul>''',
+ [('Why is one quotation much cheaper than another?','Usually because of lower board grade, cheaper hardware, smaller scope or items left out. Compare item by item.'),
+  ('Do you give an item-wise quotation?','Yes – every item with size, rate and amount. You can also try our instant quotation online.'),
+  ('Do you give a written warranty?','Yes. We give a 10-year written warranty with a stamp-paper agreement.')])
+
+guide('2bhk-interior-what-to-include.html','living-foyer',
+ '2BHK Interior – What to Include, Room by Room | Home Scape Interiors',
+ '2BHK interior – what to include, room by room',
+ 'Planning 2BHK interiors in Bangalore? A room-by-room list – kitchen, wardrobes, TV unit, pooja, shoe rack, ceiling – plus what you can add later.',
+ 'A simple room-by-room list so nothing is missed – and what can wait until later.',
+ '''<h2>Kitchen</h2><ul class="list"><li>Modular base and wall units, loft, tall unit if space allows.</li><li>Baskets or drawers, bottle pull-out, cutlery tray.</li></ul>
+<h2>Bedrooms</h2><ul class="list"><li>Wardrobe with loft in both bedrooms.</li><li>Cot with storage, optional bed back panel.</li><li>Study table or dressing unit if needed.</li></ul>
+<h2>Living and dining</h2><ul class="list"><li>TV unit, optional wall panel.</li><li>Shoe rack near the entrance.</li><li>Crockery unit if dining space allows.</li></ul>
+<h2>Others</h2><ul class="list"><li>Pooja unit.</li><li>False ceiling with lights in living and bedrooms.</li><li>Utility storage and bathroom vanity.</li></ul>
+<h2>Can be added later</h2><ul class="list"><li>Wall panelling and decorative items.</li><li>Crockery unit, study table.</li><li>Extra ceiling design.</li></ul>
+<p>Try our <a href="quote.html">instant quotation</a> – choose the items for your 2BHK and see the item-wise estimate.</p>''',
+ [('What is a must in 2BHK interiors?','Most families start with the modular kitchen, wardrobes and TV unit. Other items can be added later.'),
+  ('How long does 2BHK interior work take?','It depends on the scope. The timeline is written in your agreement after design approval.'),
+  ('Can I see my 2BHK in 3D first?','Yes. Upload your floor plan on our website or book a free site visit for a 3D design.')])
 _gl=''.join(f'<a href="{s}"><span>{E(h)}<small>{E(d[:110])}… →</small></span></a>' for s,i,h,d in GUIDES)
 seo['guides.html']=head('Home Interior Guides – Materials, Kitchens & Planning | Home Scape Interiors','Simple guides for Bangalore homeowners – plywood vs particle board, laminate vs acrylic, kitchen drawers and an interior checklist.','guides.html','og')+schema()+header('')+ \
  page_hero('living-foyer','Guides','Home interior guides','Simple, honest guides to help you plan your home and compare quotations.')+ \
