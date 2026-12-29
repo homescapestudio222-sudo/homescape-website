@@ -125,7 +125,7 @@ def footer():
     return f'''<footer><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li><li><a href="guides.html">Home interior guides</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -712,6 +712,108 @@ seo['privacy.html']=head('Privacy Policy – Home Scape Interiors','How Home Sca
 <h2>Contact</h2><p>Home Scape Interiors, {E(D['address'])}. Phone / WhatsApp {PH}.</p>
 </div></section>
 """+contact()+footer()
+# ---------- GUIDES / BLOG ----------
+def _art_schema(t,d,slug):
+    return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"Article","headline":t,"description":d,"datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Organization","name":"Home Scape Interiors"},"publisher":{"@type":"Organization","name":"Home Scape Interiors"},"mainEntityOfPage":SITE+slug},ensure_ascii=False)+'</script>\n'
+def _cta():
+    return '<div class="calc-cta" style="margin:28px 0;border-radius:14px"><div><b>Want the cost for your own home?</b><span>Item-wise quotation in 2 minutes – kitchen, wardrobes, TV unit, ceiling.</span></div><a class="btn p" href="quote.html">Get instant quotation →</a></div>'
+GUIDES=[]
+def guide(slug,img,title,h1,desc,lead,body,fq):
+    GUIDES.append((slug,img,h1,desc))
+    seo[slug]=head(title,desc,slug,img)+schema()+_art_schema(h1,desc,slug)+faqschema(fq)+header('')+ \
+     page_hero(img,'Guides',h1,lead)+'<section class="band"><div class="wrap" style="max-width:780px">'+body+_cta()+ \
+     '<p style="margin-top:18px"><a class="more" href="guides.html">← All guides</a></p></div></section>'+ \
+     f'<section class="band soft"><div class="wrap faq"><h2>Questions</h2>{faq(fq)}</div></section>'+contact()+footer()
+
+guide('plywood-vs-particle-board.html','bedroom-false-ceiling',
+ 'Plywood vs Particle Board for Wardrobes & Kitchen – Bangalore Guide | Home Scape Interiors',
+ 'Plywood vs particle board – which is better?',
+ 'Plywood or particle board for wardrobes, kitchens and TV units? Strength, water resistance, life and cost compared, with where each one makes sense in a Bangalore home.',
+ 'Strength, water, screw-holding, life and budget – and where each board makes sense in your home.',
+ '''<h2>The short answer</h2>
+<p>For anything near water – the kitchen sink base, bathroom vanity and utility – use good plywood (BWR / BWP grade). For dry areas like wardrobes, lofts and TV units, pre-laminated particle board can work well when the budget is tight, especially for rental homes. For your own house, where you will live for 15–20 years, plywood is the safer choice.</p>
+<h2>What is the difference?</h2>
+<p><b>Plywood</b> is made by gluing thin wood layers (veneers) with the grain crossed. This gives it strength, good screw-holding and better tolerance to moisture.</p>
+<p><b>Particle board</b> is made from wood chips and resin pressed into a sheet. It is flat, smooth and cheaper, and usually comes pre-laminated. It does not like water – once the edge swells, it does not come back.</p>
+<h2>Side-by-side comparison</h2>
+<table class="tbl" style="width:100%;border-collapse:collapse;margin:14px 0">
+<tr><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Point</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Plywood</th><th style="text-align:left;padding:8px;border-bottom:1px solid #ddd">Particle board</th></tr>
+<tr><td style="padding:8px">Water / moisture</td><td style="padding:8px">Good (BWR/BWP grade)</td><td style="padding:8px">Poor – swells if water gets in</td></tr>
+<tr><td style="padding:8px">Screw & hinge holding</td><td style="padding:8px">Strong, can be re-fixed</td><td style="padding:8px">Weaker, loosens if refitted</td></tr>
+<tr><td style="padding:8px">Heavy loads (lofts, shelves)</td><td style="padding:8px">Handles well</td><td style="padding:8px">Can sag on long spans</td></tr>
+<tr><td style="padding:8px">Finish</td><td style="padding:8px">Laminate, acrylic, veneer, PU</td><td style="padding:8px">Mostly pre-laminated</td></tr>
+<tr><td style="padding:8px">Cost</td><td style="padding:8px">Higher</td><td style="padding:8px">Lower</td></tr>
+<tr><td style="padding:8px">Best for</td><td style="padding:8px">Own house, kitchens, wet areas</td><td style="padding:8px">Rental homes, dry areas, tight budgets</td></tr>
+</table>
+<h2>Where we suggest which board</h2>
+<ul class="list"><li><b>Kitchen base units and sink area:</b> always waterproof plywood.</li><li><b>Kitchen wall units:</b> plywood preferred.</li><li><b>Wardrobes and lofts:</b> plywood for your own house; particle board is an option for rental houses.</li><li><b>TV unit and study table:</b> either – depends on budget and design.</li><li><b>Bathroom vanity:</b> waterproof plywood or other wet-area material only.</li></ul>
+<h2>Tips when you compare quotations</h2>
+<ul class="list"><li>Ask for the board <b>brand, grade and thickness</b> in writing for every item.</li><li>Check that edges are fully edge-banded – open edges let moisture in.</li><li>Compare hardware too: hinges, channels and baskets change the price a lot.</li><li>A lower quote often means a lower board grade – compare item by item, not just the total.</li></ul>''',
+ [('Is particle board good for wardrobes?','Yes, for dry areas and budget or rental homes, pre-laminated particle board works. For your own house and heavy lofts, plywood lasts longer.'),
+  ('Which plywood is best for a kitchen?','Use waterproof plywood (BWR or BWP grade) for kitchen base units, especially near the sink.'),
+  ('Can I mix plywood and particle board in one home?','Yes. Many clients use plywood for the kitchen and wet areas and particle board for some wardrobes and lofts to save money.'),
+  ('Do you give both options in a quotation?','Yes. We can prepare a plywood and a particle board quotation side by side so you can compare item by item.')])
+
+guide('laminate-vs-acrylic-kitchen.html','modular-kitchen',
+ 'Laminate vs Acrylic Kitchen Finish – Which to Choose? | Home Scape Interiors',
+ 'Laminate vs acrylic – which kitchen finish should you choose?',
+ 'Laminate or acrylic for your modular kitchen shutters? Looks, scratches, cleaning, life and cost compared for Bangalore homes.',
+ 'Gloss or matt, scratches, cleaning and budget – a simple guide for your modular kitchen shutters.',
+ '''<h2>The short answer</h2>
+<p><b>Laminate</b> is tough, easy to maintain and budget-friendly – the right choice for most busy Indian kitchens. <b>Acrylic</b> gives a rich, mirror-like high-gloss look and costs more. Many families use acrylic only for the tall units or wall shutters and laminate for the rest.</p>
+<h2>Laminate</h2>
+<ul class="list"><li>Available in hundreds of colours, wood and stone textures – matt or gloss.</li><li>Good scratch and heat resistance for daily cooking.</li><li>Easy to clean with a damp cloth.</li><li>Lower cost than acrylic.</li></ul>
+<h2>Acrylic</h2>
+<ul class="list"><li>Deep, uniform high-gloss finish – looks premium.</li><li>Shows fingerprints and fine scratches more easily.</li><li>Needs a soft cloth for cleaning – no rough scrubbers.</li><li>Costs more than laminate.</li></ul>
+<h2>How to choose</h2>
+<ul class="list"><li><b>Heavy daily cooking, kids at home:</b> laminate.</li><li><b>Open kitchen that faces the living room:</b> acrylic for a premium look, or a mix.</li><li><b>Tight budget:</b> laminate everywhere, acrylic only on a feature unit.</li></ul>
+<h2>Don't forget what is inside</h2>
+<p>The finish is only the outside. The board (waterproof plywood near the sink), hinges, channels and baskets decide how long the kitchen really lasts. Ask for these in writing in your quotation.</p>''',
+ [('Does acrylic get scratches?','Acrylic can show fine scratches and fingerprints more than laminate. Clean it with a soft cloth.'),
+  ('Is laminate good for kitchens?','Yes. Good-quality laminate is durable, scratch resistant and easy to clean, which makes it popular for Indian kitchens.'),
+  ('Can I mix laminate and acrylic?','Yes. A common choice is acrylic for tall units or upper shutters and laminate for base units.'),
+  ('How do I see the price difference?','Our instant quotation page lets you pick laminate or acrylic for the kitchen and shows the change.')])
+
+guide('kitchen-tandem-vs-ss-baskets.html','modular-kitchen',
+ 'Tandem Drawers vs SS Baskets in a Modular Kitchen | Home Scape Interiors',
+ 'Tandem drawers vs SS baskets – what is right for your kitchen?',
+ 'Tandem boxes or stainless steel baskets for your modular kitchen? Storage, cleaning, life and cost compared – and when each one makes sense.',
+ 'Storage, cleaning, smooth closing and budget – choose the right kitchen drawer system.',
+ '''<h2>The short answer</h2>
+<p><b>Tandem drawers</b> (soft-close drawer boxes) look neat, close softly and hold heavy vessels – great for your own home. <b>Stainless steel (SS) baskets</b> are cheaper, airy and easy to wash – a practical choice for rental houses and tight budgets.</p>
+<h2>Tandem drawers</h2>
+<ul class="list"><li>Closed box drawer with soft-close – no banging.</li><li>Clean, modern look when opened.</li><li>Carry heavy pressure cookers and vessels well.</li><li>Costs more.</li></ul>
+<h2>SS baskets</h2>
+<ul class="list"><li>Wire baskets that let wet vessels dry.</li><li>Easy to remove and wash.</li><li>Lower cost.</li><li>Small items can fall through gaps – use mats.</li></ul>
+<h2>What we usually suggest</h2>
+<ul class="list"><li><b>Own house:</b> tandem drawers for the main storage, with a bottle pull-out near the hob.</li><li><b>Rental houses:</b> SS baskets and an SS bottle pull-out – strong and budget-friendly.</li><li><b>Mixed:</b> tandem for cutlery and heavy vessels, baskets for plates and cups.</li></ul>''',
+ [('Are tandem drawers worth it?','For your own home, yes – they are smooth, soft-closing and carry heavy vessels. For rental homes SS baskets are often enough.'),
+  ('Do SS baskets rust?','Good-grade stainless steel baskets resist rust. Ask for the steel grade in your quotation.'),
+  ('Can I change baskets to tandem later?','Usually yes, if the cabinet width matches, but it is cheaper to decide before the kitchen is built.')])
+
+guide('home-interior-checklist-before-keys.html','living-foyer',
+ 'Home Interior Checklist Before You Get the Keys – Bangalore | Home Scape Interiors',
+ 'Home interior checklist – what to do before you get the keys',
+ 'New flat or house in Bangalore? A simple step-by-step interior checklist – measurements, electrical points, 3D design, quotation, warranty and handover.',
+ 'Planning early saves money and months. Follow this checklist for a smooth move-in.',
+ '''<h2>1. Before the keys</h2>
+<ul class="list"><li>Get the floor plan from the builder and note carpet area of each room.</li><li>Decide your budget and which rooms come first (kitchen and wardrobes usually first).</li><li>Shortlist 2–3 interior designers and visit their studio and completed homes.</li></ul>
+<h2>2. Measurements and design</h2>
+<ul class="list"><li>Book a site visit for exact measurements.</li><li>Ask for a 3D design so you can see every room before work starts.</li><li>Finalise electrical points, AC points and false ceiling lights <b>before</b> carpentry.</li></ul>
+<h2>3. Quotation – compare properly</h2>
+<ul class="list"><li>Insist on an item-wise quotation: size, board, finish and hardware for each item.</li><li>Compare plywood grade, laminate or acrylic, and hardware brand – not just the total.</li><li>Check what is not included: electrical, painting, civil changes, GST.</li></ul>
+<h2>4. Agreement and warranty</h2>
+<ul class="list"><li>Sign a written agreement with timeline and payment stages.</li><li>Ask for a written warranty and the plywood warranty certificate.</li></ul>
+<h2>5. Work and handover</h2>
+<ul class="list"><li>Visit the site regularly and check materials match the quotation.</li><li>At handover, check every shutter, drawer, hinge and light.</li><li>Keep the warranty card and contact for after-service.</li></ul>''',
+ [('When should I contact an interior designer?','Ideally before you get the keys, so electrical points and false ceiling can be planned with the carpentry.'),
+  ('How long does full home interior work take?','It depends on scope. The timeline is written in your agreement after the design and quotation are approved.'),
+  ('What should be in an interior quotation?','Each item with its size, board type and grade, finish, hardware and rate – plus what is not included.')])
+
+_gl=''.join(f'<a href="{s}"><span>{E(h)}<small>{E(d[:110])}… →</small></span></a>' for s,i,h,d in GUIDES)
+seo['guides.html']=head('Home Interior Guides – Materials, Kitchens & Planning | Home Scape Interiors','Simple guides for Bangalore homeowners – plywood vs particle board, laminate vs acrylic, kitchen drawers and an interior checklist.','guides.html','og')+schema()+header('')+ \
+ page_hero('living-foyer','Guides','Home interior guides','Simple, honest guides to help you plan your home and compare quotations.')+ \
+ f'<section class="band"><div class="wrap"><div class="rooms local">{_gl}</div></div></section>'+contact()+footer()
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
 allp=allp+list(seo)+['quote.html','plan-3d.html','free-3d.html','studio-visit.html']
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
