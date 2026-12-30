@@ -187,6 +187,57 @@ HABBA=f'''<section class="fx-habba" aria-label="Sankranti and New Year offer"><s
 <script>(function(){{var e=new Date("2027-01-15T23:59:59+05:30").getTime(),b=document.querySelectorAll("#fx-cd2 span");function t(){{var s=Math.max(0,e-Date.now())/1000;b[0].textContent=Math.floor(s/86400);b[1].textContent=Math.floor(s%86400/3600);b[2].textContent=Math.floor(s%3600/60)}}if(b.length){{t();setInterval(t,30000)}}}})();</script>
 </section>'''
 
+# ---------- greenery: money-plant vines + Sankranti meaning ----------
+import math as _m, random as _r
+def _vine(h,seed,flip=False):
+    _r.seed(seed);pts=[];x=40;out=[]
+    leaves=''
+    for i,y in enumerate(range(0,h,26)):
+        x=40+14*_m.sin(y/45+seed);pts.append((x,y))
+        if y>10:
+            s=1 if i%2 else -1;lx=x+s*16;ang=s*(35+_r.randint(-10,10))
+            sc=0.8+_r.random()*0.5;c=_r.choice(['#3f7d20','#4d8f2a','#5ea33a','#6fb04a'])
+            leaves+=(f'<g transform="translate({lx:.1f},{y+6}) rotate({ang}) scale({sc:.2f})">'
+                     f'<path d="M0 -14 C-12 -22 -20 -4 0 12 C20 -4 12 -22 0 -14Z" fill="{c}"/><path d="M0 -12 L0 10" stroke="#2f5d17" stroke-width="1"/></g>')
+    d='M'+' L'.join(f'{x:.1f} {y}' for x,y in pts)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 {h}" width="80" height="{h}"><path d="{d}" stroke="#4a6b23" stroke-width="2.4" fill="none"/>{leaves}</svg>')
+_V1=_svg(_vine(320,1));_V2=_svg(_vine(220,2));_V3=_svg(_vine(150,3))
+_pot=_svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 150"><path d="M30 100 h60 l-8 46 h-44z" fill="#b45309"/><rect x="26" y="94" width="68" height="10" rx="3" fill="#92400e"/>'
+ '<path d="M40 112 h40" stroke="#fde68a" stroke-width="3"/><path d="M44 124 h32" stroke="#fde68a" stroke-width="2"/>'
+ +''.join(f'<g transform="translate({60+30*_m.cos(a)},{70-34*abs(_m.sin(a))}) rotate({_m.degrees(a)-90})"><path d="M0 -12 C-11 -20 -18 -4 0 11 C18 -4 11 -20 0 -12Z" fill="{c}"/></g>' for a,c in zip([0.3,0.7,1.1,1.5,1.9,2.3,2.8,1.3,1.7],['#3f7d20','#5ea33a','#4d8f2a','#6fb04a','#3f7d20','#5ea33a','#4d8f2a','#6fb04a','#3f7d20']))+
+ '<path d="M60 96 C58 80 50 70 40 62 M60 96 C64 78 72 68 84 60 M60 96 L60 50" stroke="#2f5d17" stroke-width="2" fill="none"/></svg>')
+FEST3=f'''<style>
+.fx-vines,.fx-meaning,.fx-pot{{display:none}}
+html.fx .fx-vines{{display:block;position:absolute;top:0;left:0;right:0;height:0;z-index:1;pointer-events:none}}
+html.fx .fx-vines i{{position:absolute;top:0;width:80px;background-repeat:no-repeat;background-size:contain;transform-origin:50% 0;animation:fxvine 7s ease-in-out infinite}}
+html.fx .fx-vines i:nth-child(1){{left:2%;height:320px;background-image:url("{_V1}")}}
+html.fx .fx-vines i:nth-child(2){{left:8%;height:220px;background-image:url("{_V2}");animation-delay:-2s}}
+html.fx .fx-vines i:nth-child(3){{display:none;left:42%;height:150px;background-image:url("{_V3}");animation-delay:-4s}}
+html.fx .fx-vines i:nth-child(4){{display:none;right:30%;height:220px;background-image:url("{_V2}");animation-delay:-1s}}
+html.fx .fx-vines i:nth-child(5){{right:1%;height:300px;background-image:url("{_V1}");animation-delay:-3s}}
+@keyframes fxvine{{0%,100%{{transform:rotate(-2deg)}}50%{{transform:rotate(2.5deg)}}}}
+@media(max-width:900px){{html.fx .fx-vines i:nth-child(2),html.fx .fx-vines i:nth-child(3),html.fx .fx-vines i:nth-child(4){{display:none}} html.fx .fx-vines i{{width:42px}} html.fx .fx-vines i:nth-child(1){{left:-8px;height:170px}} html.fx .fx-vines i:nth-child(5){{right:-8px;height:150px}}}}
+@media(prefers-reduced-motion:reduce){{html.fx .fx-vines i{{animation:none}}}}
+html.fx .hl-hero::before{{background:radial-gradient(circle at 78% 8%,rgba(255,196,90,.38),transparent 32%),linear-gradient(90deg,rgba(32,18,10,.78),rgba(32,18,10,.35) 60%,rgba(32,18,10,.12))}}
+html.fx .fx-pot{{display:block;position:absolute;bottom:18px;z-index:3;width:92px;height:116px;background:url("{_pot}") no-repeat bottom/contain;pointer-events:none}}
+html.fx .fx-pot.l{{left:62px}} html.fx .fx-pot.r{{right:62px}}
+@media(max-width:900px){{html.fx .fx-pot{{display:none}}}}
+html.fx .hl-sec,html.fx .hl-usp,html.fx .band{{position:relative}}
+html.fx .hl-sec::after{{content:"";position:absolute;top:-6px;right:2%;width:62px;height:180px;background:url("{_V2}") no-repeat top/contain;pointer-events:none;opacity:.9}}
+html.fx .hl-alt::after{{left:2%;right:auto}}
+@media(max-width:900px){{html.fx .hl-sec::after{{width:40px;height:120px}}}}
+html.fx .fx-meaning{{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1180px;margin:22px auto 0;position:relative;z-index:2}}
+.fx-meaning>div{{background:#fff;border:1px solid #f1d9a6;border-top:4px solid #3f7d20;border-radius:16px;padding:18px}}
+.fx-meaning b{{display:block;font:800 17px/1.3 "Plus Jakarta Sans",sans-serif;color:#3a1420;margin:6px 0 4px}}
+.fx-meaning .e{{font-size:28px}} .fx-meaning p{{margin:0;color:#5b4636;font-size:14.5px;line-height:1.55}} .fx-meaning .k{{font:600 14px/1.5 "Noto Sans Kannada",sans-serif;color:#9b1d3d;margin-bottom:4px}}
+@media(max-width:860px){{html.fx .fx-meaning{{grid-template-columns:1fr}}}}
+</style>'''
+MEANING='''<div class="fx-meaning">
+<div><span class="e">☀️</span><b>Uttarayana – a new light</b><div class="k">ಸೂರ್ಯನ ಉತ್ತರಾಯಣ ಆರಂಭ</div><p>Sankranti marks the sun moving into Makara and beginning its northward journey – a time for fresh starts. The best time to begin a new home.</p></div>
+<div><span class="e">🌾</span><b>Harvest &amp; gratitude</b><div class="k">ಸುಗ್ಗಿಯ ಹಬ್ಬ</div><p>The harvest festival celebrates the reward of hard work. We put the same care into every home we build – from 3D design to handover.</p></div>
+<div><span class="e">🍬</span><b>Ellu-bella – sweetness &amp; trust</b><div class="k">ಎಳ್ಳು ಬೆಲ್ಲ ತಿಂದು ಒಳ್ಳೆ ಮಾತಾಡಿ</div><p>Sharing ellu-bella means speaking sweetly and honestly. For us that means clear item-wise quotations and a 10-year written warranty.</p></div>
+</div>'''
+
 def header(cur):
     def a(href,label):
         return f'<a href="{href}"{" aria-current=page" if href==cur else ""}>{label}</a>'
@@ -194,6 +245,7 @@ def header(cur):
     return f'''</head>
 <body>
 {FEST2}
+{FEST3}
 {FEST}
 <div class="top"><span>Interior designers in Yelahanka &amp; Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year &amp; Sankranti Offer – Up to 10% OFF →</a><a href="tel:+{WA}">Call {PH}</a></div>
 <header><div class="wrap">
@@ -1276,6 +1328,6 @@ document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-r
 (()=>{{const d=[...document.querySelectorAll('.hl-dots b')],sl=[...document.querySelectorAll('.hl-hero .slides img')];if(!d.length)return;const sync=()=>{{const k=sl.findIndex(i=>i.classList.contains('on'));d.forEach((b,i)=>b.classList.toggle('on',i===k))}};sync();setInterval(sync,400)}})();
 </script>
 """+footer()
-_home3=_home3.replace('<section class="hl-usp">',HABBA+'<section class="hl-usp">',1)
-_home3=_home3.replace('<div class="hl-hero-in">','<span class="fx-cane l" aria-hidden="true"></span><span class="fx-cane r" aria-hidden="true"></span><div class="hl-hero-in">',1)
+_home3=_home3.replace('<section class="hl-usp">',HABBA.replace('</div></div>\n<script>','</div></div>'+MEANING+'\n<script>',1)+'<section class="hl-usp">',1)
+_home3=_home3.replace('<div class="hl-hero-in">','<span class="fx-vines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="fx-pot l" aria-hidden="true"></span><span class="fx-pot r" aria-hidden="true"></span><span class="fx-cane l" aria-hidden="true"></span><span class="fx-cane r" aria-hidden="true"></span><div class="hl-hero-in">',1)
 open(os.path.join(out_dir,'index.html'),'w').write(_home3)
