@@ -72,12 +72,52 @@ def schema():
       "sameAs":["https://www.instagram.com/"+D['instagram']+"/"]+([D['facebook']] if D.get('facebook') else [])+([D['youtube']] if D.get('youtube') else [])}
     return '<script type="application/ld+json">'+json.dumps(s,ensure_ascii=False)+'</script>\n'
 
+# ---------- FESTIVE THEME: New Year + Sankranti (auto-hides after 16 Jan 2027) ----------
+_toran_svg=('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="34" viewBox="0 0 64 34">'
+ '<path d="M0 4 Q32 14 64 4" stroke="#7a9a3a" stroke-width="2" fill="none"/>'
+ '<g><circle cx="10" cy="9" r="5.5" fill="#f59e0b"/><circle cx="10" cy="9" r="2.4" fill="#ea7a0c"/>'
+ '<circle cx="32" cy="12" r="5.5" fill="#fbbf24"/><circle cx="32" cy="12" r="2.4" fill="#f59e0b"/>'
+ '<circle cx="54" cy="9" r="5.5" fill="#f59e0b"/><circle cx="54" cy="9" r="2.4" fill="#ea7a0c"/></g>'
+ '<path d="M21 11 q2 12 0 21 q-5-9 0-21z" fill="#4d7c2a"/><path d="M43 11 q2 12 0 21 q-5-9 0-21z" fill="#5b8f30"/></svg>')
+import urllib.parse as _u
+_toran='data:image/svg+xml,'+_u.quote(_toran_svg)
+_kite=('<svg viewBox="0 0 60 110" aria-hidden="true"><path d="M30 2 L56 38 L30 74 L4 38Z" fill="{c1}"/><path d="M30 2 L30 74 M4 38 L56 38" stroke="#fff" stroke-width="1.6" opacity=".8"/>'
+ '<path d="M30 2 L56 38 L30 38Z" fill="{c2}"/><path d="M30 74 q-8 10 0 18 q8 8 0 16" stroke="#8a5a2b" stroke-width="1.4" fill="none"/>'
+ '<path d="M24 86 l6 3 l-6 3z M36 98 l-6 3 l6 3z" fill="{c2}"/></svg>')
+FEST=f'''<style>
+.fx-toran{{height:30px;background:url("{_toran}") repeat-x left top/64px 34px;position:relative;z-index:61;pointer-events:none}}
+.fx-rib{{background:linear-gradient(90deg,#fff7e6,#fdf2d0 40%,#eef6e4);color:#5a3b17;font:600 13px/1.35 "Plus Jakarta Sans",Inter,sans-serif;text-align:center;padding:7px 12px 8px;border-bottom:1px solid #f2e2b8}}
+.fx-rib b{{color:#b45309}} .fx-rib a{{color:#3f6212;text-decoration:underline;margin-left:6px}} .fx-rib .kn{{font-family:"Noto Sans Kannada",sans-serif}}
+.fx-rib .fx-cd{{display:inline-block;background:#fff;border:1px solid #f1d9a6;border-radius:20px;padding:1px 9px;margin-left:6px;font-variant-numeric:tabular-nums;color:#7c2d12}}
+.fx-kite{{position:absolute;z-index:59;pointer-events:none;width:44px;opacity:.92;animation:fxsway 5s ease-in-out infinite;transform-origin:50% 0}}
+.fx-kite.k1{{top:200px;left:47%}} .fx-kite.k2{{top:300px;left:53%;width:32px;animation-duration:6.5s;animation-delay:-2s}}
+@keyframes fxsway{{0%,100%{{transform:rotate(-8deg) translateY(0)}}50%{{transform:rotate(7deg) translateY(10px)}}}}
+@media(max-width:900px){{.fx-kite.k2{{display:none}}.fx-kite.k1{{width:34px;top:240px;left:auto;right:7%}}.fx-rib{{font-size:12px}}}}
+@media(prefers-reduced-motion:reduce){{.fx-kite{{animation:none}}}}
+#fx-cf{{position:fixed;inset:0;z-index:9999;pointer-events:none}}
+.fx-off .fx-toran,.fx-off .fx-rib,.fx-off .fx-kite{{display:none!important}}
+</style>
+<div class="fx-toran" aria-hidden="true"></div>
+<div class="fx-rib">🪁 <b>Happy New Year 2027</b> · <span class="kn">ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು</span> · Up to 10% OFF till Sankranti (15 Jan)<span class="fx-cd" id="fx-cd"></span><a href="offer.html">See offer →</a></div>
+<span class="fx-kite k1">{_kite.format(c1="#f97316",c2="#facc15")}</span><span class="fx-kite k2">{_kite.format(c1="#16a34a",c2="#ec4899")}</span>
+<script>(function(){{var end=new Date("2027-01-15T23:59:59+05:30").getTime(),now=Date.now();
+if(now>end+86400000){{document.documentElement.classList.add("fx-off");return}}
+var el=document.getElementById("fx-cd");function t(){{var s=Math.max(0,end-Date.now())/1000,d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);if(el)el.textContent=d>0?(d+"d "+h+"h left"):(h+"h "+m+"m left")}}t();setInterval(t,60000);
+var seen=false;try{{seen=sessionStorage.getItem("fxcf")}}catch(e){{}}
+if(seen||matchMedia("(prefers-reduced-motion: reduce)").matches)return;try{{sessionStorage.setItem("fxcf","1")}}catch(e){{}}
+var c=document.createElement("canvas");c.id="fx-cf";document.body.appendChild(c);var x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight,
+cols=["#f59e0b","#f97316","#16a34a","#ec4899","#facc15","#0ea5e9"],P=[];for(var i=0;i<110;i++)P.push({{x:Math.random()*W,y:-20-Math.random()*H*.5,r:4+Math.random()*5,v:2+Math.random()*3,a:Math.random()*6,s:.05+Math.random()*.1,c:cols[i%6]}});
+var t0=performance.now();(function f(n){{var k=(n-t0)/1000;x.clearRect(0,0,W,H);x.globalAlpha=k>2.4?Math.max(0,1-(k-2.4)/0.8):1;
+P.forEach(function(p){{p.y+=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*1.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}});
+if(k<3.2)requestAnimationFrame(f);else c.remove()}})(t0)}})();</script>'''
+
 def header(cur):
     def a(href,label):
         return f'<a href="{href}"{" aria-current=page" if href==cur else ""}>{label}</a>'
     rooms = ''.join(f'<li>{a(r["slug"]+".html",r["nav"])}</li>' for r in ROOMS)
     return f'''</head>
 <body>
+{FEST}
 <div class="top"><span>Interior designers in Yelahanka &amp; Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year &amp; Sankranti Offer – Up to 10% OFF →</a><a href="tel:+{WA}">Call {PH}</a></div>
 <header><div class="wrap">
 <a class="brand" href="index.html" aria-label="Home Scape Interiors – home"><img class="b" src="img/logo.png" alt="Home Scape Interiors" width="182" height="50"><img class="w" src="img/logo-white.png" alt="Home Scape Interiors" width="182" height="50"></a>
