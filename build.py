@@ -65,7 +65,7 @@ def schema():
       "alternateName":["Homescape Interiors","Homescape Interior Bangalore","ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್"],
       "url":SITE,"logo":SITE+"img/logo.png","image":SITE+"img/og.jpg","telephone":"+91-"+WA[2:],
       "address":{"@type":"PostalAddress","streetAddress":"4th Cross Main, Kogilu Main Road, Near Sangita Mobiles, Kogilu","addressLocality":"Yelahanka, Bengaluru","addressRegion":"Karnataka","postalCode":"560064","addressCountry":"IN"},
-      "areaServed":[{"@type":"Place","name":n} for n in ["Yelahanka","Yelahanka New Town","Kogilu","Jakkur","Hebbal","Thanisandra","Vidyaranyapura","Bagalur","Sahakara Nagar","Devanahalli","North Bangalore"]]+[{"@type":"City","name":"Bengaluru"}],
+      "areaServed":[{"@type":"Place","name":n} for n in ["Yelahanka","Yelahanka New Town","Kogilu","Jakkur","Hebbal","Thanisandra","Vidyaranyapura","Bagalur","Sahakara Nagar","Devanahalli","North Bangalore","Kalyan Nagar","Whitefield","Vijayanagar","Attiguppe","Jayanagar","Electronic City","South Bangalore","East Bangalore","West Bangalore"]]+[{"@type":"City","name":"Bengaluru"}],
       "aggregateRating":{"@type":"AggregateRating","ratingValue":str(D["google_rating"]),"reviewCount":str(D["google_count"]),"bestRating":"5"},
       "geo":{"@type":"GeoCoordinates","latitude":13.1042022,"longitude":77.6162741},
       "hasMap":"https://www.google.com/maps?cid=1378356161994664532",
@@ -147,7 +147,6 @@ html.fx section h2{{position:relative}}
 html.fx .hl-sec h2::after,html.fx .band h2::after,html.fx .hl-usp h2::after{{content:"";display:block;width:120px;height:22px;margin:10px 0 0;background:url("{_kolam}") repeat-x 0 50%/40px 14px}}
 html.fx .hl-sec h2::before{{content:"";display:inline-block;width:26px;height:26px;margin-right:10px;vertical-align:-4px;background:url("{_flowerU}") no-repeat center/contain}}
 html.fx .hl-card,html.fx .hl-room,html.fx .pcard,html.fx .case{{border-top:3px solid #f59e0b!important}}
-html.fx .hl-stats{{background:linear-gradient(90deg,#fff4d6,#fde7c7,#eaf4dc)!important}}
 html.fx .hl-ocard{{background:linear-gradient(160deg,rgba(155,29,61,.92),rgba(110,16,41,.9))!important;border-color:#f2b84b!important}}
 html.fx footer{{position:relative;background:#3a1420}}
 html.fx footer::before{{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url("{_kolam}") repeat-x 0 0/48px 14px}}
@@ -272,8 +271,8 @@ html.fx .fx-diyas{{display:flex;gap:18px;position:absolute;left:max(5vw,16px);bo
 html.fx .fx-kolam{{display:block;position:absolute;left:50%;bottom:-120px;width:300px;height:300px;margin-left:-150px;z-index:2;background:url("{_KOLAM}") no-repeat center/contain;opacity:.9;pointer-events:none;animation:fxspin 90s linear infinite}}
 @media(max-width:900px){{html.fx .fx-kolam{{width:200px;height:200px;margin-left:-100px;bottom:-90px}} html.fx .fx-diyas{{display:none}}}}
 @media(prefers-reduced-motion:reduce){{.fx-diyas i,html.fx .fx-kolam{{animation:none}}}}
-html.fx .hl-stats{{background:linear-gradient(90deg,#6e1029,#9b1d3d 50%,#3f5f1f)!important;color:#fff!important}}
-html.fx .hl-stats b{{color:#fcd34d}}
+html.fx body .hl-stats{{background:linear-gradient(90deg,#6e1029,#9b1d3d 50%,#3f5f1f)!important;color:#fff!important}} html.fx body .hl-stats span{{color:#fff!important}}
+html.fx body .hl-stats b{{color:#fcd34d!important}}
 </style>'''
 LOCK='<div class="fx-lock"><div class="s">Sankranti Sambhrama</div><span class="kn">ಸಂಕ್ರಾಂತಿ ಸಂಭ್ರಮ · ಹೊಸ ವರ್ಷ 2027</span><span class="rb">1 – 15 JAN 2027 · UP TO 10% OFF</span></div>'
 
@@ -1234,7 +1233,7 @@ _I={'home':'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-
 _np3=len(_hp)
 _rv=[v for v in D['videos'] if v.get('review')]
 _vrev=('<section class="hl-sec hl-alt"><div class="wrap"><div class="hl-h"><div><h2>Hear it from our clients</h2><p>Real homeowners, real homes – in their own words.</p></div><a class="btn" href="videos.html">All videos</a></div><div class="vids">'+''.join(vid(v) for v in _rv[:3])+'</div></div></section>') if _rv else ''
-_home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors – Up to 10% OFF','Home Scape Interiors – interior designers in Yelahanka, Bangalore (studio on Kogilu Main Road). End-to-end home interiors. New Year & Sankranti offer: up to 10% off, free site visit and free 3D design. Modular kitchens, wardrobes and full home interiors.','index.html')+schema()+ \
+_home3=head('Interior Designers in Bangalore | Home Interiors & Modular Kitchens | Home Scape Interiors','Home Scape Interiors – interior designers serving all of Bangalore (North, South, East & West) from our Yelahanka studio. End-to-end home interiors. New Year & Sankranti offer: up to 10% off, free site visit and free 3D design. Modular kitchens, wardrobes and full home interiors.','index.html')+schema()+ \
 '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in home_faq]})+'</script>\n'+header('index.html')+f"""
 <section class="hl-hero"><div class="slides">{_hero}</div>
 <div class="hl-hero-in">
