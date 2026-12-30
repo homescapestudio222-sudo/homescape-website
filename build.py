@@ -111,12 +111,89 @@ var t0=performance.now();(function f(n){{var k=(n-t0)/1000;x.clearRect(0,0,W,H);
 P.forEach(function(p){{p.y+=p.v;p.a+=p.s;p.x+=Math.sin(p.a)*1.2;x.fillStyle=p.c;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()}});
 if(k<3.2)requestAnimationFrame(f);else c.remove()}})(t0)}})();</script>'''
 
+# ---------- FULL SANKRANTI + NEW YEAR THEME (scoped to html.fx; auto-off after 16 Jan 2027) ----------
+def _svg(s): return 'data:image/svg+xml,'+_u.quote(s)
+_dots=_svg('<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44"><g fill="#e9b949" opacity=".28"><circle cx="2" cy="2" r="1.6"/><circle cx="24" cy="24" r="1.6"/></g><path d="M24 14 q4 10 0 20 q-4-10 0-20z M14 24 q10 4 20 0 q-10-4-20 0z" fill="none" stroke="#e7a83b" stroke-width=".7" opacity=".22"/></svg>')
+_kolam=_svg('<svg xmlns="http://www.w3.org/2000/svg" width="48" height="16"><path d="M0 8 Q6 0 12 8 T24 8 T36 8 T48 8" fill="none" stroke="#c2410c" stroke-width="1.6"/><path d="M0 8 Q6 16 12 8 T24 8 T36 8 T48 8" fill="none" stroke="#f59e0b" stroke-width="1.6"/><circle cx="12" cy="8" r="1.8" fill="#9f1239"/><circle cx="36" cy="8" r="1.8" fill="#16a34a"/></svg>')
+_flower=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g>'+''.join(f'<ellipse rx="9" ry="24" cy="-22" fill="{c}" transform="rotate({a})"/>' for a,c in zip(range(0,360,45),['#f59e0b','#dc2626','#f59e0b','#16a34a','#f59e0b','#dc2626','#f59e0b','#16a34a']))+
+ '</g><circle r="15" fill="#fde68a"/><circle r="8" fill="#9f1239"/>'+''.join(f'<circle cx="{round(40*__import__("math").cos(a/57.3),1)}" cy="{round(40*__import__("math").sin(a/57.3),1)}" r="3" fill="#7c2d12"/>' for a in range(0,360,30))+'</svg>')
+_flowerU=_svg(_flower)
+_cane=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 400" preserveAspectRatio="xMidYMax meet"><g>'
+ +''.join(f'<rect x="24" y="{y}" width="12" height="46" rx="4" fill="#6b2d5c"/><rect x="24" y="{y+44}" width="12" height="4" fill="#3b1530"/>' for y in range(60,400,48))+
+ '<path d="M30 70 C10 40 0 20 2 0 C14 20 22 40 30 70z" fill="#3f7d20"/><path d="M30 70 C50 40 58 18 56 2 C44 22 36 42 30 70z" fill="#5a9e2f"/><path d="M30 64 C26 30 30 10 34 0 C36 22 34 44 30 64z" fill="#4d8b27"/></g></svg>')
+_caneU=_svg(_cane)
+_plate=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 170">'
+ '<ellipse cx="130" cy="140" rx="118" ry="24" fill="#b45309"/><ellipse cx="130" cy="134" rx="112" ry="20" fill="#d97706"/>'
+ '<ellipse cx="130" cy="130" rx="100" ry="15" fill="#3f7d20"/>'
+ '<path d="M58 128 q72 -70 144 0z" fill="#f5deb3"/>'
+ +''.join(f'<ellipse cx="{70+ (i*37)%130}" cy="{100+(i*13)%26}" rx="2.2" ry="1.2" fill="#fff"/>' for i in range(40))
+ +'<rect x="96" y="86" width="22" height="18" rx="3" fill="#a16207"/><rect x="128" y="80" width="26" height="20" rx="3" fill="#92400e"/><rect x="150" y="96" width="18" height="14" rx="3" fill="#a16207"/>'
+ '<path d="M80 104 l12 -16 l12 16z" fill="#fff7ed" stroke="#e5c9a8"/><path d="M168 106 l9 -14 l9 14z" fill="#fff7ed" stroke="#e5c9a8"/>'
+ '<g transform="rotate(-24 40 60)"><rect x="34" y="10" width="9" height="110" rx="3" fill="#6b2d5c"/></g><g transform="rotate(20 222 60)"><rect x="216" y="10" width="9" height="110" rx="3" fill="#6b2d5c"/></g>'
+ '</svg>')
+FEST2=f'''<script>(function(){{if(Date.now()<new Date("2027-01-17T00:00:00+05:30").getTime())document.documentElement.classList.add("fx")}})()</script>
+<style>
+html.fx{{--acc:#9b1d3d;--acc-d:#6e1029}}
+html.fx body{{background-color:#fffaf0;background-image:url("{_dots}")}}
+html.fx header{{border-bottom:0;box-shadow:0 1px 0 #f3e3bf}}
+html.fx header::after{{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:url("{_kolam}") repeat-x 0 0/48px 8px;pointer-events:none}}
+html.fx .hl-hero h1 span{{color:#fbbf24}}
+html.fx .hl-hero::after{{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;z-index:3;background:url("{_kolam}") repeat-x 0 0/66px 22px;pointer-events:none}}
+html.fx .hl-hero .fx-cane{{position:absolute;bottom:0;z-index:2;width:70px;height:62%;background:url("{_caneU}") no-repeat bottom/contain;pointer-events:none;opacity:.95}}
+html.fx .hl-hero .fx-cane.l{{left:6px}} html.fx .hl-hero .fx-cane.r{{right:6px;transform:scaleX(-1)}}
+@media(max-width:900px){{html.fx .hl-hero .fx-cane{{width:40px;height:40%}}}}
+html.fx .hl-badge{{background:linear-gradient(90deg,#9b1d3d,#c2410c)!important;color:#fff!important;border:0}}
+html.fx section h2{{position:relative}}
+html.fx .hl-sec h2::after,html.fx .band h2::after,html.fx .hl-usp h2::after{{content:"";display:block;width:120px;height:22px;margin:10px 0 0;background:url("{_kolam}") repeat-x 0 50%/40px 14px}}
+html.fx .hl-sec h2::before{{content:"";display:inline-block;width:26px;height:26px;margin-right:10px;vertical-align:-4px;background:url("{_flowerU}") no-repeat center/contain}}
+html.fx .hl-card,html.fx .hl-room,html.fx .pcard,html.fx .case{{border-top:3px solid #f59e0b!important}}
+html.fx .hl-stats{{background:linear-gradient(90deg,#fff4d6,#fde7c7,#eaf4dc)!important}}
+html.fx .hl-ocard{{background:linear-gradient(160deg,rgba(155,29,61,.92),rgba(110,16,41,.9))!important;border-color:#f2b84b!important}}
+html.fx footer{{position:relative;background:#3a1420}}
+html.fx footer::before{{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:url("{_kolam}") repeat-x 0 0/48px 14px}}
+.fx-foot{{display:none}} html.fx .fx-foot{{display:block;text-align:center;color:#fde68a;font:600 14px/1.5 "Plus Jakarta Sans",sans-serif;padding:10px 0 0}}
+html.fx .fx-foot .kn{{font-family:"Noto Sans Kannada",sans-serif}}
+.fx-habba{{display:none}}
+html.fx .fx-habba{{display:block;padding:56px max(5vw,16px);background:radial-gradient(circle at 15% 20%,#fff3c4,transparent 40%),radial-gradient(circle at 85% 80%,#ffe1c7,transparent 40%),#fffaf0;position:relative;overflow:hidden}}
+.fx-habba .in{{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;z-index:2;border:2px dashed #f2b84b;border-radius:22px;padding:34px;background:rgba(255,255,255,.72)}}
+.fx-habba .rangoli{{position:absolute;width:260px;height:260px;opacity:.16;background:url("{_flowerU}") no-repeat center/contain;animation:fxspin 60s linear infinite}}
+.fx-habba .rangoli.a{{top:-60px;left:-60px}} .fx-habba .rangoli.b{{bottom:-70px;right:-50px;width:300px;height:300px}}
+@keyframes fxspin{{to{{transform:rotate(360deg)}}}}
+.fx-habba .kick{{display:inline-block;background:#9b1d3d;color:#fff;font:700 12px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:30px}}
+.fx-habba h2{{font:800 clamp(30px,4.4vw,52px)/1.05 "Plus Jakarta Sans",sans-serif;color:#3a1420;margin:14px 0 6px}}
+.fx-habba h2 em{{font-style:normal;color:#c2410c}}
+.fx-habba .say{{font:700 clamp(20px,2.6vw,28px)/1.35 "Noto Sans Kannada",sans-serif;color:#9b1d3d;margin:6px 0 14px}}
+.fx-habba p{{color:#5b4636;font-size:16px;line-height:1.6;margin:0 0 16px}}
+.fx-habba .big{{display:flex;align-items:baseline;gap:10px;margin:6px 0 18px}} .fx-habba .big b{{font:800 64px/1 "Plus Jakarta Sans",sans-serif;color:#c2410c}} .fx-habba .big span{{font-weight:700;color:#3a1420}}
+.fx-habba .cd{{display:flex;gap:10px;margin:0 0 20px}} .fx-habba .cd div{{background:#3a1420;color:#fde68a;border-radius:12px;padding:10px 12px;min-width:66px;text-align:center;font:800 24px/1 "Plus Jakarta Sans",sans-serif}} .fx-habba .cd small{{display:block;font:600 11px/1.6 sans-serif;color:#f5d0a9;text-transform:uppercase;letter-spacing:.08em}}
+.fx-habba .acts{{display:flex;flex-wrap:wrap;gap:12px}} .fx-habba .acts a{{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:30px;font-weight:700;text-decoration:none}}
+.fx-habba .acts .a1{{background:#9b1d3d;color:#fff}} .fx-habba .acts .a2{{border:2px solid #9b1d3d;color:#9b1d3d}}
+.fx-habba .art{{position:relative;text-align:center}} .fx-habba .art img{{width:100%;max-width:420px;height:auto}}
+.fx-habba .tc{{font-size:12px;color:#8a7360;margin-top:14px}}
+@media(max-width:860px){{.fx-habba .in{{grid-template-columns:1fr;padding:22px}}.fx-habba .art{{order:-1}}.fx-habba .art img{{max-width:280px}}.fx-habba .big b{{font-size:48px}}}}
+</style>'''
+_plateU=_svg(_plate)
+HABBA=f'''<section class="fx-habba" aria-label="Sankranti and New Year offer"><span class="rangoli a"></span><span class="rangoli b"></span>
+<div class="in"><div>
+<span class="kick">Sankranti &amp; New Year 2027</span>
+<h2>ಸಂಕ್ರಾಂತಿ <em>ಹಬ್ಬದ</em> ಶುಭಾಶಯಗಳು</h2>
+<div class="say">ಎಳ್ಳು ಬೆಲ್ಲ ತಿಂದು ಒಳ್ಳೆ ಮಾತಾಡಿ 🪁</div>
+<p>Start the new year in a home that feels new. Book your interiors this festive season with Home Scape Interiors – free site visit, free 3D design after quotation approval, and a 10-year written warranty.</p>
+<div class="big"><b>10%</b><span>OFF on your overall interior project*</span></div>
+<div class="cd" id="fx-cd2"><div><span>–</span><small>Days</small></div><div><span>–</span><small>Hours</small></div><div><span>–</span><small>Mins</small></div></div>
+<div class="acts"><a class="a1" href="#book">Book free site visit</a><a class="a2" href="quote.html">Get instant quotation</a></div>
+<div class="tc">*Offer valid till Sankranti, 15 Jan 2027. Discount of up to 10% depends on final project scope and value, confirmed in your quotation.</div>
+</div><div class="art"><img src="{_plateU}" alt="Ellu bella plate with sugarcane – Sankranti" width="420" height="275"></div></div>
+<script>(function(){{var e=new Date("2027-01-15T23:59:59+05:30").getTime(),b=document.querySelectorAll("#fx-cd2 span");function t(){{var s=Math.max(0,e-Date.now())/1000;b[0].textContent=Math.floor(s/86400);b[1].textContent=Math.floor(s%86400/3600);b[2].textContent=Math.floor(s%3600/60)}}if(b.length){{t();setInterval(t,30000)}}}})();</script>
+</section>'''
+
 def header(cur):
     def a(href,label):
         return f'<a href="{href}"{" aria-current=page" if href==cur else ""}>{label}</a>'
     rooms = ''.join(f'<li>{a(r["slug"]+".html",r["nav"])}</li>' for r in ROOMS)
     return f'''</head>
 <body>
+{FEST2}
 {FEST}
 <div class="top"><span>Interior designers in Yelahanka &amp; Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year &amp; Sankranti Offer – Up to 10% OFF →</a><a href="tel:+{WA}">Call {PH}</a></div>
 <header><div class="wrap">
@@ -162,7 +239,7 @@ def contact():
 
 def footer():
     rooms=''.join(f'<li><a href="{r["slug"]}.html">{r["nav"]}</a></li>' for r in ROOMS)
-    return f'''<footer><div class="wrap">
+    return f'''<footer><div class="fx-foot">🪁 <span class="kn">ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು</span> &amp; Happy New Year 2027 – from the Home Scape family 🌾</div><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
 <div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li><li><a href="guides.html">Home interior guides</a></li><li><a href="case-studies.html">Project budgets &amp; scope</a></li></ul></div>
@@ -1199,4 +1276,6 @@ document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-r
 (()=>{{const d=[...document.querySelectorAll('.hl-dots b')],sl=[...document.querySelectorAll('.hl-hero .slides img')];if(!d.length)return;const sync=()=>{{const k=sl.findIndex(i=>i.classList.contains('on'));d.forEach((b,i)=>b.classList.toggle('on',i===k))}};sync();setInterval(sync,400)}})();
 </script>
 """+footer()
+_home3=_home3.replace('<section class="hl-usp">',HABBA+'<section class="hl-usp">',1)
+_home3=_home3.replace('<div class="hl-hero-in">','<span class="fx-cane l" aria-hidden="true"></span><span class="fx-cane r" aria-hidden="true"></span><div class="hl-hero-in">',1)
 open(os.path.join(out_dir,'index.html'),'w').write(_home3)
