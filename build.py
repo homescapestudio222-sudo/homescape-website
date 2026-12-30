@@ -238,6 +238,45 @@ MEANING='''<div class="fx-meaning">
 <div><span class="e">🍬</span><b>Ellu-bella – sweetness &amp; trust</b><div class="k">ಎಳ್ಳು ಬೆಲ್ಲ ತಿಂದು ಒಳ್ಳೆ ಮಾತಾಡಿ</div><p>Sharing ellu-bella means speaking sweetly and honestly. For us that means clear item-wise quotations and a 10-year written warranty.</p></div>
 </div>'''
 
+# ---------- hero lockup + diyas + rangoli (Sankranti Sambhrama) ----------
+def _diya():
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70"><defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs>'
+     '<circle cx="40" cy="22" r="22" fill="url(#g)"/><path d="M40 8 C46 18 46 26 40 30 C34 26 34 18 40 8Z" fill="#ffb300"/><path d="M40 16 C43 22 43 26 40 28 C37 26 37 22 40 16Z" fill="#fff3c4"/>'
+     '<path d="M8 36 Q40 72 72 36 Q60 44 40 44 Q20 44 8 36Z" fill="#b45309"/><path d="M8 36 Q40 48 72 36" stroke="#7c2d12" stroke-width="2" fill="none"/>'
+     '<circle cx="24" cy="48" r="2" fill="#fde68a"/><circle cx="40" cy="52" r="2" fill="#fde68a"/><circle cx="56" cy="48" r="2" fill="#fde68a"/></svg>')
+def _kolamC():
+    g=''
+    for i,(r,c) in enumerate([(92,'#fde68a'),(70,'#f59e0b'),(50,'#dc2626'),(30,'#16a34a')]):
+        n=8+4*i
+        for k in range(n):
+            a=2*_m.pi*k/n;x=100+r*_m.cos(a);y=100+r*_m.sin(a)
+            g+=f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{6+i}" ry="{11+i}" fill="{c}" transform="rotate({_m.degrees(a)+90:.0f} {x:.1f} {y:.1f})" opacity=".95"/>'
+    g+='<circle cx="100" cy="100" r="16" fill="#9b1d3d"/><circle cx="100" cy="100" r="7" fill="#fde68a"/>'
+    g+=''.join(f'<circle cx="{100+104*_m.cos(2*_m.pi*k/24):.1f}" cy="{100+104*_m.sin(2*_m.pi*k/24):.1f}" r="2.6" fill="#fff"/>' for k in range(24))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 220">{g}</svg>'
+_DIYA=_svg(_diya());_KOLAM=_svg(_kolamC())
+FEST4=f'''<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+.fx-lock,.fx-diyas,.fx-kolam{{display:none}}
+html.fx .hl-hero .hl-badge{{display:none}}
+html.fx .fx-lock{{display:block;margin:0 0 14px}}
+.fx-lock .s{{font:400 clamp(44px,5.6vw,76px)/.95 "Great Vibes",cursive;color:#fcd34d;text-shadow:0 2px 12px rgba(0,0,0,.45)}}
+.fx-lock .kn{{display:block;font:700 clamp(16px,1.8vw,20px)/1.3 "Noto Sans Kannada",sans-serif;color:#fff;letter-spacing:.02em;margin:2px 0 10px}}
+.fx-lock .rb{{position:relative;display:inline-block;background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#3a1420;font:800 13px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.1em;padding:9px 18px;margin-left:12px}}
+.fx-lock .rb::before,.fx-lock .rb::after{{content:"";position:absolute;top:0;border:15px solid #d97706;border-width:15px 10px}}
+.fx-lock .rb::before{{left:-14px;border-left-color:transparent}} .fx-lock .rb::after{{right:-14px;border-right-color:transparent}}
+html.fx .fx-diyas{{display:flex;gap:18px;position:absolute;left:max(5vw,16px);bottom:26px;z-index:3;pointer-events:none}}
+.fx-diyas i{{width:54px;height:48px;background:url("{_DIYA}") no-repeat center/contain;animation:fxflick 1.6s ease-in-out infinite}}
+.fx-diyas i:nth-child(2){{animation-delay:-.5s}} .fx-diyas i:nth-child(3){{animation-delay:-1s}}
+@keyframes fxflick{{0%,100%{{filter:brightness(1)}}50%{{filter:brightness(1.25)}}}}
+html.fx .fx-kolam{{display:block;position:absolute;left:50%;bottom:-120px;width:300px;height:300px;margin-left:-150px;z-index:2;background:url("{_KOLAM}") no-repeat center/contain;opacity:.9;pointer-events:none;animation:fxspin 90s linear infinite}}
+@media(max-width:900px){{html.fx .fx-kolam{{width:200px;height:200px;margin-left:-100px;bottom:-90px}} html.fx .fx-diyas{{display:none}}}}
+@media(prefers-reduced-motion:reduce){{.fx-diyas i,html.fx .fx-kolam{{animation:none}}}}
+html.fx .hl-stats{{background:linear-gradient(90deg,#6e1029,#9b1d3d 50%,#3f5f1f)!important;color:#fff!important}}
+html.fx .hl-stats b{{color:#fcd34d}}
+</style>'''
+LOCK='<div class="fx-lock"><div class="s">Sankranti Sambhrama</div><span class="kn">ಸಂಕ್ರಾಂತಿ ಸಂಭ್ರಮ · ಹೊಸ ವರ್ಷ 2027</span><span class="rb">1 – 15 JAN 2027 · UP TO 10% OFF</span></div>'
+
 def header(cur):
     def a(href,label):
         return f'<a href="{href}"{" aria-current=page" if href==cur else ""}>{label}</a>'
@@ -246,6 +285,7 @@ def header(cur):
 <body>
 {FEST2}
 {FEST3}
+{FEST4}
 {FEST}
 <div class="top"><span>Interior designers in Yelahanka &amp; Bangalore · <span class="kn">ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್</span></span><a class="top-offer" href="offer.html">✦ New Year &amp; Sankranti Offer – Up to 10% OFF →</a><a href="tel:+{WA}">Call {PH}</a></div>
 <header><div class="wrap">
@@ -1316,10 +1356,10 @@ _home3=head('Interior Designers in Yelahanka, Bangalore | Home Scape Interiors �
 </div></section>
 
 <section class="hl-sec hl-alt hl-local"><div class="wrap">
-<div class="hl-h"><div><span class="hl-kick">Near you</span><h2>Interior designers in Yelahanka, Bangalore</h2></div></div>
-<div class="hl-localtxt"><p>Home Scape Interiors is an interior design studio based in <strong>Yelahanka</strong> – our office is on 4th Cross Main, <strong>Kogilu Main Road</strong>, near Sangita Mobiles. Because we are local, our designers reach homes in Yelahanka New Town, Yelahanka Old Town, Kogilu, Jakkur, Hebbal, Thanisandra, Vidyaranyapura and Bagalur quickly for free site visits, measurements and regular supervision.</p>
-<p>We do complete home interiors for apartments, independent houses and villas – modular kitchens, wardrobes, TV units, pooja units, false ceilings and bathroom works – with an item-wise quotation and a free 3D design before work starts. Get an item-wise quotation for your home in 2 minutes on our website. You are welcome to visit our Yelahanka studio to see laminates, hardware and finishes.</p>
-<p class="kn">ಯಲಹಂಕದಲ್ಲಿ ಇಂಟೀರಿಯರ್ ಡಿಸೈನರ್ ಹುಡುಕ್ತಿದ್ದೀರಾ? ನಮ್ಮ ಸ್ಟುಡಿಯೋ ಕೋಗಿಲು ಮೇನ್ ರೋಡ್‌ನಲ್ಲೇ ಇದೆ – ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್, ಫ್ರೀ 3D ಡಿಸೈನ್.</p></div>
+<div class="hl-h"><div><span class="hl-kick">All over Bangalore</span><h2>Interior designers in Bangalore</h2></div></div>
+<div class="hl-localtxt"><p>Home Scape Interiors does home interiors <strong>all over Bangalore</strong> – North, South, East and West. Our designers come for free site visits, measurements and regular supervision in areas like Yelahanka, Hebbal, Vidyaranyapura, Kalyan Nagar, Whitefield, Vijayanagar, Attiguppe, Jayanagar and Electronic City. Our studio is on 4th Cross Main, <strong>Kogilu Main Road</strong>, Yelahanka, near Sangita Mobiles.</p>
+<p>We do complete home interiors for apartments, independent houses and villas – modular kitchens, wardrobes, TV units, pooja units, false ceilings and bathroom works – with an item-wise quotation and a free 3D design before work starts. Get an item-wise quotation for your home in 2 minutes on our website. You are welcome to visit our studio to see laminates, hardware and finishes.</p>
+<p class="kn">ಬೆಂಗಳೂರಿನಲ್ಲಿ ಇಂಟೀರಿಯರ್ ಡಿಸೈನರ್ ಹುಡುಕ್ತಿದ್ದೀರಾ? ಬೆಂಗಳೂರಿನ ಯಾವ ಮೂಲೆಯಲ್ಲಿದ್ರೂ ನಾವು ಬರ್ತೀವಿ – ಫ್ರೀ ಸೈಟ್ ವಿಸಿಟ್, ಫ್ರೀ 3D ಡಿಸೈನ್.</p></div>
 <div class="hl-chips">{''.join(f'<a href="interior-designers-{k}.html">Interior designers in {n}</a>' for k,n,*_ in LOCAL)}<a href="interior-designers-north-bangalore.html">North Bangalore</a><a href="https://www.google.com/maps?cid=1378356161994664532" rel="noopener">Get directions to our Yelahanka studio →</a></div>
 </div></section>
 <section class="hl-sec"><div class="wrap hl-faq"><h2>Frequently asked questions</h2>{faq(home_faq)}</div></section>
@@ -1329,5 +1369,6 @@ document.querySelectorAll('.hl-sec').forEach(s=>{{const r=s.querySelector('.hl-r
 </script>
 """+footer()
 _home3=_home3.replace('<section class="hl-usp">',HABBA.replace('</div></div>\n<script>','</div></div>'+MEANING+'\n<script>',1)+'<section class="hl-usp">',1)
-_home3=_home3.replace('<div class="hl-hero-in">','<span class="fx-vines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="fx-pot l" aria-hidden="true"></span><span class="fx-pot r" aria-hidden="true"></span><span class="fx-cane l" aria-hidden="true"></span><span class="fx-cane r" aria-hidden="true"></span><div class="hl-hero-in">',1)
+_home3=_home3.replace('<div class="hl-hcopy">','<div class="hl-hcopy">'+LOCK,1)
+_home3=_home3.replace('<div class="hl-hero-in">','<span class="fx-kolam" aria-hidden="true"></span><span class="fx-diyas" aria-hidden="true"><i></i><i></i><i></i></span><span class="fx-vines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="fx-pot l" aria-hidden="true"></span><span class="fx-pot r" aria-hidden="true"></span><span class="fx-cane l" aria-hidden="true"></span><span class="fx-cane r" aria-hidden="true"></span><div class="hl-hero-in">',1)
 open(os.path.join(out_dir,'index.html'),'w').write(_home3)
