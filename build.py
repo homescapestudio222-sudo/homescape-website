@@ -333,7 +333,7 @@ def footer():
     return f'''<footer><div class="fx-foot">🪁 <span class="kn">ಸಂಕ್ರಾಂತಿ ಹಬ್ಬದ ಶುಭಾಶಯಗಳು</span> &amp; Happy New Year 2027 – from the Home Scape family 🌾</div><div class="wrap">
 <div><img src="img/logo-white.png" alt="Home Scape Interiors" width="190" height="52"><p>Home interiors for apartments, independent houses and villas across Bangalore. Free site visit and free 3D design.</p><p class="kn">ಹೋಮ್ ಸ್ಕೇಪ್ ಇಂಟೀರಿಯರ್ಸ್</p><a href="services.html#epic"><img class="foot-epic" src="img/epic-logo.png" alt="EPIC Architect Design Studio" width="120" height="92" loading="lazy"></a></div>
 <div><h4>Rooms</h4><ul>{rooms}</ul></div>
-<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li><li><a href="guides.html">Home interior guides</a></li><li><a href="case-studies.html">Project budgets &amp; scope</a></li></ul></div>
+<div><h4>Our work</h4><ul><li><a href="projects.html">Completed projects</a></li><li><a href="photos.html">Project photos</a></li><li><a href="videos.html">Project videos</a></li><li><a href="3d-designs.html">Our 3D designs</a></li><li><a href="services.html">Services</a></li><li><a href="reviews.html">Reviews</a></li><li><a href="services.html#epic">Design &amp; supervision (EPIC)</a></li><li><a href="interior-designers-bangalore.html">Areas we serve</a></li><li><a href="house-design-architects-north-bangalore.html">Home design – North Bangalore</a></li><li><a href="interior-designers-kogilu.html">Kogilu</a> · <a href="interior-designers-yelahanka.html">Yelahanka</a> · <a href="interior-designers-hebbal.html">Hebbal</a> · <a href="interior-designers-jakkur.html">Jakkur</a></li><li><a href="interior-designers-whitefield.html">Whitefield</a> · <a href="interior-designers-kalyan-nagar.html">Kalyan Nagar</a> · <a href="interior-designers-jayanagar.html">Jayanagar</a> · <a href="interior-designers-electronic-city.html">Electronic City</a> · <a href="interior-designers-vijayanagar.html">Vijayanagar</a></li><li><a href="office-interiors-bangalore.html">Office interiors</a></li><li><a href="quote.html">Instant quotation</a></li><li><a href="plan-3d.html">Floor plan to 3D</a></li><li><a href="free-3d.html">Send plan to designer</a></li><li><a href="studio-visit.html">Visit our studio</a></li><li><a href="index.html#warranty">10-year warranty</a></li><li><a href="interior-design-cost-bangalore.html">Interior cost guide</a></li><li><a href="guides.html">Home interior guides</a></li><li><a href="case-studies.html">Project budgets &amp; scope</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:+{WA}">{PH}</a></li><li><a href="{WALINK}">WhatsApp us</a></li><li><a href="https://www.instagram.com/{D['instagram']}/">Instagram</a></li><li><a href="{D.get('facebook','')}">Facebook</a></li><li><a href="{D.get('youtube','')}">YouTube</a></li><li>{E(D['address'])}</li></ul></div>
 <div class="base"><span>© 2026 Home Scape Interiors, Bengaluru</span><span>Partner studio: EPIC Architect Design Studio</span></div>
 </div></footer>
@@ -871,7 +871,7 @@ for k,n,img,intro,dist,near in LOCAL:
        (f'Do you do new independent houses in {n}?','Yes – most of our work is new independent houses, plus apartments and villas. It helps to meet us before the electrical and false ceiling work starts.'),
        ('Is the site visit really free?','Yes. The site visit, measurements and 3D design are free. You decide after seeing the design and quotation.')]
     if k in ('yelahanka','kogilu'):
-        f.insert(0,(f'Who are good interior designers near {n}?',f'Home Scape Interiors is an interior design studio located in {n} area itself – on Kogilu Main Road, Yelahanka, Bengaluru 560064. It is rated {D["google_rating"]} on Google, has completed 60+ projects, and offers a free site visit and free 3D design for homes in {n}.'))
+        f.insert(0,(f'Who are good interior designers near {n}?',f'Home Scape Interiors is an interior design studio located in {n} area itself – on Kogilu Main Road, Yelahanka, Bengaluru 560064. It is rated {D["google_rating"]} on Google, has completed 77+ homes, and offers a free site visit and free 3D design for homes in {n}.'))
     pp=[PBY[x] for x in north['proj'] if x in PBY] or BLR[:3]
     _t=f'Interior Designers in {n}, Bangalore – Home Scape Interiors' if k not in ('yelahanka','kogilu') else f'Best Interior Designers in {n} – Studio on Kogilu Main Road | Home Scape Interiors'
     seo[slug]=head(_t,f'Interior designers in {n}, Bangalore – studio on Kogilu Main Road, Yelahanka ({dist} away). Free site visit, free 3D design and an instant item-wise quotation.',slug,img)+schema()+faqschema(f)+header('')+ \
@@ -1141,6 +1141,76 @@ seo['case-studies.html']=head('Interior Project Budgets & Scope – Real Case St
  page_hero('living-foyer','Case studies','Real projects, real budgets','What our clients actually got for their budget – item by item. Client names are private; we show the area only.')+ \
  '<section class="band"><div class="wrap"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">'+''.join(_case(c) for c in CASES)+'</div>'+_cta()+'</div></section>'+ \
  f'<section class="band soft"><div class="wrap faq"><h2>Questions</h2>{faq(case_faq)}</div></section>'+contact()+footer()
+
+# ---------- SEO v2 (Dec 31): Bangalore-wide locality pages + office interiors ----------
+CITY_LOCAL=[
+ ('whitefield','Whitefield','East Bangalore','interior-designers-east-bangalore','modular-kitchen',
+  'Whitefield has new apartments, villas and a lot of offices. We have completed a ₹45 lakh office interior project in Whitefield and take up full home interiors across Whitefield and nearby areas.',
+  ['ITPL','Hoodi','Kadugodi','Brookefield','Varthur','Marathahalli','Mahadevapura','Belathur'],
+  [('Have you done projects in Whitefield?','Yes. We completed a full office interior project in Whitefield (about ₹45 lakh, design to handover), and we have also done a house with rental homes at Belagere, Varthur.'),
+   ('Do you do both homes and offices in Whitefield?','Yes – apartments, villas and independent houses, and also offices and commercial spaces.')]),
+ ('kalyan-nagar','Kalyan Nagar','East Bangalore','interior-designers-east-bangalore','bedroom-false-ceiling',
+  'Kalyan Nagar, HRBR Layout and Hennur are a short drive from our Kogilu studio. We design full home interiors for apartments and independent houses here – kitchens, wardrobes, TV units, pooja units and false ceilings.',
+  ['HRBR Layout','HBR Layout','Hennur','Banaswadi','Kammanahalli','Horamavu','Babusapalya','Kasturi Nagar'],
+  [('Is Kalyan Nagar far from your studio?','No – our studio is in Kogilu, Yelahanka, and Kalyan Nagar and Hennur are a short drive away via Hennur Road.'),
+   ('Do you work on old independent houses in Kalyan Nagar?','Yes – full renovation or room by room: kitchen, wardrobes, ceilings and lighting.')]),
+ ('jayanagar','Jayanagar','South Bangalore','interior-designers-south-bangalore','pooja-unit-backlit',
+  'We have completed a home in Jayanagar – full wall TV unit panel, modular kitchen with granite counter, arch crockery unit with fluted glass and a washroom vanity with LED mirror. We take up apartments and independent houses across Jayanagar and South Bangalore.',
+  ['JP Nagar','Basavanagudi','Banashankari','BTM Layout','Wilson Garden','Padmanabhanagar','Jayanagar 4th Block','Jayanagar 9th Block'],
+  [('Have you done a project in Jayanagar?','Yes – a complete home in Jayanagar with TV unit wall panel, modular kitchen, arch crockery unit and washroom work.'),
+   ('Can you renovate older Jayanagar homes?','Yes. Many older homes need a new kitchen, wardrobes and ceilings – we plan around the existing structure.')]),
+ ('electronic-city','Electronic City','South Bangalore','interior-designers-south-bangalore','tv-wall-panel',
+  'Electronic City and Hosur Road have many new apartments. We plan modular kitchens, wardrobes and complete home interiors so you can move in soon after you get the keys.',
+  ['Electronic City Phase 1','Electronic City Phase 2','Hosa Road','Bommasandra','Chandapura','Hebbagodi','Begur','Kudlu Gate'],
+  [('Do you come to Electronic City for a site visit?','Yes – the site visit, measurements and 3D design are free, including Electronic City and Hosur Road.'),
+   ('Can you finish interiors for a new apartment quickly?','Yes. Factory-finished modules plus on-site carpentry – the timeline depends on scope and is fixed in the quotation.')]),
+ ('vijayanagar','Vijayanagar','West Bangalore','interior-designers-west-bangalore','living-foyer',
+  'We work across West Bangalore – Vijayanagar, Attiguppe, Nagarbhavi and Basaveshwaranagar – and have completed an independent house in Laggere (Nandini Layout). Apartments, independent houses and villas.',
+  ['Attiguppe','MC Layout','Hosahalli','Nagarbhavi','Basaveshwaranagar','Chandra Layout','RPC Layout','Govindaraja Nagar'],
+  [('Have you done projects in West Bangalore?','Yes – including a ₹21 lakh independent house at Laggere, Nandini Layout, plus homes at 8th Mile and Nelamangala.'),
+   ('Do you do independent houses in Vijayanagar?','Yes – full home interiors for independent houses, apartments and villas.')]),
+]
+city_links=''.join(f'<a href="interior-designers-{k}.html"><span>{n}<small>Interior designers in {n} →</small></span></a>' for k,n,*_ in CITY_LOCAL)
+for k,n,zone,zslug,img,intro,near,extra in CITY_LOCAL:
+    slug=f'interior-designers-{k}.html'
+    f=extra+[(f'How much do home interiors cost in {n}?','The cost depends on home size, rooms and finishes. You get an item-wise quotation after the free site visit and free 3D design – or try our instant quotation page.'),
+       ('Is the site visit really free?','Yes. The site visit, measurements and 3D design are free. You decide after seeing the design and quotation.'),
+       ('Where is your studio?',f'Our studio is on 4th Cross Main, Kogilu Main Road, near Sangita Mobiles, Kogilu, Yelahanka, Bengaluru 560064. We visit homes all over Bangalore, including {n}.')]
+    seo[slug]=head(f'Interior Designers in {n}, Bangalore – Home Scape Interiors',f'Interior designers in {n}, Bangalore – full home interiors, modular kitchens and wardrobes. Free site visit, free 3D design and an item-wise quotation. Rated {D["google_rating"]} on Google.',slug,img)+schema()+faqschema(f)+header('')+ \
+     page_hero(img,zone,f'Interior designers in {n}',intro)+f"""
+<section class="band"><div class="wrap split"><div><h2>Areas we cover near {n}</h2>{chips_html(near)}
+<p style="margin-top:18px">Anywhere in Bengaluru – call or WhatsApp {PH}.</p>
+<p style="margin-top:20px"><a class="btn p" href="#contact">Book a free site visit in {n}</a></p></div>
+<div><h2>What you get</h2><ul class="list"><li>Free site visit and measurements at your {n} home</li><li>Free 3D design before work starts</li><li>Clear item-wise quotation – no hidden cost</li><li>Architect and interior designer in one team (with EPIC Architect Design Studio)</li><li>Site supervision until handover</li><li>Written warranty</li></ul></div></div></section>
+<section class="band soft"><div class="wrap"><h2>How it works</h2><div class="why">
+<div><h3>1. Free site visit</h3><p>We visit your {n} home, take measurements and understand how your family uses each room.</p></div>
+<div><h3>2. Free 3D design</h3><p>See your kitchen, wardrobes, TV unit and ceiling in 3D before any work starts.</p></div>
+<div><h3>3. Item-wise quote</h3><p>Every item, material and finish listed with its price – you choose what fits your budget.</p></div>
+<div><h3>4. Build and handover</h3><p>Factory-finished modules, on-site carpentry and supervision until handover.</p></div></div></div></section>
+<section class="band"><div class="wrap"><div class="head"><div><h2>Recent projects</h2></div><a class="more" href="case-studies.html">Project budgets &amp; scope →</a></div><div class="pgrid">{''.join(pcard(p) for p in BLR[:3])}</div></div></section>
+<section class="band soft"><div class="wrap"><h2>Rooms we design</h2><div class="rooms">{rooms_tiles}</div></div></section>
+<section class="band"><div class="wrap faq"><h2>Questions from {n} homeowners</h2>{faq(f)}</div></section>
+<section class="band soft"><div class="wrap"><h2>More areas in Bangalore</h2><div class="rooms local">{city_links}{local_links}</div>
+<p style="margin-top:16px"><a class="more" href="{zslug}.html">All of {zone} →</a> · <a class="more" href="interior-designers-bangalore.html">All areas →</a></p></div></section>
+"""+contact()+footer()
+
+# office interiors page
+off_faq=[('Do you do office interiors in Bangalore?','Yes. We have completed a full office interior project in Whitefield (about ₹45 lakh) and a CA office in Bangalore in December 2026 – cabins, workstations, storage, pantry, pooja unit, false ceiling and lighting.'),
+ ('Do you design small offices and home offices?','Yes – CA and doctor offices, small studios, shops and home offices. We plan storage, cabling and lighting so the space works every day.'),
+ ('How much does office interior cost?','It depends on the area, number of cabins and workstations and the finishes. You get an item-wise quotation after a free site visit.'),
+ ('Can you finish the office without disturbing work for long?','Yes. Modules are made ready in advance and fitted on site, so on-site time is kept short. The timeline is written in the quotation.'),
+ ('Who designs the office?','Home Scape Interiors works together with EPIC Architect Design Studio – 2D layout, 3D design, then execution and supervision by one team.')]
+seo['office-interiors-bangalore.html']=head('Office Interiors in Bangalore – Office & Commercial Interior Designers | Home Scape Interiors','Office interior designers in Bangalore – cabins, workstations, storage, pantry, false ceiling and lighting. Completed office projects in Whitefield and Bangalore. Free site visit and 3D design.','office-interiors-bangalore.html','tv-wall-panel')+schema()+faqschema(off_faq)+header('')+ \
+ page_hero('tv-wall-panel','Offices & commercial','Office interiors in Bangalore','From empty space to a ready workplace – planning, 3D design, carpentry, false ceiling, lighting and handover by one team.')+f"""
+<section class="band"><div class="wrap split"><div><h2>Office projects we have done</h2><ul class="list">
+<li><b>Whitefield office</b> – complete office interiors, about ₹45 lakh, design to handover</li>
+<li><b>CA office, Bangalore</b> – cabins, storage, pooja unit and finishing, handed over in December 2026</li>
+<li><b>Commercial space, Davangere</b> – about ₹4 lakh</li></ul>
+<p style="margin-top:18px"><a class="more" href="case-studies.html">See project budgets &amp; scope →</a></p>
+<p style="margin-top:20px"><a class="btn p" href="#contact">Book a free site visit</a></p></div>
+<div><h2>What we do</h2><ul class="list"><li>Space planning and 2D layout</li><li>3D design before work starts</li><li>Cabins, workstations and reception</li><li>Storage, file cabinets and pantry</li><li>False ceiling, lighting and electrical points</li><li>Pooja unit, branding wall and finishing</li><li>Home offices and small studios</li></ul></div></div></section>
+<section class="band soft"><div class="wrap faq"><h2>Office interior questions</h2>{faq(off_faq)}</div></section>
+"""+contact()+footer()
 for n,s2 in seo.items(): open(os.path.join(out_dir,n),'w').write(s2)
 allp=allp+list(seo)+['quote.html','plan-3d.html','free-3d.html','studio-visit.html']
 open(os.path.join(out_dir,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}{"" if n=="index.html" else n}</loc></url>' for n in allp)+'</urlset>\n')
@@ -1161,7 +1231,7 @@ open(_ip,'w').write(_h.replace('<!--STATS-->',_stats,1))
 # ---------- llms.txt (AEO / GEO) ----------
 _llms=f"""# Home Scape Interiors
 
-> Interior designers in Bengaluru (Bangalore), India – {D.get('years_experience','8')}+ years, {D.get('completed_projects','77')}+ completed projects. Studio at {D['address']}. Phone / WhatsApp {PH}. Full home interiors – modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathrooms and offices – for apartments, independent houses and villas across all of Bengaluru. Free site visit and free 3D design. Rated {D['google_rating']} on Google. 60+ completed projects. Partner studio: EPIC Architect Design Studio (2D/3D design, site supervision, paint, electrical and A–Z interior selection).
+> Interior designers in Bengaluru (Bangalore), India – {D.get('years_experience','8')}+ years, {D.get('completed_projects','77')}+ completed projects. Studio at {D['address']}. Phone / WhatsApp {PH}. Full home interiors – modular kitchens, wardrobes, TV units, pooja units, false ceilings, bathrooms and offices – for apartments, independent houses and villas across all of Bengaluru. Free site visit and free 3D design. Rated {D['google_rating']} on Google. Partner studio: EPIC Architect Design Studio (2D/3D design, site supervision, paint, electrical and A–Z interior selection).
 
 ## Location – Yelahanka, North Bengaluru
 Home Scape Interiors is an interior design company based in Yelahanka, Bengaluru. The studio is on 4th Cross Main, Kogilu Main Road, near Sangita Mobiles, Kogilu, Yelahanka, Bengaluru 560064. It serves Yelahanka New Town, Yelahanka Old Town, Kogilu, Jakkur, Hebbal, Thanisandra, Vidyaranyapura, Bagalur, Sahakara Nagar and Devanahalli, as well as the rest of Bengaluru. People searching for "interior designers in Yelahanka", "interior designers near Yelahanka" or "best interior designers in North Bangalore" can contact Home Scape Interiors for a free site visit and free 3D design.
@@ -1184,6 +1254,13 @@ New Year & Sankranti offer: up to 10% off on the overall interior project (final
 - [Interior designers in Kogilu]({SITE}interior-designers-kogilu.html)
 - [Interior designers in Hebbal]({SITE}interior-designers-hebbal.html)
 - [Areas we serve]({SITE}interior-designers-bangalore.html): North, East, South and West Bengaluru
+- [Interior designers in Whitefield]({SITE}interior-designers-whitefield.html)
+- [Interior designers in Kalyan Nagar]({SITE}interior-designers-kalyan-nagar.html)
+- [Interior designers in Jayanagar]({SITE}interior-designers-jayanagar.html)
+- [Interior designers in Electronic City]({SITE}interior-designers-electronic-city.html)
+- [Interior designers in Vijayanagar]({SITE}interior-designers-vijayanagar.html)
+- [Office interiors in Bangalore]({SITE}office-interiors-bangalore.html): office projects in Whitefield and Bangalore
+- [Project budgets & scope]({SITE}case-studies.html): 22 real projects with budgets
 - [Completed projects]({SITE}projects.html)
 - [Client reviews]({SITE}reviews.html)
 
